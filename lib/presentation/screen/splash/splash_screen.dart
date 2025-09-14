@@ -1,0 +1,116 @@
+import 'package:auto_route/auto_route.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:service_app/gen/assets.gen.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
+import 'package:service_app/presentation/utils/extension/context_extension.dart';
+import 'package:service_app/presentation/utils/theme/app_color.dart';
+
+@RoutePage()
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({super.key});
+
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+  late Animation<double> _opacityAnimation;
+  Future? _future;
+
+  void navigateToMain() {
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted) {
+        context.router.pushAndPopUntil(
+          LoginRoute(),
+          predicate: (route) => false,
+        );
+      }
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+
+    // _future = context.read<ProfileProvider>().fetchProfile();
+    SystemChannels.textInput.invokeMethod('TextInput.hide');
+
+    navigateToMain();
+
+    _controller = AnimationController(
+      duration: const Duration(seconds: 2),
+      vsync: this,
+    );
+
+    _scaleAnimation = Tween<double>(
+      begin: 0.5,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
+
+    _opacityAnimation = Tween<double>(
+      begin: 0.0,
+      end: 1.0,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
+
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = context.theme;
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: AppBar(backgroundColor: Colors.white, elevation: 0),
+      body: Stack(
+        children: [
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 90),
+              child: AnimatedBuilder(
+                animation: _controller,
+                builder: (context, child) {
+                  return Transform.scale(
+                    scale: _scaleAnimation.value,
+                    child: Opacity(
+                      opacity: _opacityAnimation.value,
+                      child: child,
+                    ),
+                  );
+                },
+                child: Container(
+                  height: 180,
+                  width: 180,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(20),
+                  ),
+                  child:  Icon(
+                    Icons.rocket_launch,
+                    size: 100,
+                    color: AppColors.primary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+          const Positioned(
+            bottom: 16,
+            right: 0,
+            left: 0,
+            child: Center(child: CircularProgressIndicator()),
+          ),
+        ],
+      ),
+    );
+  }
+}

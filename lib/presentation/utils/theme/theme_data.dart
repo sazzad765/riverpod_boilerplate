@@ -1,0 +1,193 @@
+import 'package:flutter/material.dart';
+import 'package:service_app/presentation/utils/theme/app_color.dart';
+import 'package:service_app/presentation/utils/theme/app_color_schemes.dart';
+
+// -----------------------------------
+// Light Theme For The Project
+// -----------------------------------
+ThemeData lightTheme = ThemeData(
+  useMaterial3: true,
+  brightness: Brightness.light,
+  colorScheme: AppColorsSchemes.lightColorScheme,
+  scaffoldBackgroundColor: AppColorsSchemes.lightColorScheme.surface,
+  visualDensity: VisualDensity.adaptivePlatformDensity,
+
+  appBarTheme: AppBarTheme(
+    backgroundColor: AppColorsSchemes.lightColorScheme.surfaceContainerHigh,
+    foregroundColor: AppColorsSchemes.lightColorScheme.onSurface,
+    elevation: 0,
+    iconTheme: IconThemeData(
+      color: AppColorsSchemes.lightColorScheme.onSurface,
+    ),
+  ),
+
+  cardTheme: CardThemeData(
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+    color: AppColorsSchemes.lightColorScheme.surfaceContainerLow,
+    margin: EdgeInsets.zero,
+  ),
+
+  datePickerTheme: DatePickerThemeData(
+    headerBackgroundColor: AppColors.primary,
+    headerForegroundColor: Colors.white,
+    dividerColor: Colors.white,
+  ),
+
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ButtonStyle(
+      elevation: const WidgetStatePropertyAll(1),
+      padding: const WidgetStatePropertyAll(
+        EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      ),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+      ),
+      backgroundColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.disabled)
+            ? AppColorsSchemes.lightColorScheme.outline
+            : AppColorsSchemes.lightColorScheme.primary,
+      ),
+      foregroundColor: WidgetStatePropertyAll(
+        AppColorsSchemes.lightColorScheme.onPrimary,
+      ),
+      shadowColor: const WidgetStatePropertyAll(Colors.transparent),
+      overlayColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.pressed)
+            ? AppColorsSchemes.lightColorScheme.outline.withValues(alpha: 0.2)
+            : null,
+      ),
+    ),
+  ),
+
+  inputDecorationTheme: InputDecorationTheme(
+    isDense: true,
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(7),
+      borderSide: BorderSide(
+        color: AppColorsSchemes.lightColorScheme.outline.withValues(alpha: 0.2),
+      ),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(7),
+      borderSide: BorderSide(
+        color: AppColorsSchemes.lightColorScheme.outline.withValues(alpha: 0.2),
+      ),
+    ),
+    disabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(7),
+      borderSide: BorderSide(
+        color: AppColorsSchemes.lightColorScheme.outline.withValues(alpha: 0.1),
+      ),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(7),
+      borderSide: BorderSide(color: AppColorsSchemes.lightColorScheme.primary),
+    ),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(7),
+      borderSide: BorderSide(color: AppColorsSchemes.lightColorScheme.error),
+    ),
+    contentPadding: const EdgeInsets.symmetric(vertical: 13, horizontal: 20),
+    prefixIconColor: WidgetStateColor.resolveWith(
+      (states) => states.contains(WidgetState.focused)
+          ? AppColorsSchemes.lightColorScheme.onSurface
+          : AppColorsSchemes.lightColorScheme.outline,
+    ),
+    suffixIconColor: WidgetStateColor.resolveWith(
+      (states) => states.contains(WidgetState.focused)
+          ? AppColorsSchemes.lightColorScheme.onSurface
+          : AppColorsSchemes.lightColorScheme.outline,
+    ),
+  ),
+);
+
+// -----------------------------------
+// Dark Theme For the Project
+// -----------------------------------
+ThemeData darkTheme = ThemeData(
+  useMaterial3: true,
+  brightness: Brightness.dark,
+  colorScheme: AppColorsSchemes.darkColorScheme,
+  scaffoldBackgroundColor: AppColorsSchemes.darkColorScheme.surface,
+  visualDensity: VisualDensity.adaptivePlatformDensity,
+
+  appBarTheme: AppBarTheme(
+    backgroundColor: AppColorsSchemes.darkColorScheme.surfaceContainerHigh,
+    foregroundColor: AppColorsSchemes.darkColorScheme.onSurface,
+    elevation: 0,
+    iconTheme: IconThemeData(color: AppColorsSchemes.darkColorScheme.onSurface),
+  ),
+
+  cardTheme: CardThemeData(
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+    color: AppColorsSchemes.darkColorScheme.surfaceContainerLow,
+    margin: EdgeInsets.zero,
+  ),
+
+  datePickerTheme: DatePickerThemeData(
+    headerBackgroundColor: AppColors.primary,
+    headerForegroundColor: Colors.white,
+    dividerColor: Colors.white,
+  ),
+
+  elevatedButtonTheme: ElevatedButtonThemeData(
+    style: ButtonStyle(
+      elevation: const WidgetStatePropertyAll(1),
+      padding: const WidgetStatePropertyAll(
+        EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      ),
+      shape: WidgetStatePropertyAll(
+        RoundedRectangleBorder(borderRadius: BorderRadius.circular(9)),
+      ),
+      backgroundColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.disabled)
+            ? AppColorsSchemes.darkColorScheme.outline
+            : AppColorsSchemes.darkColorScheme.primary,
+      ),
+      foregroundColor: WidgetStatePropertyAll(
+        AppColorsSchemes.darkColorScheme.onPrimary,
+      ),
+      shadowColor: const WidgetStatePropertyAll(Colors.transparent),
+      overlayColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.pressed)
+            ? AppColorsSchemes.darkColorScheme.outline.withValues(alpha: 0.2)
+            : null,
+      ),
+    ),
+  ),
+
+  inputDecorationTheme: InputDecorationTheme(
+    isDense: true,
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(7),
+      borderSide: BorderSide(color: AppColorsSchemes.darkColorScheme.outline),
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(7),
+      borderSide: BorderSide(color: AppColorsSchemes.darkColorScheme.outline),
+    ),
+    disabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(7),
+      borderSide: BorderSide(color: AppColorsSchemes.darkColorScheme.outline),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(7),
+      borderSide: BorderSide(color: AppColorsSchemes.darkColorScheme.primary),
+    ),
+    errorBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(7),
+      borderSide: BorderSide(color: AppColorsSchemes.darkColorScheme.error),
+    ),
+    contentPadding: const EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+    prefixIconColor: WidgetStateColor.resolveWith(
+      (states) => states.contains(WidgetState.focused)
+          ? AppColorsSchemes.darkColorScheme.onSurface
+          : AppColorsSchemes.darkColorScheme.outline,
+    ),
+    suffixIconColor: WidgetStateColor.resolveWith(
+      (states) => states.contains(WidgetState.focused)
+          ? AppColorsSchemes.darkColorScheme.onSurface
+          : AppColorsSchemes.darkColorScheme.outline,
+    ),
+  ),
+);
