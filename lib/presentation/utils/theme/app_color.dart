@@ -4,7 +4,9 @@ class AppColors {
   // Brand colors
   static const Color primary = Color(0xFF0D47A1); // Deep Blue
   static const Color secondary = Color(0xFF00A99D); // Teal/Green Accent
-  static const Color accent = Color(0xFFFF6F61); // Coral Accent (for highlights)
+  static const Color accent = Color(
+    0xFFFF6F61,
+  ); // Coral Accent (for highlights)
 
   // Backgrounds
   static const Color background = Color(0xFFF6F6F6); // Light background
@@ -26,6 +28,8 @@ class AppColors {
   static const Color success = Color(0xFF43A047); // Green
 
   // Special actions
+  static const Color red = Color(0xFFEF3A3A);
+  static const Color darkRed = Color(0xFFA60437);
   static const Color checkIn = secondary;
   static const Color checkOut = primary;
 
@@ -35,8 +39,34 @@ class AppColors {
     Color(0xFF682DA8), // Deep Purple
   ];
 
-  static const List<Color> gradientSecondary = [
-    secondary,
-    Color(0xFF26C6DA), // Cyan variant
+  static const List<Color> gradientSecondary = [red, darkRed];
+
+  static const List<LinearGradient> gradients = [
+    LinearGradient(
+      colors: [Color(0xFF1976D2), primary], // Deep Blue to Lighter Blue
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+    ),
+    LinearGradient(
+      colors: [secondary, Color(0xFF0C8378)], // Teal to Lighter Teal
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+    ),
+    LinearGradient(
+      colors: [Color(0xFFFF8A65), accent], // Coral to Lighter Coral
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+    ),
+    LinearGradient(
+      colors: [Color(0xFF925ED5), Color(0xFF682DA8)],
+      // Deep Purple to Lighter Purple
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+    ),
+    LinearGradient(
+      colors: [Color(0xFF546E7A), Color(0xFF37474F)], // Blue Grey
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+    ),
   ];
 }

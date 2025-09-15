@@ -18,6 +18,10 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 class $AssetsAnimationsGen {
   const $AssetsAnimationsGen();
 
+  /// File path: assets/animations/hand_wave.json
+  LottieGenImage get handWave =>
+      const LottieGenImage('assets/animations/hand_wave.json');
+
   /// File path: assets/animations/loading.json
   LottieGenImage get loading =>
       const LottieGenImage('assets/animations/loading.json');
@@ -27,7 +31,7 @@ class $AssetsAnimationsGen {
       const LottieGenImage('assets/animations/success.json');
 
   /// List of all assets
-  List<LottieGenImage> get values => [loading, success];
+  List<LottieGenImage> get values => [handWave, loading, success];
 }
 
 class $AssetsIconsGen {
