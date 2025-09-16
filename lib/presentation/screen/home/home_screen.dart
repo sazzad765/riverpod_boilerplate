@@ -1,13 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:lottie/lottie.dart';
 import 'package:service_app/gen/assets.gen.dart';
-import 'package:service_app/presentation/screen/auth/provider/auth_provider.dart';
 import 'package:service_app/presentation/screen/home/widget/offer_card.dart';
 import 'package:service_app/presentation/screen/home/widget/service_category_card.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
-import 'package:provider/provider.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 import 'package:service_app/presentation/widget/count_card.dart';
@@ -21,13 +18,9 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  Future? _future;
-
   @override
   void initState() {
-    context.read<AuthProvider>().checkLogin();
-
-    _future = Future.wait([]);
+    // context.read<AuthProvider>().checkLogin();
 
     super.initState();
   }
@@ -42,7 +35,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'count': '5',
         'name': 'Cleaning',
         'onTap': () {
-          print('Cleaning tapped');
+          debugPrint('Cleaning tapped');
         },
       },
       {
@@ -50,7 +43,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'count': '3',
         'name': 'Plumbing',
         'onTap': () {
-          print('Plumbing tapped');
+          debugPrint('Plumbing tapped');
         },
       },
       {
@@ -58,7 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'count': '4',
         'name': 'Electrical',
         'onTap': () {
-          print('Electrical tapped');
+          debugPrint('Electrical tapped');
         },
       },
       {
@@ -66,7 +59,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'count': '2',
         'name': 'Carpentry',
         'onTap': () {
-          print('Carpentry tapped');
+          debugPrint('Carpentry tapped');
         },
       },
       {
@@ -74,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
         'count': '3',
         'name': 'Painting',
         'onTap': () {
-          print('Painting tapped');
+          debugPrint('Painting tapped');
         },
       },
     ];
@@ -149,7 +142,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       "Exclusive discount for our valued customers",
                   validDate: "December 31, 2024",
                   onClaimOffer: () {
-                    print("Claim Offer tapped!");
+                    debugPrint("Claim Offer tapped!");
                   },
                 ),
                 const SizedBox(height: 24),

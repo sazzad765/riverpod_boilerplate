@@ -69,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   style: TextStyle(fontSize: 14, color: Colors.black54),
                 ),
                 const SizedBox(height: 20),
-                const LanguageSwitcher(),
+                LanguageSwitcher(),
                 const SizedBox(height: 30),
                 const LoginCard(),
               ],

@@ -1,7 +1,6 @@
 abstract class SharePref {
   Future<String?> getToken();
 
-
   Future<int?> getUserId();
 
   Future<int?> getRoleId();
@@ -14,10 +13,12 @@ abstract class SharePref {
 
   void setUserId({required int userId});
 
-  void setSession({
-    required String token,
-    int? userId,
-  });
+  void setSession({required String token, int? userId});
 
   void removeSession();
+
+  // For language preference
+  String? getLanguage();
+
+  void setLanguage({required String languageCode});
 }

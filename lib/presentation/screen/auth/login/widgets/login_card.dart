@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/auth/login/widgets/google_login_button.dart';
 import 'package:service_app/presentation/screen/auth/login/widgets/login_text_field.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
@@ -12,6 +13,7 @@ class LoginCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
+    final lang = AppLocalizations.of(context);
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 20),
       elevation: 30,
@@ -21,7 +23,7 @@ class LoginCard extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              "Login",
+              lang?.login ?? '',
               style: theme.textTheme.headlineSmall?.copyWith(
                 color: AppColors.primary,
                 fontWeight: FontWeight.w500,
@@ -41,14 +43,11 @@ class LoginCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 20),
-            const LoginTextField(
-              label: "Username",
-              hint: "usernamePlaceholder",
-            ),
+            LoginTextField(label: lang?.username ?? '', hint: ""),
             const SizedBox(height: 16),
-            const LoginTextField(
-              label: "Password",
-              hint: "••••",
+            LoginTextField(
+              label: lang?.password ?? '',
+              hint: "****",
               obscureText: true,
             ),
             const SizedBox(height: 16),

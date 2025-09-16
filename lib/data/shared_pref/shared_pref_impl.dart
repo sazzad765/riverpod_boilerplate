@@ -1,76 +1,58 @@
 import 'package:service_app/domain/share_pref/shared_pref.dart';
-import 'package:flutter_secure_storage/flutter_secure_storage.dart';
-import 'package:injectable/injectable.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-@LazySingleton(as: SharePref)
 class SharePrefImpl extends SharePref {
-  final _sharedPref = const FlutterSecureStorage(
-    aOptions: AndroidOptions(
-      encryptedSharedPreferences: true,
-    ),
-    iOptions: IOSOptions(
-      accessibility: KeychainAccessibility.first_unlock,
-    ),
-  );
-
   static const _kTokenKey = '_token_key_';
   static const _kRefreshTokenKey = '_refresh_token_key_';
   static const _kUserIdKey = '_user_id_key_';
   static const _kUserRoleKey = '_user_role_key_';
+  static const _kLanguageKey = '_language_key_';
+
+  final SharedPreferences _prefs;
+
+  SharePrefImpl(this._prefs);
 
   @override
-  Future<String?> getToken() async {
-    return await _sharedPref.read(key: _kTokenKey);
-  }
+  Future<String?> getToken() async => _prefs.getString(_kTokenKey);
 
   @override
-  Future<int?> getUserId() async {
-    final id = await _sharedPref.read(key: _kUserIdKey);
-    return int.tryParse(id ?? '');
-  }
+  Future<int?> getUserId() async => _prefs.getInt(_kUserIdKey);
 
   @override
-  void setRefreshToken({required String token}) {
-    _sharedPref.write(key: _kRefreshTokenKey, value: token);
-  }
+  Future<int?> getRoleId() async => _prefs.getInt(_kUserRoleKey);
 
   @override
-  void setToken({required String token}) {
-    _sharedPref.write(key: _kTokenKey, value: token);
-  }
+  void setToken({required String token}) => _prefs.setString(_kTokenKey, token);
 
   @override
-  void setUserId({required int userId}) {
-    _sharedPref.write(key: _kUserIdKey, value: userId.toString());
+  void setRefreshToken({required String token}) =>
+      _prefs.setString(_kRefreshTokenKey, token);
+
+  @override
+  void setUserId({required int userId}) => _prefs.setInt(_kUserIdKey, userId);
+
+  @override
+  void setRole({required int id}) => _prefs.setInt(_kUserRoleKey, id);
+
+  @override
+  void setSession({required String token, int? userId}) {
+    _prefs.setString(_kTokenKey, token);
+    if (userId != null) _prefs.setInt(_kUserIdKey, userId);
   }
 
   @override
   void removeSession() {
-    _sharedPref.delete(key: _kTokenKey);
-    _sharedPref.delete(key: _kUserIdKey);
-    _sharedPref.delete(key: _kUserRoleKey);
-    _sharedPref.delete(key: _kRefreshTokenKey);
+    _prefs.remove(_kTokenKey);
+    _prefs.remove(_kUserIdKey);
+    _prefs.remove(_kUserRoleKey);
+    _prefs.remove(_kRefreshTokenKey);
   }
 
-
+  // 👇 Language methods
+  @override
+  String? getLanguage() => _prefs.getString(_kLanguageKey);
 
   @override
-  void setSession({
-    required String token,
-    int? userId,
-  }) {
-    _sharedPref.write(key: _kTokenKey, value: token);
-    _sharedPref.write(key: _kUserIdKey, value: userId.toString());
-  }
-
-  @override
-  Future<int?> getRoleId() async {
-    final id = await _sharedPref.read(key: _kUserRoleKey);
-    return int.tryParse(id ?? '');
-  }
-
-  @override
-  void setRole({required int id}) {
-    _sharedPref.write(key: _kUserRoleKey, value: id.toString());
-  }
+  void setLanguage({required String languageCode}) =>
+      _prefs.setString(_kLanguageKey, languageCode);
 }
