@@ -21,6 +21,23 @@ ThemeData lightTheme = ThemeData(
     ),
   ),
 
+  navigationBarTheme: NavigationBarThemeData(
+    backgroundColor: Colors.white,
+    indicatorColor: AppColors.primary.withValues(alpha: 0.1),
+    labelTextStyle: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
+        return TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold);
+      }
+      return const TextStyle(color: Colors.black54, fontWeight: FontWeight.bold);
+    }),
+    iconTheme: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) {
+        return IconThemeData(color: AppColors.primary);
+      }
+      return const IconThemeData(color: Colors.black54);
+    }),
+  ),
+
   cardTheme: CardThemeData(
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
     color: AppColorsSchemes.lightColorScheme.surfaceContainerLow,

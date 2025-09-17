@@ -77,7 +77,7 @@ class _HomeScreenState extends State<HomeScreen> {
         height: double.infinity,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [Color(0xFFF3E7E9), Color(0xFFE3EEFF), Color(0xFFE7E9FF)],
+            colors: AppColors.appGradient,
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),

@@ -16,4 +16,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get password => 'Password';
+
+  @override
+  String get loginWithGoogle => 'Login with Google';
+
+  @override
+  String get service => 'Service';
 }

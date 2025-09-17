@@ -1,6 +1,9 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
 import 'package:service_app/presentation/screen/home/home_screen.dart';
+import 'package:service_app/presentation/screen/sub_service/sub_service_screen.dart';
+import 'package:service_app/presentation/utils/extension/context_extension.dart';
+import 'package:service_app/presentation/utils/theme/app_color.dart';
 
 @RoutePage()
 class MainScreen extends StatefulWidget {
@@ -15,19 +18,20 @@ class _MainScreenState extends State<MainScreen> {
 
   final List<Widget> _screens = const [
     HomeScreen(),
-    Center(child: Text("🔍 Search")),
+    SubServiceScreen(),
+    Center(child: Text("⚙️ Settings")),
     Center(child: Text("⚙️ Settings")),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final theme = context.theme;
     return Scaffold(
       body: _screens[_currentIndex],
 
-      // Bottom Navigation with rounded top corners
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-          color: Colors.white, // background color
+          color: Colors.white,
           borderRadius: const BorderRadius.only(
             topLeft: Radius.circular(20),
             topRight: Radius.circular(20),
@@ -45,27 +49,28 @@ class _MainScreenState extends State<MainScreen> {
             topLeft: Radius.circular(20),
             topRight: Radius.circular(20),
           ),
-          child: BottomNavigationBar(
-            backgroundColor: Colors.white, // keep same as container
-            elevation: 0, // remove default shadow
-            currentIndex: _currentIndex,
-            onTap: (index) {
-              setState(() {
-                _currentIndex = index;
-              });
+          child: NavigationBar(
+            selectedIndex: _currentIndex,
+            onDestinationSelected: (index) {
+              setState(() => _currentIndex = index);
             },
-            items: const [
-              BottomNavigationBarItem(
-                icon: Icon(Icons.home),
-                label: "Home",
+            backgroundColor: Colors.white,
+            indicatorColor: AppColors.primary.withValues(alpha: 0.1),
+            labelPadding: EdgeInsets.zero,
+            height: 70,
+            destinations: const [
+              NavigationDestination(icon: Icon(Icons.home), label: "Home"),
+              NavigationDestination(
+                icon: Icon(Icons.miscellaneous_services),
+                label: "Service",
               ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.search),
-                label: "Search",
+              NavigationDestination(
+                icon: Icon(Icons.calendar_today_outlined),
+                label: "Booking",
               ),
-              BottomNavigationBarItem(
-                icon: Icon(Icons.settings),
-                label: "Settings",
+              NavigationDestination(
+                icon: Icon(Icons.person_2),
+                label: "Profile",
               ),
             ],
           ),

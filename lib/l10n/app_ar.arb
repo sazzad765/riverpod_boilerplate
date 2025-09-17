@@ -2,5 +2,7 @@
   "@@locale": "ar",
   "login": "تسجيل الدخول",
   "username": "اسم المستخدم",
-  "password": "كلمة المرور"
+  "password": "كلمة المرور",
+  "loginWithGoogle": "Google تسجيل الدخول مع",
+  "service": "Service"
 }

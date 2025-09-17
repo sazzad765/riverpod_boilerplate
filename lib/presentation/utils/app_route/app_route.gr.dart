@@ -9,31 +9,33 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i7;
-import 'package:flutter/material.dart' as _i8;
-import 'package:service_app/presentation/enum/otp_type.dart' as _i9;
+import 'package:auto_route/auto_route.dart' as _i9;
+import 'package:flutter/material.dart' as _i10;
+import 'package:service_app/presentation/enum/otp_type.dart' as _i11;
 import 'package:service_app/presentation/screen/auth/forgetPassword/forget_password_screen.dart'
     as _i1;
 import 'package:service_app/presentation/screen/auth/login/login_screen.dart'
     as _i3;
 import 'package:service_app/presentation/screen/auth/otp/otp_screen.dart'
-    as _i4;
-import 'package:service_app/presentation/screen/auth/registration/registration_screen.dart'
     as _i5;
-import 'package:service_app/presentation/screen/home/home_screen.dart' as _i2;
-import 'package:service_app/presentation/screen/splash/splash_screen.dart'
+import 'package:service_app/presentation/screen/auth/registration/registration_screen.dart'
     as _i6;
-import 'package:service_app/presentation/screen/main/main_screen.dart' as _i6;
+import 'package:service_app/presentation/screen/home/home_screen.dart' as _i2;
+import 'package:service_app/presentation/screen/main/main_screen.dart' as _i4;
+import 'package:service_app/presentation/screen/splash/splash_screen.dart'
+    as _i7;
+import 'package:service_app/presentation/screen/sub_service/sub_service_screen.dart'
+    as _i8;
 
 /// generated route for
 /// [_i1.ForgetPasswordScreen]
-class ForgetPasswordRoute extends _i7.PageRouteInfo<void> {
-  const ForgetPasswordRoute({List<_i7.PageRouteInfo>? children})
+class ForgetPasswordRoute extends _i9.PageRouteInfo<void> {
+  const ForgetPasswordRoute({List<_i9.PageRouteInfo>? children})
     : super(ForgetPasswordRoute.name, initialChildren: children);
 
   static const String name = 'ForgetPasswordRoute';
 
-  static _i7.PageInfo page = _i7.PageInfo(
+  static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
       return const _i1.ForgetPasswordScreen();
@@ -43,13 +45,13 @@ class ForgetPasswordRoute extends _i7.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i2.HomeScreen]
-class HomeRoute extends _i7.PageRouteInfo<void> {
-  const HomeRoute({List<_i7.PageRouteInfo>? children})
+class HomeRoute extends _i9.PageRouteInfo<void> {
+  const HomeRoute({List<_i9.PageRouteInfo>? children})
     : super(HomeRoute.name, initialChildren: children);
 
   static const String name = 'HomeRoute';
 
-  static _i7.PageInfo page = _i7.PageInfo(
+  static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
       return const _i2.HomeScreen();
@@ -59,11 +61,11 @@ class HomeRoute extends _i7.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i3.LoginScreen]
-class LoginRoute extends _i7.PageRouteInfo<LoginRouteArgs> {
+class LoginRoute extends _i9.PageRouteInfo<LoginRouteArgs> {
   LoginRoute({
-    _i8.Key? key,
+    _i10.Key? key,
     bool isPopUp = false,
-    List<_i7.PageRouteInfo>? children,
+    List<_i9.PageRouteInfo>? children,
   }) : super(
          LoginRoute.name,
          args: LoginRouteArgs(key: key, isPopUp: isPopUp),
@@ -72,7 +74,7 @@ class LoginRoute extends _i7.PageRouteInfo<LoginRouteArgs> {
 
   static const String name = 'LoginRoute';
 
-  static _i7.PageInfo page = _i7.PageInfo(
+  static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<LoginRouteArgs>(
@@ -86,7 +88,7 @@ class LoginRoute extends _i7.PageRouteInfo<LoginRouteArgs> {
 class LoginRouteArgs {
   const LoginRouteArgs({this.key, this.isPopUp = false});
 
-  final _i8.Key? key;
+  final _i10.Key? key;
 
   final bool isPopUp;
 
@@ -107,14 +109,30 @@ class LoginRouteArgs {
 }
 
 /// generated route for
-/// [_i4.OtpScreen]
-class OtpRoute extends _i7.PageRouteInfo<OtpRouteArgs> {
+/// [_i4.MainScreen]
+class MainRoute extends _i9.PageRouteInfo<void> {
+  const MainRoute({List<_i9.PageRouteInfo>? children})
+    : super(MainRoute.name, initialChildren: children);
+
+  static const String name = 'MainRoute';
+
+  static _i9.PageInfo page = _i9.PageInfo(
+    name,
+    builder: (data) {
+      return const _i4.MainScreen();
+    },
+  );
+}
+
+/// generated route for
+/// [_i5.OtpScreen]
+class OtpRoute extends _i9.PageRouteInfo<OtpRouteArgs> {
   OtpRoute({
-    _i8.Key? key,
-    required _i9.OtpType type,
+    _i10.Key? key,
+    required _i11.OtpType type,
     required int userId,
     String? name,
-    List<_i7.PageRouteInfo>? children,
+    List<_i9.PageRouteInfo>? children,
   }) : super(
          OtpRoute.name,
          args: OtpRouteArgs(key: key, type: type, userId: userId, name: name),
@@ -123,11 +141,11 @@ class OtpRoute extends _i7.PageRouteInfo<OtpRouteArgs> {
 
   static const String name = 'OtpRoute';
 
-  static _i7.PageInfo page = _i7.PageInfo(
+  static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<OtpRouteArgs>();
-      return _i4.OtpScreen(
+      return _i5.OtpScreen(
         key: args.key,
         type: args.type,
         userId: args.userId,
@@ -145,9 +163,9 @@ class OtpRouteArgs {
     this.name,
   });
 
-  final _i8.Key? key;
+  final _i10.Key? key;
 
-  final _i9.OtpType type;
+  final _i11.OtpType type;
 
   final int userId;
 
@@ -174,47 +192,79 @@ class OtpRouteArgs {
 }
 
 /// generated route for
-/// [_i5.RegistrationScreen]
-class RegistrationRoute extends _i7.PageRouteInfo<void> {
-  const RegistrationRoute({List<_i7.PageRouteInfo>? children})
+/// [_i6.RegistrationScreen]
+class RegistrationRoute extends _i9.PageRouteInfo<void> {
+  const RegistrationRoute({List<_i9.PageRouteInfo>? children})
     : super(RegistrationRoute.name, initialChildren: children);
 
   static const String name = 'RegistrationRoute';
 
-  static _i7.PageInfo page = _i7.PageInfo(
+  static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
-      return const _i5.RegistrationScreen();
+      return const _i6.RegistrationScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i6.SplashScreen]
-class SplashRoute extends _i7.PageRouteInfo<void> {
-  const SplashRoute({List<_i7.PageRouteInfo>? children})
+/// [_i7.SplashScreen]
+class SplashRoute extends _i9.PageRouteInfo<void> {
+  const SplashRoute({List<_i9.PageRouteInfo>? children})
     : super(SplashRoute.name, initialChildren: children);
 
   static const String name = 'SplashRoute';
 
-  static _i7.PageInfo page = _i7.PageInfo(
+  static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
-      return const _i6.SplashScreen();
+      return const _i7.SplashScreen();
     },
   );
 }
 
-class MainRoute extends _i7.PageRouteInfo<void> {
-  const MainRoute({List<_i7.PageRouteInfo>? children})
-    : super(SplashRoute.name, initialChildren: children);
+/// generated route for
+/// [_i8.SubServiceScreen]
+class SubServiceRoute extends _i9.PageRouteInfo<SubServiceRouteArgs> {
+  SubServiceRoute({_i10.Key? key, int? id, List<_i9.PageRouteInfo>? children})
+    : super(
+        SubServiceRoute.name,
+        args: SubServiceRouteArgs(key: key, id: id),
+        initialChildren: children,
+      );
 
-  static const String name = 'MainRoute';
+  static const String name = 'SubServiceRoute';
 
-  static _i7.PageInfo page = _i7.PageInfo(
+  static _i9.PageInfo page = _i9.PageInfo(
     name,
     builder: (data) {
-      return const _i6.MainScreen();
+      final args = data.argsAs<SubServiceRouteArgs>(
+        orElse: () => const SubServiceRouteArgs(),
+      );
+      return _i8.SubServiceScreen(key: args.key, id: args.id);
     },
   );
+}
+
+class SubServiceRouteArgs {
+  const SubServiceRouteArgs({this.key, this.id});
+
+  final _i10.Key? key;
+
+  final int? id;
+
+  @override
+  String toString() {
+    return 'SubServiceRouteArgs{key: $key, id: $id}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! SubServiceRouteArgs) return false;
+    return key == other.key && id == other.id;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ id.hashCode;
 }

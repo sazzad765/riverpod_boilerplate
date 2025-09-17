@@ -34,6 +34,11 @@ class AppColors {
   static const Color checkOut = primary;
 
   // Gradients
+  static const List<Color> appGradient = [
+    Color(0xFFF3E7E9),
+    Color(0xFFE3EEFF),
+    Color(0xFFE7E9FF),
+  ];
   static const List<Color> gradientPrimary = [
     primary,
     Color(0xFF682DA8), // Deep Purple

@@ -2,5 +2,7 @@
   "@@locale": "en",
   "login": "Login",
   "username": "Username",
-  "password": "Password"
+  "password": "Password",
+  "loginWithGoogle": "Login with Google",
+  "service": "Service"
 }

@@ -80,8 +80,8 @@ class LoginCard extends StatelessWidget {
                   ),
                   child: Container(
                     alignment: Alignment.center,
-                    child: const Text(
-                      "Login",
+                    child: Text(
+                      lang?.login ?? '',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,

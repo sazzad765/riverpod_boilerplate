@@ -16,4 +16,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get password => 'كلمة المرور';
+
+  @override
+  String get loginWithGoogle => 'Google تسجيل الدخول مع';
+
+  @override
+  String get service => 'Service';
 }
