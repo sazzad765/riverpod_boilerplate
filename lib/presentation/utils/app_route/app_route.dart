@@ -6,6 +6,7 @@ import 'app_route.gr.dart';
 class AppRouter extends RootStackRouter {
   static const String splash = '/splash';
   static const String login = '/login';
+  static const String main = '/main';
   static const String registration = '/registration';
   static const String home = '/home';
   static const String otp = '/otp';
@@ -16,6 +17,7 @@ class AppRouter extends RootStackRouter {
   List<AutoRoute> get routes => [
     AutoRoute(path: splash, page: SplashRoute.page, initial: true),
     AutoRoute(path: login, page: LoginRoute.page),
+    AutoRoute(path: main, page: MainRoute.page),
     AutoRoute(path: forgetPassword, page: ForgetPasswordRoute.page),
     AutoRoute(path: otp, page: OtpRoute.page),
     AutoRoute(path: registration, page: RegistrationRoute.page),

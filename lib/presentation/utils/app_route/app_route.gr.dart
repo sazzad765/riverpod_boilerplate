@@ -23,6 +23,7 @@ import 'package:service_app/presentation/screen/auth/registration/registration_s
 import 'package:service_app/presentation/screen/home/home_screen.dart' as _i2;
 import 'package:service_app/presentation/screen/splash/splash_screen.dart'
     as _i6;
+import 'package:service_app/presentation/screen/main/main_screen.dart' as _i6;
 
 /// generated route for
 /// [_i1.ForgetPasswordScreen]
@@ -200,6 +201,20 @@ class SplashRoute extends _i7.PageRouteInfo<void> {
     name,
     builder: (data) {
       return const _i6.SplashScreen();
+    },
+  );
+}
+
+class MainRoute extends _i7.PageRouteInfo<void> {
+  const MainRoute({List<_i7.PageRouteInfo>? children})
+    : super(SplashRoute.name, initialChildren: children);
+
+  static const String name = 'MainRoute';
+
+  static _i7.PageInfo page = _i7.PageInfo(
+    name,
+    builder: (data) {
+      return const _i6.MainScreen();
     },
   );
 }

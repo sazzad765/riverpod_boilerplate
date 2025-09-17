@@ -82,127 +82,132 @@ class _HomeScreenState extends State<HomeScreen> {
             end: Alignment.bottomCenter,
           ),
         ),
-        child: SafeArea(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                CustomCard(
-                  padding: const EdgeInsets.all(24),
-                  borderRadius: 100,
-                  gradient: LinearGradient(colors: AppColors.gradientPrimary),
-                  child: const Icon(
-                    Icons.person_2_outlined,
-                    size: 50,
-                    color: Colors.white,
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  CustomCard(
+                    padding: const EdgeInsets.all(24),
+                    borderRadius: 100,
+                    gradient: LinearGradient(colors: AppColors.gradientPrimary),
+                    child: const Icon(
+                      Icons.person_2_outlined,
+                      size: 50,
+                      color: Colors.white,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'Welcome Sazzad',
-                      style: theme.textTheme.headlineSmall?.copyWith(
-                        color: AppColors.primary,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    SizedBox(width: 5),
-                    Assets.animations.handWave.lottie(height: 35),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                const Row(
-                  children: [
-                    CountCard(
-                      count: "125",
-                      iconData: Icons.calendar_today_outlined,
-                      text: "Total Booking",
-                      gradient: LinearGradient(
-                        colors: AppColors.gradientPrimary,
-                      ),
-                    ),
-                    SizedBox(width: 16),
-                    CountCard(
-                      count: "98",
-                      iconData: Icons.check_circle_outline,
-                      text: "Confirm Bookings",
-                      gradient: LinearGradient(
-                        colors: AppColors.gradientSecondary,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 24),
-                OfferCard(
-                  discount: "30%",
-                  discountText: "discount on all services",
-                  exclusiveOfferText:
-                      "Exclusive discount for our valued customers",
-                  validDate: "December 31, 2024",
-                  onClaimOffer: () {
-                    debugPrint("Claim Offer tapped!");
-                  },
-                ),
-                const SizedBox(height: 24),
-                CustomCard(
-                  padding: EdgeInsets.symmetric(vertical: 24, horizontal: 16),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                  const SizedBox(height: 16),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.grid_on_outlined,
-                            color: AppColors.primary,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Service Categories',
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 20,
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 4),
                       Text(
-                        'Choose the appropriate category to view available services',
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: Colors.black54,
+                        'Welcome Sazzad',
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          color: AppColors.primary,
+                          fontWeight: FontWeight.w700,
                         ),
-                        textAlign: TextAlign.center,
                       ),
-                      SizedBox(height: 16),
-
-                      MasonryGridView.count(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        crossAxisCount: 2,
-                        itemCount: 8,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 16,
-                        itemBuilder: (context, index) {
-                          final category =
-                              staticCategories[index % staticCategories.length];
-                          return ServiceCategoryCard(
-                            categoryIconData: category['icon'] as IconData,
-                            serviceCount: category['count'] as String,
-                            serviceName: category['name'] as String,
-                            onTapViewSubService:
-                                category['onTap'] as VoidCallback,
-                            gradient: AppColors
-                                .gradients[index % AppColors.gradients.length],
-                          );
-                        },
+                      SizedBox(width: 5),
+                      Assets.animations.handWave.lottie(height: 35),
+                    ],
+                  ),
+                  const SizedBox(height: 24),
+                  const Row(
+                    children: [
+                      CountCard(
+                        count: "125",
+                        iconData: Icons.calendar_today_outlined,
+                        text: "Total Booking",
+                        gradient: LinearGradient(
+                          colors: AppColors.gradientPrimary,
+                        ),
+                      ),
+                      SizedBox(width: 16),
+                      CountCard(
+                        count: "98",
+                        iconData: Icons.check_circle_outline,
+                        text: "Confirm Bookings",
+                        gradient: LinearGradient(
+                          colors: AppColors.gradientSecondary,
+                        ),
                       ),
                     ],
                   ),
-                ),
-              ],
+                  const SizedBox(height: 24),
+                  OfferCard(
+                    discount: "30%",
+                    discountText: "discount on all services",
+                    exclusiveOfferText:
+                        "Exclusive discount for our valued customers",
+                    validDate: "December 31, 2024",
+                    onClaimOffer: () {
+                      debugPrint("Claim Offer tapped!");
+                    },
+                  ),
+                  const SizedBox(height: 24),
+                  CustomCard(
+                    padding: EdgeInsets.symmetric(vertical: 24, horizontal: 16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.grid_on_outlined,
+                              color: AppColors.primary,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              'Service Categories',
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 20,
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: 4),
+                        Text(
+                          'Choose the appropriate category to view available services',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: Colors.black54,
+                          ),
+                          textAlign: TextAlign.center,
+                        ),
+                        SizedBox(height: 16),
+
+                        MasonryGridView.count(
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          crossAxisCount: 2,
+                          itemCount: 8,
+                          crossAxisSpacing: 16,
+                          mainAxisSpacing: 16,
+                          itemBuilder: (context, index) {
+                            final category =
+                                staticCategories[index %
+                                    staticCategories.length];
+                            return ServiceCategoryCard(
+                              categoryIconData: category['icon'] as IconData,
+                              serviceCount: category['count'] as String,
+                              serviceName: category['name'] as String,
+                              onTapViewSubService:
+                                  category['onTap'] as VoidCallback,
+                              gradient:
+                                  AppColors.gradients[index %
+                                      AppColors.gradients.length],
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

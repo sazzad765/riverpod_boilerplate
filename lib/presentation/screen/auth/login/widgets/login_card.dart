@@ -71,7 +71,7 @@ class LoginCard extends StatelessWidget {
                   ),
                 ),
                 onPressed: () {
-                  context.router.pushPath(AppRouter.home);
+                  context.router.pushPath(AppRouter.main);
                 },
                 child: Ink(
                   decoration: BoxDecoration(
