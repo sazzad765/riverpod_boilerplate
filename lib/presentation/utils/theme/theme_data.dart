@@ -13,7 +13,7 @@ ThemeData lightTheme = ThemeData(
   visualDensity: VisualDensity.adaptivePlatformDensity,
 
   appBarTheme: AppBarTheme(
-    backgroundColor: AppColorsSchemes.lightColorScheme.surfaceContainerHigh,
+    backgroundColor: Colors.white,
     foregroundColor: AppColorsSchemes.lightColorScheme.onSurface,
     elevation: 0,
     iconTheme: IconThemeData(

@@ -4,6 +4,7 @@ import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/auth/login/widgets/google_login_button.dart';
 import 'package:service_app/presentation/screen/auth/login/widgets/login_text_field.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 
@@ -71,7 +72,10 @@ class LoginCard extends StatelessWidget {
                   ),
                 ),
                 onPressed: () {
-                  context.router.pushPath(AppRouter.main);
+                  context.router.pushAndPopUntil(
+                    MainRoute(),
+                    predicate: (route) => false,
+                  );
                 },
                 child: Ink(
                   decoration: BoxDecoration(

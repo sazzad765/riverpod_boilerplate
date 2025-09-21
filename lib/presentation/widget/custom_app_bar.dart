@@ -28,24 +28,25 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       backgroundColor: backgroundColor,
       elevation: 0,
-      title: titleWidget ??
+      title:
+          titleWidget ??
           Text(
             title,
-            style: theme.textTheme.headlineSmall?.copyWith(
-              color: Colors.black,
-            ),
+            style: theme.textTheme.headlineSmall?.copyWith(color: Colors.black),
           ),
       centerTitle: centerTitle ?? true,
       titleSpacing: 0,
       actions: actions,
       surfaceTintColor: Colors.transparent,
       leadingWidth: 70,
-      leading: Center(
-        child: Padding(
-          padding: const EdgeInsets.only(left: 8),
-          child: leading ?? const CustomBackButton(),
-        ),
-      ),
+      leading: Navigator.of(context).canPop()
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.only(left: 8),
+                child: leading ?? const CustomBackButton(),
+              ),
+            )
+          : null,
       bottom: bottom,
     );
   }
