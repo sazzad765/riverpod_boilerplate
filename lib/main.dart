@@ -4,7 +4,6 @@ import 'package:service_app/injection_container.dart';
 import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/auth/provider/auth_provider.dart';
 import 'package:service_app/presentation/screen/home/provider/home_provider.dart';
-import 'package:service_app/presentation/screen/profile/provider/profile_provider.dart';
 import 'package:service_app/presentation/service/locale_provider.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/theme/theme_data.dart';
@@ -31,7 +30,7 @@ class _MyAppState extends State<MyApp> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (context) => AuthProvider()),
-        ChangeNotifierProvider(create: (context) => ProfileProvider()),
+        // ChangeNotifierProvider(create: (context) => ProfileProvider()),
         ChangeNotifierProvider(create: (context) => HomeProvider()),
       ],
       child: ChangeNotifierProvider(

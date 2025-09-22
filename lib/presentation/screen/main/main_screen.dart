@@ -1,6 +1,8 @@
 import 'package:auto_route/annotations.dart';
 import 'package:flutter/material.dart';
+import 'package:service_app/presentation/screen/booking_list/booking_list_screen.dart';
 import 'package:service_app/presentation/screen/home/home_screen.dart';
+import 'package:service_app/presentation/screen/profile/profile_screen.dart';
 import 'package:service_app/presentation/screen/sub_service/sub_service_screen.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
@@ -19,8 +21,8 @@ class _MainScreenState extends State<MainScreen> {
   final List<Widget> _screens = const [
     HomeScreen(),
     SubServiceScreen(),
-    Center(child: Text("⚙️ Settings")),
-    Center(child: Text("⚙️ Settings")),
+    BookingListScreen(),
+    ProfileScreen(),
   ];
 
   @override

@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:service_app/presentation/utils/theme/app_color.dart';
+import 'package:service_app/presentation/widget/custom_card.dart';
+
+class ProfileCard extends StatelessWidget {
+  const ProfileCard({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return CustomCard(
+      elevation: 5,
+      padding: const EdgeInsets.all(16),
+      margin: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          CustomCard(
+            padding: const EdgeInsets.all(24),
+            borderRadius: 100,
+            gradient: LinearGradient(colors: AppColors.gradientPrimary),
+            child: const Icon(
+              Icons.person_2_outlined,
+              size: 35,
+              color: Colors.white,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            'John Doe',
+            style: theme.textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+              fontSize: 18,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Column(
+                children: [
+                  Text(
+                    '0',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: Colors.blueAccent,
+                    ),
+                  ),
+                  Text('Bookings', style: theme.textTheme.labelMedium),
+                ],
+              ),
+              const SizedBox(width: 16),
+              Column(
+                children: [
+                  Text(
+                    '0',
+                    style: theme.textTheme.titleLarge?.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: AppColors.deepPurple,
+                    ),
+                  ),
+                  Text('Favorites', style: theme.textTheme.labelMedium),
+                ],
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

@@ -4,6 +4,7 @@ import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:service_app/gen/assets.gen.dart';
 import 'package:service_app/presentation/screen/home/widget/offer_card.dart';
 import 'package:service_app/presentation/screen/home/widget/service_category_card.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
@@ -200,6 +201,9 @@ class _HomeScreenState extends State<HomeScreen> {
                               gradient:
                                   AppColors.gradients[index %
                                       AppColors.gradients.length],
+                              onTap: () {
+                                context.router.pushPath(AppRouter.subServices);
+                              },
                             );
                           },
                         ),

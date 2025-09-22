@@ -28,7 +28,10 @@ ThemeData lightTheme = ThemeData(
       if (states.contains(WidgetState.selected)) {
         return TextStyle(color: AppColors.primary, fontWeight: FontWeight.bold);
       }
-      return const TextStyle(color: Colors.black54, fontWeight: FontWeight.bold);
+      return const TextStyle(
+        color: Colors.black54,
+        fontWeight: FontWeight.bold,
+      );
     }),
     iconTheme: WidgetStateProperty.resolveWith((states) {
       if (states.contains(WidgetState.selected)) {
@@ -40,7 +43,7 @@ ThemeData lightTheme = ThemeData(
 
   cardTheme: CardThemeData(
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-    color: AppColorsSchemes.lightColorScheme.surfaceContainerLow,
+    color: Colors.white,
     margin: EdgeInsets.zero,
   ),
 

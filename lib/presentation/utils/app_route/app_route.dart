@@ -12,6 +12,8 @@ class AppRouter extends RootStackRouter {
   static const String otp = '/otp';
   static const String forgetPassword = '/forgetPassword';
   static const String profile = '/profile';
+  static const String serviceCompanies = '/serviceCompanies';
+  static const String subServices = '/subServices';
 
   @override
   List<AutoRoute> get routes => [
@@ -22,6 +24,8 @@ class AppRouter extends RootStackRouter {
     AutoRoute(path: otp, page: OtpRoute.page),
     AutoRoute(path: registration, page: RegistrationRoute.page),
     AutoRoute(path: home, page: HomeRoute.page),
+    AutoRoute(path: serviceCompanies, page: ServiceCompaniesRoute.page),
+    AutoRoute(path: subServices, page: SubServiceRoute.page),
     // AutoRoute(path: profile, page: ProfileRoute.page),
   ];
 }

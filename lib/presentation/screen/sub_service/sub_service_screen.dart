@@ -1,8 +1,10 @@
 import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart'; // Required for ScrollDirection
 import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/sub_service/widget/sub_category_item.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
@@ -271,7 +273,11 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
                               isFavorite: item['isFavorite'] as bool,
                               backgroundColor: const Color(0xFF055BAF),
                               // Example color
-                              onTap: () {},
+                              onTap: () {
+                                context.router.pushPath(
+                                  AppRouter.serviceCompanies,
+                                );
+                              },
                               onFavoriteTap: () {},
                             ),
                           );

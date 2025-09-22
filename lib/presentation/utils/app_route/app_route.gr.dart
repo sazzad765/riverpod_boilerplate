@@ -27,6 +27,9 @@ import 'package:service_app/presentation/screen/splash/splash_screen.dart'
 import 'package:service_app/presentation/screen/sub_service/sub_service_screen.dart'
     as _i8;
 
+import 'package:service_app/presentation/screen/service_companys/service_companies_screen.dart'
+    as _i9;
+
 /// generated route for
 /// [_i1.ForgetPasswordScreen]
 class ForgetPasswordRoute extends _i9.PageRouteInfo<void> {
@@ -267,4 +270,18 @@ class SubServiceRouteArgs {
 
   @override
   int get hashCode => key.hashCode ^ id.hashCode;
+}
+
+class ServiceCompaniesRoute extends _i9.PageRouteInfo<void> {
+  const ServiceCompaniesRoute({List<_i9.PageRouteInfo>? children})
+    : super(ServiceCompaniesRoute.name, initialChildren: children);
+
+  static const String name = 'ServiceCompaniesRoute';
+
+  static _i9.PageInfo page = _i9.PageInfo(
+    name,
+    builder: (data) {
+      return const _i9.ServiceCompaniesScreen();
+    },
+  );
 }

@@ -32,17 +32,15 @@ class AppColors {
   static const Color darkRed = Color(0xFFA60437);
   static const Color checkIn = secondary;
   static const Color checkOut = primary;
+  static const Color deepPurple = Color(0xFF682DA8);
 
   // Gradients
   static const List<Color> appGradient = [
-    Color(0xFFF3E7E9),
+    Color(0xFFF4EBED),
     Color(0xFFE3EEFF),
     Color(0xFFE7E9FF),
   ];
-  static const List<Color> gradientPrimary = [
-    primary,
-    Color(0xFF682DA8), // Deep Purple
-  ];
+  static const List<Color> gradientPrimary = [primary, deepPurple];
 
   static const List<Color> gradientSecondary = [red, darkRed];
 

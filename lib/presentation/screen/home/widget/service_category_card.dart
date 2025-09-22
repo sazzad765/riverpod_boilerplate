@@ -9,6 +9,7 @@ class ServiceCategoryCard extends StatelessWidget {
   final String serviceName;
   final VoidCallback onTapViewSubService;
   final Gradient? gradient;
+  final void Function()? onTap;
 
   const ServiceCategoryCard({
     super.key,
@@ -17,12 +18,14 @@ class ServiceCategoryCard extends StatelessWidget {
     required this.serviceName,
     required this.onTapViewSubService,
     this.gradient,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
     return CustomCard(
+      onTap: onTap,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       gradient:
           gradient ??

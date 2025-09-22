@@ -6,7 +6,6 @@ import 'package:service_app/domain/model/base_response.dart';
 import 'package:service_app/presentation/enum/otp_type.dart';
 import 'package:service_app/presentation/enum/toast_type.dart';
 import 'package:service_app/presentation/screen/auth/provider/auth_provider.dart';
-import 'package:service_app/presentation/screen/profile/provider/profile_provider.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/widget/button_loader.dart';
