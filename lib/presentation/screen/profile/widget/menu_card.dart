@@ -23,7 +23,7 @@ class MenuCard extends StatelessWidget {
     final TextTheme textTheme = theme.textTheme;
 
     return CustomCard(
-      elevation: 5,
+      elevation: 0,
       padding: const EdgeInsets.all(16.0),
       margin: EdgeInsets.fromLTRB(16, 0, 16, 16),
       onTap: onTap,

@@ -9,8 +9,8 @@ class ProfileCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return CustomCard(
-      elevation: 5,
-      padding: const EdgeInsets.all(16),
+      elevation: 0,
+      padding: EdgeInsets.symmetric(vertical: 24, horizontal: 16),
       margin: const EdgeInsets.all(16),
       child: Column(
         children: [
@@ -40,21 +40,21 @@ class ProfileCard extends StatelessWidget {
                 children: [
                   Text(
                     '0',
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
                       color: Colors.blueAccent,
                     ),
                   ),
                   Text('Bookings', style: theme.textTheme.labelMedium),
                 ],
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: 24),
               Column(
                 children: [
                   Text(
                     '0',
-                    style: theme.textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.bold,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
                       color: AppColors.deepPurple,
                     ),
                   ),

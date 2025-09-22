@@ -43,6 +43,10 @@ class AppColors {
   static const List<Color> gradientPrimary = [primary, deepPurple];
 
   static const List<Color> gradientSecondary = [red, darkRed];
+  static const List<Color> gradientBooking = [
+    Color(0xFF64D365),
+    Color(0xFF157516),
+  ];
 
   static const List<LinearGradient> gradients = [
     LinearGradient(

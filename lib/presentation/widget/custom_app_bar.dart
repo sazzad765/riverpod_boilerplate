@@ -35,6 +35,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
             style: theme.textTheme.titleLarge?.copyWith(
               color: Colors.black,
               fontWeight: FontWeight.w500,
+              fontSize: 18,
             ),
           ),
       centerTitle: centerTitle ?? true,

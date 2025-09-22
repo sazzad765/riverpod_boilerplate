@@ -17,7 +17,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    // Cycle through AppColors.gradients for the MenuCards
     final gradients = AppColors.gradients;
     int gradientIndex = 0;
 
