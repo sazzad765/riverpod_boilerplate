@@ -39,7 +39,7 @@ class _MyAppState extends State<MyApp> {
           builder: (context, value, child) {
             return MaterialApp.router(
               debugShowCheckedModeBanner: false,
-              title: '100 Takar Shikkha',
+              title: 'Servi',
               theme: lightTheme,
               // darkTheme: darkTheme,
               routerConfig: _appRouter.config(),
