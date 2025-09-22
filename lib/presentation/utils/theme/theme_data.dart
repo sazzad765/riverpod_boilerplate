@@ -84,19 +84,19 @@ ThemeData lightTheme = ThemeData(
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(7),
       borderSide: BorderSide(
-        color: AppColorsSchemes.lightColorScheme.outline.withValues(alpha: 0.2),
+        color: AppColorsSchemes.lightColorScheme.outline.withValues(alpha: 0.4),
       ),
     ),
     enabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(7),
       borderSide: BorderSide(
-        color: AppColorsSchemes.lightColorScheme.outline.withValues(alpha: 0.2),
+        color: AppColorsSchemes.lightColorScheme.outline.withValues(alpha: 0.4),
       ),
     ),
     disabledBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(7),
       borderSide: BorderSide(
-        color: AppColorsSchemes.lightColorScheme.outline.withValues(alpha: 0.1),
+        color: AppColorsSchemes.lightColorScheme.outline.withValues(alpha: 0.2),
       ),
     ),
     focusedBorder: OutlineInputBorder(

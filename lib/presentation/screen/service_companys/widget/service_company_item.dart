@@ -171,14 +171,16 @@ class ServiceCompanyItem extends StatelessWidget {
                     Expanded(
                       flex: 2,
                       child: OutlinedButton(
-                        onPressed: () {},
-                        child: Text('Book Now'),
+                        onPressed: () {
+                          context.router.pushPath(AppRouter.booking);
+                        },
                         style: OutlinedButton.styleFrom(
                           padding: EdgeInsets.symmetric(vertical: 10),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8),
                           ),
                         ),
+                        child: Text('Book Now'),
                       ),
                     ),
                     SizedBox(width: 8),
