@@ -7,6 +7,10 @@ class SharePrefImpl extends SharePref {
   static const _kUserIdKey = '_user_id_key_';
   static const _kUserRoleKey = '_user_role_key_';
   static const _kLanguageKey = '_language_key_';
+  // Notification keys
+  static const _kBookingNotificationKey = '_booking_notification_key_';
+  static const _kMessageNotificationKey = '_message_notification_key_';
+  static const _kSoundEnabledKey = '_sound_enabled_key_';
 
   final SharedPreferences _prefs;
 
@@ -55,4 +59,31 @@ class SharePrefImpl extends SharePref {
   @override
   void setLanguage({required String languageCode}) =>
       _prefs.setString(_kLanguageKey, languageCode);
+
+  // -----------------------
+  // Notification Preferences
+  // -----------------------
+  @override
+  Future<bool?> getBookingNotification() async =>
+      _prefs.getBool(_kBookingNotificationKey) ?? true;
+
+  @override
+  Future<void> setBookingNotification(bool value) async =>
+      await _prefs.setBool(_kBookingNotificationKey, value);
+
+  @override
+  Future<bool?> getMessageNotification() async =>
+      _prefs.getBool(_kMessageNotificationKey) ?? true;
+
+  @override
+  Future<void> setMessageNotification(bool value) async =>
+      await _prefs.setBool(_kMessageNotificationKey, value);
+
+  @override
+  Future<bool?> getSoundEnabled() async =>
+      _prefs.getBool(_kSoundEnabledKey) ?? true;
+
+  @override
+  Future<void> setSoundEnabled(bool value) async =>
+      await _prefs.setBool(_kSoundEnabledKey, value);
 }

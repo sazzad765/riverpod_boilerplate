@@ -1,5 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:service_app/presentation/screen/notification_setting/notification_setting_screen.dart';
 import 'package:service_app/presentation/screen/profile/widget/menu_card.dart';
 import 'package:service_app/presentation/screen/profile/widget/profile_card.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
@@ -15,6 +16,13 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  void showNotificationSettings() {
+    showDialog(
+      builder: (context) => NotificationSettingScreen(),
+      context: context,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -51,7 +59,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 icon: Icons.notifications_none_rounded,
                 title: 'Notification',
                 gradient: gradients[gradientIndex++ % gradients.length],
-                onTap: () {},
+                onTap: showNotificationSettings,
                 subtitle: 'Manage your notifications',
               ),
               MenuCard(
