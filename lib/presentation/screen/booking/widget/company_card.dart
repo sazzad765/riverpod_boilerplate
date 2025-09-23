@@ -16,7 +16,7 @@ class CompanyCard extends StatelessWidget {
       child: Row(
         children: [
           CustomCard(
-            backgroundColor: Colors.amberAccent,
+            backgroundColor: Colors.blueGrey,
             child: SizedBox(height: 60, width: 60),
           ),
           SizedBox(width: 16),

@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:service_app/presentation/screen/profile/widget/menu_card.dart';
 import 'package:service_app/presentation/screen/profile/widget/profile_card.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
 
@@ -41,7 +42,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 icon: Icons.favorite_border_rounded,
                 title: 'Favorites',
                 gradient: gradients[gradientIndex++ % gradients.length],
-                onTap: () {},
+                onTap: () {
+                  context.router.pushPath(AppRouter.favorite);
+                },
                 subtitle: 'View Favorites',
               ),
               MenuCard(

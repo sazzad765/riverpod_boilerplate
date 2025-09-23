@@ -107,7 +107,7 @@ ThemeData lightTheme = ThemeData(
       borderRadius: BorderRadius.circular(7),
       borderSide: BorderSide(color: AppColorsSchemes.lightColorScheme.error),
     ),
-    contentPadding: const EdgeInsets.symmetric(vertical: 13, horizontal: 20),
+    contentPadding: const EdgeInsets.symmetric(vertical: 13, horizontal: 16),
     prefixIconColor: WidgetStateColor.resolveWith(
       (states) => states.contains(WidgetState.focused)
           ? AppColorsSchemes.lightColorScheme.onSurface

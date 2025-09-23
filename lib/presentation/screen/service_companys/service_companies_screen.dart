@@ -93,7 +93,9 @@ class _ServiceCompaniesScreenState extends State<ServiceCompaniesScreen> {
                         child: Text(
                           '5 Companies available',
                           textAlign: TextAlign.center,
-                          style: textTheme.titleSmall?.copyWith(),
+                          style: textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                     )

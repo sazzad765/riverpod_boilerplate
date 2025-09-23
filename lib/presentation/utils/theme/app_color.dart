@@ -36,7 +36,7 @@ class AppColors {
 
   // Gradients
   static const List<Color> appGradient = [
-    Color(0xFFF4EBED),
+    Color(0xFFF6F1F1),
     Color(0xFFE3EEFF),
     Color(0xFFE7E9FF),
   ];
@@ -47,6 +47,8 @@ class AppColors {
     Color(0xFF64D365),
     Color(0xFF157516),
   ];
+
+  static const List<Color> gradientTime = [deepPurple, darkRed];
 
   static const List<LinearGradient> gradients = [
     LinearGradient(

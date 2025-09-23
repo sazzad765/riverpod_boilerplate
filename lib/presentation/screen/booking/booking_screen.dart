@@ -68,6 +68,14 @@ class _BookingScreenState extends State<BookingScreen> {
                       controller: _dateController,
                       onTap: () {},
                       readOnly: true,
+                      decoration: InputDecoration(
+                        hint: Text(
+                          'dd/mm/yyyy',
+                          style: textTheme.bodyLarge?.copyWith(
+                            color: AppColors.outline,
+                          ),
+                        ),
+                      ),
                     ),
                     SizedBox(height: 16),
                     Row(
@@ -97,11 +105,22 @@ class _BookingScreenState extends State<BookingScreen> {
                       padding: EdgeInsets.only(left: 16),
                       itemBuilder: (context, index) {
                         int hour = index + 9;
-                        return Text(
-                          '$hour:00',
-                          style: textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
+                        bool isSelected = hour == 11;
+                        return CustomCard(
+                          borderRadius: 6,
+                          padding: EdgeInsets.symmetric(vertical: 6),
+                          gradient: isSelected
+                              ? LinearGradient(colors: AppColors.gradientTime)
+                              : null,
+                          child: Center(
+                            child: Text(
+                              '$hour:00',
+                              style: textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 14,
+                                color: isSelected ? Colors.white : null,
+                              ),
+                            ),
                           ),
                         );
                       },
@@ -124,7 +143,19 @@ class _BookingScreenState extends State<BookingScreen> {
                       ],
                     ),
                     SizedBox(height: 8),
-                    TextFormField(controller: _phoneController, onTap: () {}),
+                    TextFormField(
+                      decoration: InputDecoration(
+                        hint: Text(
+                          '+966xxxxxxxx',
+                          style: textTheme.bodyLarge?.copyWith(
+                            color: AppColors.outline,
+                          ),
+                        ),
+                      ),
+                      keyboardType: TextInputType.phone,
+                      controller: _phoneController,
+                      onTap: () {},
+                    ),
                     SizedBox(height: 16),
                     Row(
                       children: [
@@ -147,6 +178,14 @@ class _BookingScreenState extends State<BookingScreen> {
                       controller: _additionalController,
                       onTap: () {},
                       maxLines: 3,
+                      decoration: InputDecoration(
+                        hint: Text(
+                          'Any additional details you want to add...',
+                          style: textTheme.bodyLarge?.copyWith(
+                            color: AppColors.outline,
+                          ),
+                        ),
+                      ),
                     ),
                     Text('Optional', style: textTheme.bodySmall),
 

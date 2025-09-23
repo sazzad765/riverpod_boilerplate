@@ -35,6 +35,9 @@ import 'package:service_app/presentation/screen/splash/splash_screen.dart'
 import 'package:service_app/presentation/screen/sub_service/sub_service_screen.dart'
     as _i12;
 
+import 'package:service_app/presentation/screen/favorites/favorites_screen.dart'
+    as _i13;
+
 /// generated route for
 /// [_i1.BookingScreen]
 class BookingRoute extends _i13.PageRouteInfo<void> {
@@ -291,6 +294,20 @@ class SplashRoute extends _i13.PageRouteInfo<void> {
     name,
     builder: (data) {
       return const _i11.SplashScreen();
+    },
+  );
+}
+
+class FavoritesRoute extends _i13.PageRouteInfo<void> {
+  const FavoritesRoute({List<_i13.PageRouteInfo>? children})
+    : super(FavoritesRoute.name, initialChildren: children);
+
+  static const String name = 'FavoritesRoute';
+
+  static _i13.PageInfo page = _i13.PageInfo(
+    name,
+    builder: (data) {
+      return const _i13.FavoritesScreen();
     },
   );
 }

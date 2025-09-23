@@ -150,7 +150,7 @@ class ServiceCompanyItem extends StatelessWidget {
                                 colors: AppColors.gradientPrimary,
                               ),
                               borderRadius: BorderRadius.all(
-                                Radius.circular(12),
+                                Radius.circular(8),
                               ),
                             ),
                             child: Container(

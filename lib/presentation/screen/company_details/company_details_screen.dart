@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
@@ -148,9 +149,9 @@ class _CompanyDetailsScreenState extends State<CompanyDetailsScreen> {
                   CustomCard(
                     borderRadius: 8,
                     padding: EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-                    backgroundColor: Colors.black.withValues(alpha: .1),
+                    backgroundColor: Colors.black.withValues(alpha: .03),
                     child: Text(
-                      'Professional house cleaning services with safe and eco-friendly materials',
+                      'Professional house cleaning services with safe and eco-friendly materials. Our team is dedicated to providing top-notch cleaning solutions for your home or office.',
                       style: textTheme.bodyMedium?.copyWith(
                         color: Colors.grey[700],
                       ),
@@ -256,7 +257,9 @@ class _CompanyDetailsScreenState extends State<CompanyDetailsScreen> {
                         child: SizedBox(
                           height: 40,
                           child: ElevatedButton(
-                            onPressed: () {},
+                            onPressed: () {
+                              context.router.pushPath(AppRouter.booking);
+                            },
                             style: ElevatedButton.styleFrom(
                               padding: EdgeInsets.zero,
                               shape: RoundedRectangleBorder(
