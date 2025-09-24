@@ -8,9 +8,10 @@ class SharePrefImpl extends SharePref {
   static const _kUserRoleKey = '_user_role_key_';
   static const _kLanguageKey = '_language_key_';
   // Notification keys
-  static const _kBookingNotificationKey = '_booking_notification_key_';
-  static const _kMessageNotificationKey = '_message_notification_key_';
+  static const _kEnabledTopics = '_enabled_topics_';
   static const _kSoundEnabledKey = '_sound_enabled_key_';
+
+
 
   final SharedPreferences _prefs;
 
@@ -64,26 +65,23 @@ class SharePrefImpl extends SharePref {
   // Notification Preferences
   // -----------------------
   @override
-  Future<bool?> getBookingNotification() async =>
-      _prefs.getBool(_kBookingNotificationKey) ?? true;
+  Future<Set<String>> getEnabledTopics() async {
+    final list = _prefs.getStringList(_kEnabledTopics);
+    return list == null ? <String>{} : list.toSet();
+  }
 
   @override
-  Future<void> setBookingNotification(bool value) async =>
-      await _prefs.setBool(_kBookingNotificationKey, value);
+  Future<void> setEnabledTopics(Set<String> topics) async {
+    await _prefs.setStringList(_kEnabledTopics, topics.toList());
+  }
 
   @override
-  Future<bool?> getMessageNotification() async =>
-      _prefs.getBool(_kMessageNotificationKey) ?? true;
+  Future<bool?> getSoundEnabled() async {
+    return _prefs.getBool(_kSoundEnabledKey) ?? true;
+  }
 
   @override
-  Future<void> setMessageNotification(bool value) async =>
-      await _prefs.setBool(_kMessageNotificationKey, value);
-
-  @override
-  Future<bool?> getSoundEnabled() async =>
-      _prefs.getBool(_kSoundEnabledKey) ?? true;
-
-  @override
-  Future<void> setSoundEnabled(bool value) async =>
-      await _prefs.setBool(_kSoundEnabledKey, value);
+  Future<void> setSoundEnabled(bool value) async {
+    await _prefs.setBool(_kSoundEnabledKey, value);
+  }
 }

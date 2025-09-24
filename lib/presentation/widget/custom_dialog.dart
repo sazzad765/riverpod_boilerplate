@@ -41,42 +41,51 @@ class _CustomDialogState extends State<CustomDialog> {
           children: [
             if (widget.title != null)
               Container(
-                height: 45,
+                height: 60,
                 color: widget.titleBackground,
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    if (widget.showCloseIcon) const SizedBox(width: 40),
+                    if (widget.showCloseIcon) const SizedBox(width: 32),
                     Expanded(
                       child: Text(
                         widget.title ?? '',
-                        textAlign: TextAlign.center,
+                        textAlign: TextAlign.start,
                         style: theme.textTheme.titleLarge?.copyWith(
-                          color: widget.titleColor,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w500,
                         ),
                       ),
                     ),
                     if (widget.showCloseIcon)
                       SizedBox(
-                        width: 40,
+                        width: 60,
                         child: IconButton(
-                          onPressed: widget.onClose ??
+                          padding: EdgeInsets.all(8),
+                          onPressed:
+                              widget.onClose ??
                               () {
                                 Navigator.pop(context);
                               },
-                          icon: const Icon(FontAwesomeIcons.xmark),
+                          icon: const Icon(
+                            FontAwesomeIcons.xmark,
+                            size: 16,
+                            color: Colors.black,
+                          ),
                         ),
                       ),
                   ],
                 ),
               ),
-            if (widget.title != null)
-              const Divider(
-                thickness: 1,
-                height: 1,
-                endIndent: 10,
-                indent: 10,
-                color: Colors.black12,
-              ),
+            // if (widget.title != null)
+            //   const Divider(
+            //     thickness: 1,
+            //     height: 1,
+            //     endIndent: 10,
+            //     indent: 10,
+            //     color: Colors.black12,
+            //   ),
             Flexible(
               child: Container(
                 padding: widget.padding ?? const EdgeInsets.all(16),

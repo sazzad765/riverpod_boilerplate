@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:service_app/domain/share_pref/shared_pref.dart';
 import 'package:service_app/injection_container.dart';
+import 'package:service_app/presentation/screen/notification_setting/widget/notification_setting_item.dart';
 import 'package:service_app/presentation/widget/custom_dialog.dart';
+import 'package:service_app/presentation/widget/loading.dart';
 import 'package:service_app/service/notification_service.dart';
+import 'package:service_app/service/notification_topics.dart';
 
 class NotificationSettingScreen extends StatefulWidget {
   const NotificationSettingScreen({super.key});
@@ -13,86 +16,135 @@ class NotificationSettingScreen extends StatefulWidget {
 }
 
 class _NotificationSettingScreenState extends State<NotificationSettingScreen> {
-  bool bookingNotifications = true;
-  bool messageNotifications = true;
-  bool soundEnabled = true;
+  Future<void>? _initFuture;
+  Set<String> enabledTopics = {};
+  bool soundEnabled = true; // Sound toggle
+  final allTopics = NotificationTopic.values;
+
+  bool isProcessing = false; // loader for async actions
 
   @override
   void initState() {
     super.initState();
-    _initPreferences();
+    _initFuture = _loadPrefs();
   }
 
-  Future<void> _initPreferences() async {
-    final sharePref = getIt.get<SharePref>();
+  Future<void> _loadPrefs() async {
+    final pref = getIt.get<SharePref>();
+    final savedTopics = await pref.getEnabledTopics();
+    final savedSound = await pref.getSoundEnabled() ?? true;
 
-    final booking = await sharePref.getBookingNotification();
-    final message = await sharePref.getMessageNotification();
-    final sound = await sharePref.getSoundEnabled();
+    soundEnabled = savedSound;
+
+    if (savedTopics.isEmpty) {
+      final defaultTopics = allTopics.map((e) => e.name).toSet();
+      await pref.setEnabledTopics(defaultTopics);
+      await NotificationService.subscribeAll(allTopics);
+      enabledTopics = defaultTopics;
+    } else {
+      enabledTopics = savedTopics;
+    }
+  }
+
+  Future<void> _toggleTopic(NotificationTopic topic, bool enabled) async {
+    setState(() => isProcessing = true);
+
+    final pref = getIt.get<SharePref>();
+    final updated = Set<String>.from(enabledTopics);
+
+    if (enabled) {
+      updated.add(topic.name);
+      await NotificationService.subscribe(topic);
+    } else {
+      updated.remove(topic.name);
+      await NotificationService.unsubscribe(topic);
+    }
+
+    await pref.setEnabledTopics(updated);
 
     setState(() {
-      bookingNotifications = booking ?? true;
-      messageNotifications = message ?? true;
-      soundEnabled = sound ?? true;
+      enabledTopics = updated;
+      isProcessing = false;
     });
   }
 
-  Future<void> _onBookingChanged(bool value) async {
-    final sharePref = getIt.get<SharePref>();
-    setState(() => bookingNotifications = value);
-    await sharePref.setBookingNotification(value);
+  Future<void> _toggleSound(bool value) async {
+    setState(() => isProcessing = true);
 
-    if (value) {
-      await NotificationService.subscribeToTopic('booking');
-    } else {
-      await NotificationService.unsubscribeFromTopic('booking');
-    }
-  }
+    final pref = getIt.get<SharePref>();
+    await pref.setSoundEnabled(value);
 
-  Future<void> _onMessageChanged(bool value) async {
-    final sharePref = getIt.get<SharePref>();
-    setState(() => messageNotifications = value);
-    await sharePref.setMessageNotification(value);
-
-    if (value) {
-      await NotificationService.subscribeToTopic('message');
-    } else {
-      await NotificationService.unsubscribeFromTopic('message');
-    }
-  }
-
-  Future<void> _onSoundChanged(bool value) async {
-    final sharePref = getIt.get<SharePref>();
-    setState(() => soundEnabled = value);
-    await sharePref.setSoundEnabled(value);
+    setState(() {
+      soundEnabled = value;
+      isProcessing = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return CustomDialog(
       title: 'Notification Settings',
-      content: ListView(
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
+      content: Stack(
         children: [
-          SwitchListTile(
-            title: const Text('Booking Notifications'),
-            subtitle: const Text('Get notified about booking updates'),
-            value: bookingNotifications,
-            onChanged: _onBookingChanged,
+          SingleChildScrollView(
+            child: FutureBuilder<void>(
+              future: _initFuture,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return const Loading();
+                }
+                if (snapshot.hasError) {
+                  return Center(child: Text('Error: ${snapshot.error}'));
+                }
+
+                return ListView(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    NotificationSettingItem(
+                      title: 'Sound',
+                      value: soundEnabled,
+                      onChanged: _toggleSound,
+                    ),
+
+                    // Notification topics
+                    ...allTopics.map(
+                      (topic) => NotificationSettingItem(
+                        title: topic.title,
+                        value: enabledTopics.contains(topic.name),
+                        onChanged: (val) => _toggleTopic(topic, val),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
           ),
-          const Divider(),
-          SwitchListTile(
-            title: const Text('Message Notifications'),
-            subtitle: const Text('Get notified when you receive messages'),
-            value: messageNotifications,
-            onChanged: _onMessageChanged,
-          ),
-          const Divider(),
-          SwitchListTile(
-            title: const Text('Sound'),
-            subtitle: const Text('Play a sound for incoming notifications'),
-            value: soundEnabled,
-            onChanged: _onSoundChanged,
-          ),
+
+          // Loader overlay
+          if (isProcessing)
+            Positioned.fill(
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: Colors.black.withValues(alpha: 0.03),
+                    borderRadius: BorderRadius.circular(16),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.03),
+                        blurRadius: 12,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: const Loading(),
+                ),
+              ),
+            ),
         ],
       ),
     );

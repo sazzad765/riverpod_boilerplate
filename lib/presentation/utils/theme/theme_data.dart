@@ -46,6 +46,7 @@ ThemeData lightTheme = ThemeData(
     color: Colors.white,
     margin: EdgeInsets.zero,
   ),
+  dialogTheme: DialogThemeData(backgroundColor: Colors.white),
 
   datePickerTheme: DatePickerThemeData(
     headerBackgroundColor: AppColors.primary,

@@ -23,12 +23,8 @@ abstract class SharePref {
   void setLanguage({required String languageCode});
 
   // Notification Preferences
-  Future<bool?> getBookingNotification();
-  Future<void> setBookingNotification(bool value);
-
-  Future<bool?> getMessageNotification();
-  Future<void> setMessageNotification(bool value);
-
+  Future<Set<String>> getEnabledTopics();
+  Future<void> setEnabledTopics(Set<String> topics);
   Future<bool?> getSoundEnabled();
   Future<void> setSoundEnabled(bool value);
 }

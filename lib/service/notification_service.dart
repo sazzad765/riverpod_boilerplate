@@ -3,8 +3,12 @@ import 'dart:developer';
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:service_app/domain/share_pref/shared_pref.dart';
+import 'package:service_app/injection_container.dart';
 import 'package:service_app/main.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
+import 'package:service_app/service/notification_topics.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class NotificationService {
   static final FirebaseMessaging messaging = FirebaseMessaging.instance;
@@ -17,23 +21,17 @@ class NotificationService {
     setupLocalNotification();
   }
 
-
-  static Future<void> subscribeToTopic(String topic) async {
-    try {
-      await messaging.subscribeToTopic(topic);
-      print('Subscribed to topic: $topic');
-    } catch (e) {
-      print('Error subscribing to topic $topic: $e');
-    }
+  static Future<void> subscribe(NotificationTopic topic) async {
+    await messaging.subscribeToTopic(topic.name);
   }
 
-  /// Unsubscribe from a topic
-  static Future<void> unsubscribeFromTopic(String topic) async {
-    try {
-      await messaging.unsubscribeFromTopic(topic);
-      print('Unsubscribed from topic: $topic');
-    } catch (e) {
-      print('Error unsubscribing from topic $topic: $e');
+  static Future<void> unsubscribe(NotificationTopic topic) async {
+    await messaging.unsubscribeFromTopic(topic.name);
+  }
+
+  static Future<void> subscribeAll(List<NotificationTopic> topics) async {
+    for (final t in topics) {
+      await subscribe(t);
     }
   }
 
@@ -69,6 +67,7 @@ class NotificationService {
 
   static Future<String?> getToken() async {
     String? token = await messaging.getToken();
+    print(token);
     return token;
   }
 
@@ -86,21 +85,34 @@ class NotificationService {
   }
 
   static Future<void> showNotification(RemoteMessage message) async {
-    const AndroidNotificationDetails androidDetails =
-        AndroidNotificationDetails(
-          'alert_channel',
-          'Attendance notification',
-          importance: Importance.max,
-          priority: Priority.max,
-        );
+    final pref = getIt.get<SharePref>();
+    final soundEnabled = await pref.getSoundEnabled() ?? true;
+    final enabledTopics = await pref.getEnabledTopics();
 
-    const DarwinNotificationDetails iosDetails = DarwinNotificationDetails(
-      presentAlert: true,
-      presentBadge: true,
-      presentSound: true,
+    String? topic = message.notification?.android?.channelId;
+
+    if (topic != null && !enabledTopics.contains(topic)) {
+      print('Notification ignored for topic: $topic');
+      return;
+    }
+
+    final androidDetails = AndroidNotificationDetails(
+      topic ?? 'default',
+      topic?.toUpperCase() ?? 'Servi Notification',
+      importance: Importance.max,
+      priority: Priority.max,
+      playSound: soundEnabled,
+      silent: !soundEnabled,
+      channelAction: AndroidNotificationChannelAction.createIfNotExists,
     );
 
-    const NotificationDetails platformDetails = NotificationDetails(
+    final iosDetails = DarwinNotificationDetails(
+      presentAlert: true,
+      presentBadge: true,
+      presentSound: soundEnabled,
+    );
+
+    final platformDetails = NotificationDetails(
       android: androidDetails,
       iOS: iosDetails,
     );
@@ -128,6 +140,4 @@ class NotificationService {
 }
 
 @pragma('vm:entry-point')
-Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  print('Handling a background message: ${message.messageId}');
-}
+Future<void> firebaseMessagingBackgroundHandler(RemoteMessage message) async {}
