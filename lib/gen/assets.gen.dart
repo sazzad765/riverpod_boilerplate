@@ -34,6 +34,16 @@ class $AssetsAnimationsGen {
   List<LottieGenImage> get values => [handWave, loading, success];
 }
 
+class $AssetsIconGen {
+  const $AssetsIconGen();
+
+  /// File path: assets/icon/icon.png
+  AssetGenImage get icon => const AssetGenImage('assets/icon/icon.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [icon];
+}
+
 class $AssetsIconsGen {
   const $AssetsIconsGen();
 
@@ -86,31 +96,19 @@ class $AssetsLogoGen {
   /// File path: assets/logo/app_logo.png
   AssetGenImage get appLogo => const AssetGenImage('assets/logo/app_logo.png');
 
-  /// File path: assets/logo/app_logo_bg.png
-  AssetGenImage get appLogoBg =>
-      const AssetGenImage('assets/logo/app_logo_bg.png');
-
   /// File path: assets/logo/launcher_icon.png
   AssetGenImage get launcherIcon =>
       const AssetGenImage('assets/logo/launcher_icon.png');
 
-  /// File path: assets/logo/splash_image.png
-  AssetGenImage get splashImage =>
-      const AssetGenImage('assets/logo/splash_image.png');
-
   /// List of all assets
-  List<AssetGenImage> get values => [
-    appLogo,
-    appLogoBg,
-    launcherIcon,
-    splashImage,
-  ];
+  List<AssetGenImage> get values => [appLogo, launcherIcon];
 }
 
 class Assets {
   const Assets._();
 
   static const $AssetsAnimationsGen animations = $AssetsAnimationsGen();
+  static const $AssetsIconGen icon = $AssetsIconGen();
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsLogoGen logo = $AssetsLogoGen();
 }

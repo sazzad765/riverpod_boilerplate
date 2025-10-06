@@ -12,7 +12,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get login => 'تسجيل الدخول';
 
   @override
-  String get username => 'اسم المستخدم';
+  String get email => 'اسم المستخدم';
 
   @override
   String get password => 'كلمة المرور';
@@ -22,4 +22,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get service => 'Service';
+
+  @override
+  String get usernameRequired => 'usernameRequired';
+
+  @override
+  String get passwordRequired => 'passwordRequired';
 }

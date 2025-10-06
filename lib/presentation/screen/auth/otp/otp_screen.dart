@@ -16,16 +16,10 @@ import 'package:provider/provider.dart';
 
 @RoutePage()
 class OtpScreen extends StatefulWidget {
-  const OtpScreen({
-    super.key,
-    required this.type,
-    required this.userId,
-    this.name,
-  });
+  const OtpScreen({super.key, required this.type, this.email});
 
   final OtpType type;
-  final int userId;
-  final String? name;
+  final String? email;
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -45,18 +39,15 @@ class _OtpScreenState extends State<OtpScreen> {
       timer!.cancel();
     }
     remainingSeconds = 30;
-    timer = Timer.periodic(
-      const Duration(seconds: 1),
-      (timer) {
-        if (remainingSeconds <= 0) {
-          timer.cancel();
-        } else {
-          setState(() {
-            remainingSeconds--;
-          });
-        }
-      },
-    );
+    timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (remainingSeconds <= 0) {
+        timer.cancel();
+      } else {
+        setState(() {
+          remainingSeconds--;
+        });
+      }
+    });
   }
 
   void registrationOtpVerify() async {
@@ -81,6 +72,29 @@ class _OtpScreenState extends State<OtpScreen> {
       //         type: ToastType.error, msg: failure.message);
       //   },
       // );
+    }
+  }
+
+  Future<void> loginOtp() async {
+    final provider = context.read<AuthProvider>();
+    if (_formKey.currentState!.validate()) {
+      _future = provider.otpVerification(
+        email: widget.email ?? '',
+        code: pinController.text,
+      );
+      final result = await _future;
+      if (!mounted) return;
+
+      if (result?.success == true) {
+        context.router.pushAndPopUntil(
+          MainRoute(),
+          predicate: (route) => false,
+        );
+      } else {
+        CustomToast.error(
+          msg: result?.message ?? 'An unknown login error occurred.',
+        );
+      }
     }
   }
 
@@ -110,8 +124,9 @@ class _OtpScreenState extends State<OtpScreen> {
     final defaultPinTheme = PinTheme(
       width: 56,
       height: 56,
-      textStyle: theme.textTheme.headlineLarge
-          ?.copyWith(color: theme.colorScheme.secondary),
+      textStyle: theme.textTheme.headlineLarge?.copyWith(
+        color: theme.colorScheme.secondary,
+      ),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(19),
         border: Border.all(color: borderColor),
@@ -126,10 +141,7 @@ class _OtpScreenState extends State<OtpScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const CustomBackButton(),
-                Text(
-                  "Verify OTP",
-                  style: theme.textTheme.headlineMedium,
-                ),
+                Text("Verify OTP", style: theme.textTheme.headlineMedium),
                 Text(
                   "A 4 digit OTP send to your phone number, please submit to continue.",
                   style: theme.textTheme.titleSmall,
@@ -206,19 +218,24 @@ class _OtpScreenState extends State<OtpScreen> {
                 SizedBox(
                   width: double.maxFinite,
                   child: FutureBuilder(
-                      future: _future,
-                      builder: (context, snapshot) {
-                        return ElevatedButton(
-                          onPressed: snapshot.connectionState ==
-                                  ConnectionState.waiting
-                              ? null
-                              : registrationOtpVerify,
-                          child: snapshot.connectionState ==
-                                  ConnectionState.waiting
-                              ? const ButtonLoader()
-                              : const Text("Submit"),
-                        );
-                      }),
+                    future: _future,
+                    builder: (context, snapshot) {
+                      return ElevatedButton(
+                        onPressed:
+                            snapshot.connectionState == ConnectionState.waiting
+                            ? null
+                            : switch (widget.type) {
+                                OtpType.login => loginOtp,
+                                OtpType.registration => registrationOtpVerify,
+                                OtpType.forgetPassword => () {},
+                              },
+                        child:
+                            snapshot.connectionState == ConnectionState.waiting
+                            ? const ButtonLoader()
+                            : const Text("Submit"),
+                      );
+                    },
+                  ),
                 ),
               ],
             ),

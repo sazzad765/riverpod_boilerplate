@@ -26,6 +26,7 @@ class AppColors {
   static const Color outline = Color(0xFF9E9E9E);
   static const Color error = Color(0xFFE53935); // Red with slight softness
   static const Color success = Color(0xFF43A047); // Green
+  static const Color warning = Color(0xFFC5A140); // Green
 
   // Special actions
   static const Color red = Color(0xFFEF3A3A);

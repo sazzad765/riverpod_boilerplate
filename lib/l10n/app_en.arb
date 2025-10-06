@@ -1,8 +1,10 @@
 {
   "@@locale": "en",
   "login": "Login",
-  "username": "Username",
+  "email": "Email",
   "password": "Password",
   "loginWithGoogle": "Login with Google",
-  "service": "Service"
+  "service": "Service",
+  "usernameRequired": "usernameRequired",
+  "passwordRequired": "passwordRequired"
 }

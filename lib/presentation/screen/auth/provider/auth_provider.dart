@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:service_app/domain/model/base_response.dart';
+import 'package:service_app/domain/repository/auth_repository.dart';
 import 'package:service_app/domain/share_pref/shared_pref.dart';
 import 'package:service_app/injection_container.dart';
 
@@ -28,21 +29,18 @@ class AuthProvider extends ChangeNotifier {
     required String userName,
     required String password,
   }) async {
-    // final useCase = getIt.get<LoginUseCase>();
-    // final result = await useCase(
-    //   userName: userName,
-    //   password: password,
-    // );
-    // result.when(
-    //   success: (value, message) {
-    //     checkLogin();
-    //   },
-    //   failure: (failure) {
-    //     checkLogin();
-    //   },
-    // );
-    // notifyListeners();
-    return BaseResponse();
+    final useCase = getIt.get<AuthRepository>();
+    final result = await useCase.login(email: userName, password: password);
+    return result;
+  }
+
+  Future<BaseResponse> otpVerification({
+    required String email,
+    required String code,
+  }) async {
+    final useCase = getIt.get<AuthRepository>();
+    final result = await useCase.otpVerification(otp: code, email: email);
+    return result;
   }
 
   // Future<BaseResponse<int>> registration({

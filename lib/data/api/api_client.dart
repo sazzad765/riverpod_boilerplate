@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
+import 'package:service_app/domain/model/auth/login_response.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
@@ -8,23 +9,20 @@ import 'package:retrofit/http.dart';
 part 'api_client.g.dart';
 
 @RestApi()
-abstract class RestClient {
-  factory RestClient(Dio dio, {String baseUrl}) = _RestClient;
+abstract class ApiClient {
+  factory ApiClient(Dio dio, {String baseUrl}) = _ApiClient;
 
-  // @POST("login")
-  // Future<BaseResponse<Login>> login(@Body() Map<String, dynamic> map);
-  //
-  // @POST("register/step/1")
-  // Future<BaseResponse<dynamic>> registration(@Body() RegistrationRequest req);
-  //
-  // @POST("register/step/2")
-  // Future<BaseResponse<dynamic>> registrationOtp(
-  //     @Body() Map<String, dynamic> map);
-  //
-  // @POST("register/step/3")
-  // Future<BaseResponse<Login>> registrationName(
-  //     @Body() Map<String, dynamic> map);
-  //
+  @POST("login")
+  Future<BaseResponse<dynamic>> login(@Body() Map<String, dynamic> map);
+
+  @POST("verify-2fa")
+  Future<BaseResponse<LoginResponse>> otpVerify(
+    @Body() Map<String, dynamic> map,
+  );
+
+  @POST("signup")
+  Future<BaseResponse<LoginResponse>> signup(@Body() Map<String, dynamic> map);
+
   // @GET("panel/profile-setting")
   // Future<BaseResponse<ProfileResponse>> getProfile();
   //

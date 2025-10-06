@@ -5,14 +5,15 @@ import 'package:service_app/data/constant/api_constant.dart';
 import 'package:service_app/injection_container.dart';
 
 Future<void> setupNetworkModule() async {
-  getIt.registerLazySingleton<RestClient>(
-    () => RestClient(
+  getIt.registerLazySingleton<ApiClient>(
+    () => ApiClient(
       Dio(
-        BaseOptions(
-          contentType: "application/json",
-          baseUrl: ApiConstant.baseURL,
-        ),
-      )..interceptors.add(
+          BaseOptions(
+            contentType: "application/json",
+            baseUrl: ApiConstant.baseURL,
+          ),
+        )
+        ..interceptors.add(
           CustomInterceptors(
             sharePref: getIt(),
             dioClient: getIt(),

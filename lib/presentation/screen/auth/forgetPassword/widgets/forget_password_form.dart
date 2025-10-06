@@ -60,10 +60,9 @@ class _ForgetPasswordFormState extends State<ForgetPasswordForm> {
             width: double.maxFinite,
             child: ElevatedButton(
               onPressed: () {
-                context.router.popAndPush(OtpRoute(
-                  type: OtpType.forgetPassword,
-                  userId: 0,
-                ));
+                context.router.popAndPush(
+                  OtpRoute(type: OtpType.forgetPassword),
+                );
               },
               child: const Text("Submit"),
             ),

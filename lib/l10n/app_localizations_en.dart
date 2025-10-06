@@ -12,7 +12,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get login => 'Login';
 
   @override
-  String get username => 'Username';
+  String get email => 'Email';
 
   @override
   String get password => 'Password';
@@ -22,4 +22,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get service => 'Service';
+
+  @override
+  String get usernameRequired => 'usernameRequired';
+
+  @override
+  String get passwordRequired => 'passwordRequired';
 }

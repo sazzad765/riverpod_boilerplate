@@ -1,8 +1,10 @@
 {
   "@@locale": "ar",
   "login": "تسجيل الدخول",
-  "username": "اسم المستخدم",
+  "email": "اسم المستخدم",
   "password": "كلمة المرور",
   "loginWithGoogle": "Google تسجيل الدخول مع",
-  "service": "Service"
+  "service": "Service",
+  "usernameRequired": "usernameRequired",
+  "passwordRequired": "passwordRequired"
 }

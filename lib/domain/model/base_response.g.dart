@@ -13,6 +13,10 @@ BaseResponse<T> _$BaseResponseFromJson<T>(
   data: _$nullableGenericFromJson(json['data'], fromJsonT),
   success: json['success'] as bool? ?? false,
   message: json['message'] as String? ?? '',
+  errors: (json['errors'] as Map<String, dynamic>?)?.map(
+    (k, e) =>
+        MapEntry(k, (e as List<dynamic>).map((e) => e as String).toList()),
+  ),
 );
 
 Map<String, dynamic> _$BaseResponseToJson<T>(
@@ -22,6 +26,7 @@ Map<String, dynamic> _$BaseResponseToJson<T>(
   'data': _$nullableGenericToJson(instance.data, toJsonT),
   'message': instance.message,
   'success': instance.success,
+  'errors': instance.errors,
 };
 
 T? _$nullableGenericFromJson<T>(

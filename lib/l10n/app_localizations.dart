@@ -101,11 +101,11 @@ abstract class AppLocalizations {
   /// **'Login'**
   String get login;
 
-  /// No description provided for @username.
+  /// No description provided for @email.
   ///
   /// In en, this message translates to:
-  /// **'Username'**
-  String get username;
+  /// **'Email'**
+  String get email;
 
   /// No description provided for @password.
   ///
@@ -124,6 +124,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Service'**
   String get service;
+
+  /// No description provided for @usernameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'usernameRequired'**
+  String get usernameRequired;
+
+  /// No description provided for @passwordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'passwordRequired'**
+  String get passwordRequired;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
