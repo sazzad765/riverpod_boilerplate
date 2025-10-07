@@ -7,6 +7,7 @@ import 'package:service_app/presentation/enum/otp_type.dart';
 import 'package:service_app/presentation/screen/auth/login/widgets/google_login_button.dart';
 import 'package:service_app/presentation/screen/auth/login/widgets/login_text_field.dart';
 import 'package:service_app/presentation/screen/auth/provider/auth_provider.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
@@ -28,20 +29,22 @@ class _LoginCardState extends State<LoginCard> {
   Future<void> login() async {
     final provider = context.read<AuthProvider>();
     if (_formKey.currentState!.validate()) {
-      _future = provider.login(
-        userName: _usernameController.text,
-        password: _passwordController.text,
-      );
+      setState(() {
+        _future = provider.login(
+          userName: _usernameController.text,
+          password: _passwordController.text,
+        );
+      });
       final result = await _future;
       if (!mounted) return;
 
-      if (result?.success == true) {
+      if (result?.status == true) {
         context.router.push(
           OtpRoute(type: OtpType.login, email: _usernameController.text),
         );
       } else {
         CustomToast.error(
-          msg: result?.error ?? 'An unknown login error occurred.',
+          msg: result?.error ?? 'An unknown login error occur`red.',
         );
       }
     }
@@ -96,7 +99,7 @@ class _LoginCardState extends State<LoginCard> {
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return lang?.usernameRequired ?? '';
+                    return lang?.emailRequired ?? '';
                   }
                   return null;
                 },
@@ -163,6 +166,16 @@ class _LoginCardState extends State<LoginCard> {
                       ),
                     );
                   },
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextButton(
+                onPressed: () {
+                  context.router.pushPath(AppRouter.registration);
+                },
+                child: Text(
+                  lang?.registerButtonText ?? "",
+                  style: TextStyle(color: AppColors.primary),
                 ),
               ),
             ],

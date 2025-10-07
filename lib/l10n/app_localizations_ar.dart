@@ -12,7 +12,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get login => 'تسجيل الدخول';
 
   @override
+  String get registration => 'تسجيل الدخول';
+
+  @override
   String get email => 'اسم المستخدم';
+
+  @override
+  String get firstName => 'الاسم الأول';
+
+  @override
+  String get lastName => 'اسم العائلة';
 
   @override
   String get password => 'كلمة المرور';
@@ -21,11 +30,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get loginWithGoogle => 'Google تسجيل الدخول مع';
 
   @override
-  String get service => 'Service';
+  String get service => 'خدمة';
 
   @override
-  String get usernameRequired => 'usernameRequired';
+  String get emailRequired => 'لا يمكن أن يكون البريد الإلكتروني فارغًا';
 
   @override
-  String get passwordRequired => 'passwordRequired';
+  String get passwordRequired => 'لا يمكن أن تكون كلمة المرور فارغة';
+
+  @override
+  String get firstNameRequired => 'للا يمكن أن يكون الاسم الأول فارغًا';
+
+  @override
+  String get lastNameRequired => 'لا يمكن أن يكون الاسم الأخير فارغًا';
+
+  @override
+  String get registerButtonText => 'ليس لديك حساب؟ سجل الآن';
 }

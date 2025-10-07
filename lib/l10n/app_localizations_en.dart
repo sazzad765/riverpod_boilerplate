@@ -12,7 +12,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get login => 'Login';
 
   @override
+  String get registration => 'registration';
+
+  @override
   String get email => 'Email';
+
+  @override
+  String get firstName => 'First Name';
+
+  @override
+  String get lastName => 'Last Name';
 
   @override
   String get password => 'Password';
@@ -24,8 +33,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get service => 'Service';
 
   @override
-  String get usernameRequired => 'usernameRequired';
+  String get emailRequired => 'Email can not be empty';
 
   @override
-  String get passwordRequired => 'passwordRequired';
+  String get passwordRequired => 'Password can not be empty';
+
+  @override
+  String get firstNameRequired => 'First Name can not be empty';
+
+  @override
+  String get lastNameRequired => 'Last Name can not be empty';
+
+  @override
+  String get registerButtonText => 'Don\'t have an account? Register';
 }

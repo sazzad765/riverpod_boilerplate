@@ -24,7 +24,7 @@ class AuthRepoImpl extends AuthRepository {
     required String otp,
     required String email,
   }) => _client
-      .otpVerify({"otp": otp, "email": email})
+      .otpVerify({"code": otp, "email": email})
       .onError(ApiExceptionMapper.toBaseResponse);
 
   @override

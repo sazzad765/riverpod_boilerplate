@@ -5,7 +5,12 @@
   "email": "اسم المستخدم",
   "password": "كلمة المرور",
   "loginWithGoogle": "Google تسجيل الدخول مع",
-  "service": "Service",
-  "usernameRequired": "usernameRequired",
-  "passwordRequired": "passwordRequired"
+  "firstName": "الاسم الأول",
+  "lastName": "اسم العائلة",
+  "service": "خدمة",
+  "emailRequired": "لا يمكن أن يكون البريد الإلكتروني فارغًا",
+  "passwordRequired": "لا يمكن أن تكون كلمة المرور فارغة",
+  "firstNameRequired": "للا يمكن أن يكون الاسم الأول فارغًا",
+  "lastNameRequired": "لا يمكن أن يكون الاسم الأخير فارغًا",
+  "registerButtonText": "ليس لديك حساب؟ سجل الآن"
 }

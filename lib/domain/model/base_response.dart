@@ -6,7 +6,7 @@ part 'base_response.g.dart';
 class BaseResponse<T> {
   BaseResponse({
     this.data,
-    this.success = false,
+    this.status = false,
     this.message = '',
     this.errors,
   });
@@ -14,7 +14,7 @@ class BaseResponse<T> {
   @JsonKey(name: 'data')
   T? data;
   String message;
-  bool success;
+  bool status;
   Map<String, List<String>>? errors;
 
   String get error => errors != null
@@ -41,7 +41,7 @@ class BaseResponse<T> {
     }
 
     return BaseResponse(
-      success: false,
+      status: false,
       message: json['message'] as String? ?? 'An unknown error occurred.',
       errors: errorsMap,
       data: null,

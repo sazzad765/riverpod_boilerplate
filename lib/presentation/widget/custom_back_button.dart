@@ -12,11 +12,12 @@ class CustomBackButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomCard(
       onTap: onTap ?? () => context.router.maybePop(),
-      backgroundColor: AppColors.primary.withValues(alpha:.05),
-      padding: const EdgeInsets.fromLTRB(14, 10, 6, 10),
-      child: const Icon(
-        Icons.arrow_back_ios,
-        color: Colors.black,
+      backgroundColor: AppColors.primary.withValues(alpha: .05),
+      padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
+      child: SizedBox(
+        width: 14,
+        height: 24,
+        child: const Icon(Icons.arrow_back_ios, color: Colors.black),
       ),
     );
   }

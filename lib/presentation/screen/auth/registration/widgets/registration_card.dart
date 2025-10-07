@@ -30,16 +30,18 @@ class _RegistrationCardState extends State<RegistrationCard> {
   Future<void> registration() async {
     final provider = context.read<AuthProvider>();
     if (_formKey.currentState!.validate()) {
-      _future = provider.registration(
-        firstName: _firstNameController.text,
-        lastName: _lastNameController.text,
-        email: _emailController.text,
-        password: _passwordController.text,
-      );
+      setState(() {
+        _future = provider.registration(
+          firstName: _firstNameController.text,
+          lastName: _lastNameController.text,
+          email: _emailController.text,
+          password: _passwordController.text,
+        );
+      });
       final result = await _future;
       if (!mounted) return;
 
-      if (result?.success == true) {
+      if (result?.status == true) {
         context.router.push(
           OtpRoute(type: OtpType.registration, email: _emailController.text),
         );
@@ -85,12 +87,12 @@ class _RegistrationCardState extends State<RegistrationCard> {
               const SizedBox(height: 20),
               LoginTextField(
                 controller: _firstNameController,
-                label: lang?.email ?? '',
+                label: lang?.firstName ?? '',
                 hint: "",
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return lang?.usernameRequired ?? '';
+                    return lang?.firstNameRequired ?? '';
                   }
                   return null;
                 },
@@ -98,12 +100,12 @@ class _RegistrationCardState extends State<RegistrationCard> {
               const SizedBox(height: 16),
               LoginTextField(
                 controller: _lastNameController,
-                label: lang?.email ?? '',
+                label: lang?.lastName ?? '',
                 hint: "",
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return lang?.usernameRequired ?? '';
+                    return lang?.lastNameRequired ?? '';
                   }
                   return null;
                 },
@@ -116,7 +118,7 @@ class _RegistrationCardState extends State<RegistrationCard> {
                 keyboardType: TextInputType.emailAddress,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return lang?.usernameRequired ?? '';
+                    return lang?.emailRequired ?? '';
                   }
                   return null;
                 },
@@ -135,15 +137,7 @@ class _RegistrationCardState extends State<RegistrationCard> {
                   return null;
                 },
               ),
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Text("For testing: admin / 1234"),
-              ),
+
               const SizedBox(height: 16),
               SizedBox(
                 width: double.infinity,

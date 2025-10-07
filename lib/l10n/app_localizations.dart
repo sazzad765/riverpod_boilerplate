@@ -101,11 +101,29 @@ abstract class AppLocalizations {
   /// **'Login'**
   String get login;
 
+  /// No description provided for @registration.
+  ///
+  /// In en, this message translates to:
+  /// **'registration'**
+  String get registration;
+
   /// No description provided for @email.
   ///
   /// In en, this message translates to:
   /// **'Email'**
   String get email;
+
+  /// No description provided for @firstName.
+  ///
+  /// In en, this message translates to:
+  /// **'First Name'**
+  String get firstName;
+
+  /// No description provided for @lastName.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Name'**
+  String get lastName;
 
   /// No description provided for @password.
   ///
@@ -125,17 +143,35 @@ abstract class AppLocalizations {
   /// **'Service'**
   String get service;
 
-  /// No description provided for @usernameRequired.
+  /// No description provided for @emailRequired.
   ///
   /// In en, this message translates to:
-  /// **'usernameRequired'**
-  String get usernameRequired;
+  /// **'Email can not be empty'**
+  String get emailRequired;
 
   /// No description provided for @passwordRequired.
   ///
   /// In en, this message translates to:
-  /// **'passwordRequired'**
+  /// **'Password can not be empty'**
   String get passwordRequired;
+
+  /// No description provided for @firstNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'First Name can not be empty'**
+  String get firstNameRequired;
+
+  /// No description provided for @lastNameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Last Name can not be empty'**
+  String get lastNameRequired;
+
+  /// No description provided for @registerButtonText.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? Register'**
+  String get registerButtonText;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

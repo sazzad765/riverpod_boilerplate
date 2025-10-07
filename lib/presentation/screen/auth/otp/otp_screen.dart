@@ -8,8 +8,10 @@ import 'package:service_app/presentation/enum/toast_type.dart';
 import 'package:service_app/presentation/screen/auth/provider/auth_provider.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
+import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/button_loader.dart';
 import 'package:service_app/presentation/widget/custom_back_button.dart';
+import 'package:service_app/presentation/widget/custom_card.dart';
 import 'package:service_app/presentation/widget/custom_toast.dart';
 import 'package:pinput/pinput.dart';
 import 'package:provider/provider.dart';
@@ -50,42 +52,19 @@ class _OtpScreenState extends State<OtpScreen> {
     });
   }
 
-  void registrationOtpVerify() async {
-    if (_formKey.currentState!.validate()) {
-      // setState(() {
-      //   _future = context.read<AuthProvider>().registrationOtp(
-      //         name: widget.name ?? '',
-      //         id: widget.userId,
-      //         otp: int.tryParse(pinController.text) ?? 0,
-      //       );
-      // });
-      // final result = await _future;
-      // result?.when(
-      //   success: (value, message) {
-      //     context.read<ProfileProvider>().fetchProfile();
-      //     context.router.replaceAll([
-      //       const HomeRoute(),
-      //     ]);
-      //   },
-      //   failure: (failure) {
-      //     CustomToast.show(context,
-      //         type: ToastType.error, msg: failure.message);
-      //   },
-      // );
-    }
-  }
-
   Future<void> loginOtp() async {
     final provider = context.read<AuthProvider>();
     if (_formKey.currentState!.validate()) {
-      _future = provider.otpVerification(
-        email: widget.email ?? '',
-        code: pinController.text,
-      );
+      setState(() {
+        _future = provider.otpVerification(
+          email: widget.email ?? '',
+          code: pinController.text,
+        );
+      });
       final result = await _future;
       if (!mounted) return;
 
-      if (result?.success == true) {
+      if (result?.status == true) {
         context.router.pushAndPopUntil(
           MainRoute(),
           predicate: (route) => false,
@@ -133,111 +112,214 @@ class _OtpScreenState extends State<OtpScreen> {
       ),
     );
     return Scaffold(
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const CustomBackButton(),
-                Text("Verify OTP", style: theme.textTheme.headlineMedium),
-                Text(
-                  "A 4 digit OTP send to your phone number, please submit to continue.",
-                  style: theme.textTheme.titleSmall,
-                ),
-                Align(
-                  alignment: Alignment.topCenter,
-                  child: Pinput(
-                    length: 5,
-                    controller: pinController,
-                    focusNode: focusNode,
-                    defaultPinTheme: defaultPinTheme,
-                    separatorBuilder: (index) => const SizedBox(width: 8),
-                    validator: (value) {
-                      return value?.length == 5 ? null : 'Pin is incorrect';
-                    },
-                    hapticFeedbackType: HapticFeedbackType.lightImpact,
-                    onCompleted: (pin) {
-                      debugPrint('onCompleted: $pin');
-                    },
-                    onChanged: (value) {
-                      debugPrint('onChanged: $value');
-                    },
-                    cursor: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
+      body: Container(
+        height: double.infinity,
+
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            colors: [Color(0xFFF3E7E9), Color(0xFFE3EEFF), Color(0xFFE7E9FF)],
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+          ),
+        ),
+        child: SafeArea(
+          child: SingleChildScrollView(
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: const CustomBackButton(),
+                    ),
+                  ),
+                  Container(
+                    height: 80,
+                    width: 80,
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          AppColors.primary,
+                          Color(0xFF6A29CC), //7E39B6FF
+                        ],
+                        begin: Alignment.topCenter,
+                        end: Alignment.centerRight,
+                      ),
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: const Icon(
+                      Icons.rocket_launch,
+                      size: 50,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    "Services Platform",
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  const Text(
+                    "Book your service easily",
+                    style: TextStyle(fontSize: 14, color: Colors.black54),
+                  ),
+                  const SizedBox(height: 20),
+
+                  CustomCard(
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 32),
+                    margin: EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Container(
-                          margin: const EdgeInsets.only(bottom: 9),
-                          width: 22,
-                          height: 1,
-                          color: focusedBorderColor,
+                        Text(
+                          'Verify OTP',
+                          style: theme.textTheme.headlineSmall?.copyWith(
+                            color: AppColors.primary,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                        SizedBox(height: 24),
+                        Text(
+                          "A 6 digit OTP send to your email, please submit to continue.",
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        SizedBox(height: 16),
+                        Align(
+                          alignment: Alignment.topCenter,
+                          child: Pinput(
+                            length: 6,
+                            controller: pinController,
+                            focusNode: focusNode,
+                            defaultPinTheme: defaultPinTheme,
+                            separatorBuilder: (index) =>
+                                const SizedBox(width: 8),
+                            validator: (value) {
+                              return value?.length == 6
+                                  ? null
+                                  : 'Pin is incorrect';
+                            },
+                            hapticFeedbackType: HapticFeedbackType.lightImpact,
+                            onCompleted: (pin) {
+                              debugPrint('onCompleted: $pin');
+                            },
+                            onChanged: (value) {
+                              debugPrint('onChanged: $value');
+                            },
+                            cursor: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Container(
+                                  margin: const EdgeInsets.only(bottom: 9),
+                                  width: 022,
+                                  height: 1,
+                                  color: focusedBorderColor,
+                                ),
+                              ],
+                            ),
+                            focusedPinTheme: defaultPinTheme.copyWith(
+                              decoration: defaultPinTheme.decoration!.copyWith(
+                                borderRadius: BorderRadius.circular(8),
+                                border: Border.all(color: focusedBorderColor),
+                              ),
+                            ),
+                            submittedPinTheme: defaultPinTheme.copyWith(
+                              decoration: defaultPinTheme.decoration!.copyWith(
+                                color: fillColor,
+                                borderRadius: BorderRadius.circular(19),
+                                border: Border.all(color: focusedBorderColor),
+                              ),
+                            ),
+                            errorPinTheme: defaultPinTheme.copyBorderWith(
+                              border: Border.all(
+                                color: theme.colorScheme.error,
+                              ),
+                            ),
+                          ),
+                        ),
+                        // Row(
+                        //   crossAxisAlignment: CrossAxisAlignment.center,
+                        //   children: [
+                        //     Text(
+                        //       "00 : ${remainingSeconds < 10 ? "0$remainingSeconds" : remainingSeconds}",
+                        //       style: theme.textTheme.titleMedium,
+                        //     ),
+                        //     const Spacer(),
+                        //     TextButton(
+                        //       onPressed: () {
+                        //         startCountDown();
+                        //       },
+                        //       child: Text(
+                        //         "Resend OTP",
+                        //         style: theme.textTheme.titleMedium?.copyWith(
+                        //           color: theme.colorScheme.secondary,
+                        //         ),
+                        //       ),
+                        //     ),
+                        //   ],
+                        // ),
+                        SizedBox(height: 16),
+
+                        SizedBox(
+                          width: double.infinity,
+                          height: 48,
+                          child: FutureBuilder(
+                            future: _future,
+                            builder: (context, snapshot) {
+                              return ElevatedButton(
+                                style: ElevatedButton.styleFrom(
+                                  padding: EdgeInsets.zero,
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                onPressed:
+                                    snapshot.connectionState ==
+                                        ConnectionState.waiting
+                                    ? null
+                                    : switch (widget.type) {
+                                        OtpType.login => loginOtp,
+                                        OtpType.registration => loginOtp,
+                                        OtpType.forgetPassword => () {},
+                                      },
+                                child: Ink(
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      colors: AppColors.gradientPrimary,
+                                    ),
+                                    borderRadius: BorderRadius.all(
+                                      Radius.circular(12),
+                                    ),
+                                  ),
+                                  child: Container(
+                                    alignment: Alignment.center,
+                                    child:
+                                        snapshot.connectionState ==
+                                            ConnectionState.waiting
+                                        ? CircularProgressIndicator()
+                                        : Text(
+                                            'Submit',
+                                            style: TextStyle(
+                                              fontSize: 16,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
                         ),
                       ],
                     ),
-                    focusedPinTheme: defaultPinTheme.copyWith(
-                      decoration: defaultPinTheme.decoration!.copyWith(
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: focusedBorderColor),
-                      ),
-                    ),
-                    submittedPinTheme: defaultPinTheme.copyWith(
-                      decoration: defaultPinTheme.decoration!.copyWith(
-                        color: fillColor,
-                        borderRadius: BorderRadius.circular(19),
-                        border: Border.all(color: focusedBorderColor),
-                      ),
-                    ),
-                    errorPinTheme: defaultPinTheme.copyBorderWith(
-                      border: Border.all(color: theme.colorScheme.error),
-                    ),
                   ),
-                ),
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      "00 : ${remainingSeconds < 10 ? "0$remainingSeconds" : remainingSeconds}",
-                      style: theme.textTheme.titleMedium,
-                    ),
-                    const Spacer(),
-                    InkWell(
-                      onTap: () {
-                        startCountDown();
-                      },
-                      borderRadius: BorderRadius.circular(4),
-                      child: Text(
-                        "Resend OTP",
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          color: theme.colorScheme.secondary,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-                SizedBox(
-                  width: double.maxFinite,
-                  child: FutureBuilder(
-                    future: _future,
-                    builder: (context, snapshot) {
-                      return ElevatedButton(
-                        onPressed:
-                            snapshot.connectionState == ConnectionState.waiting
-                            ? null
-                            : switch (widget.type) {
-                                OtpType.login => loginOtp,
-                                OtpType.registration => registrationOtpVerify,
-                                OtpType.forgetPassword => () {},
-                              },
-                        child:
-                            snapshot.connectionState == ConnectionState.waiting
-                            ? const ButtonLoader()
-                            : const Text("Submit"),
-                      );
-                    },
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

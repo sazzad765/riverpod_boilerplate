@@ -1,11 +1,16 @@
 {
   "@@locale": "en",
   "login": "Login",
-  "registration": "registration",
+  "registration": "Registration",
   "email": "Email",
+  "firstName": "First Name",
+  "lastName": "Last Name",
   "password": "Password",
   "loginWithGoogle": "Login with Google",
   "service": "Service",
-  "usernameRequired": "usernameRequired",
-  "passwordRequired": "passwordRequired"
+  "emailRequired": "Email can not be empty",
+  "passwordRequired": "Password can not be empty",
+  "firstNameRequired": "First Name can not be empty",
+  "lastNameRequired": "Last Name can not be empty",
+  "registerButtonText": "Don't have an account? Register"
 }

@@ -18,7 +18,7 @@ class ApiExceptionMapper {
       return _handleDioException(error);
     } else {
       return BaseResponse(
-        success: false,
+        status: false,
         message: 'An unexpected error occurred. Please try again.',
       );
     }
@@ -33,7 +33,7 @@ class ApiExceptionMapper {
           return BaseResponse<T>.fromError(responseData);
         }
         return BaseResponse(
-          success: false,
+          status: false,
           message: _getHttpErrorMessage(error.response?.statusCode),
         );
 
@@ -41,27 +41,27 @@ class ApiExceptionMapper {
       case DioExceptionType.sendTimeout:
       case DioExceptionType.receiveTimeout:
         return BaseResponse(
-          success: false,
+          status: false,
           message:
               'Connection timed out. Please check your network and try again.',
         );
 
       case DioExceptionType.connectionError:
         return BaseResponse(
-          success: false,
+          status: false,
           message: 'Connection error. Please check your internet connection.',
         );
 
       case DioExceptionType.cancel:
         return BaseResponse(
-          success: false,
+          status: false,
           message: 'The request was cancelled.',
         );
 
       case DioExceptionType.unknown:
       default:
         return BaseResponse(
-          success: false,
+          status: false,
           message: 'An unexpected network error occurred.',
         );
     }
