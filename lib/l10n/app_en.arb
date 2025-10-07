@@ -1,6 +1,7 @@
 {
   "@@locale": "en",
   "login": "Login",
+  "registration": "registration",
   "email": "Email",
   "password": "Password",
   "loginWithGoogle": "Login with Google",

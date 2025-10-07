@@ -43,22 +43,19 @@ class AuthProvider extends ChangeNotifier {
     return result;
   }
 
-  // Future<BaseResponse<int>> registration({
-  //   required RegistrationRequest request,
-  // }) async {
-  //   final useCase = getIt.get<RegistrationUseCase>();
-  //   final result = await useCase(req: request);
-  //   return BaseResponse();
-  // }
-
-  // Future<Result<dynamic>> registrationOtp({
-  //   required String name,
-  //   required int id,
-  //   required int otp,
-  // }) async {
-  //   final useCase = getIt.get<RegistrationOtpUseCase>();
-  //   final result = await useCase(name: name, id: id, otp: otp);
-  //   notifyListeners();
-  //   return result;
-  // }
+  Future<BaseResponse> registration({
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String password,
+  }) async {
+    final useCase = getIt.get<AuthRepository>();
+    final result = await useCase.registration(
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      password: password,
+    );
+    return result;
+  }
 }

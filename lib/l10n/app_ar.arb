@@ -1,6 +1,7 @@
 {
   "@@locale": "ar",
   "login": "تسجيل الدخول",
+  "registration": "تسجيل الدخول",
   "email": "اسم المستخدم",
   "password": "كلمة المرور",
   "loginWithGoogle": "Google تسجيل الدخول مع",
