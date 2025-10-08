@@ -1,7 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:service_app/gen/assets.gen.dart';
+import 'package:provider/provider.dart';
+import 'package:service_app/presentation/screen/auth/provider/auth_provider.dart';
+import 'package:service_app/presentation/screen/profile/provider/profile_provider.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
@@ -19,24 +21,30 @@ class _SplashScreenState extends State<SplashScreen>
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
   late Animation<double> _opacityAnimation;
-  Future? _future;
 
-  void navigateToMain() {
-    Future.delayed(const Duration(seconds: 3), () {
-      if (mounted) {
+  void navigateToMain() async {
+    await context.read<ProfileProvider>().getProfile();
+
+    if (mounted) {
+      final isLoggedIn = context.read<AuthProvider>().isLoggedIn;
+      if (isLoggedIn) {
+        context.router.pushAndPopUntil(
+          MainRoute(),
+          predicate: (route) => false,
+        );
+      } else {
         context.router.pushAndPopUntil(
           LoginRoute(),
           predicate: (route) => false,
         );
       }
-    });
+    }
   }
 
   @override
   void initState() {
     super.initState();
 
-    // _future = context.read<ProfileProvider>().fetchProfile();
     SystemChannels.textInput.invokeMethod('TextInput.hide');
 
     navigateToMain();
@@ -94,7 +102,7 @@ class _SplashScreenState extends State<SplashScreen>
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(20),
                   ),
-                  child:  Icon(
+                  child: Icon(
                     Icons.rocket_launch,
                     size: 100,
                     color: AppColors.primary,

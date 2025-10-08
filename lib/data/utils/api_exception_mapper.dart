@@ -7,12 +7,12 @@ class ApiExceptionMapper {
     Object error, [
     StackTrace? stackTrace,
   ]) {
-    developer.log(
-      'Mapping an exception to BaseResponse',
-      error: error,
-      stackTrace: stackTrace,
-      name: 'ApiExceptionMapper',
-    );
+    // developer.log(
+    //   'Mapping an exception to BaseResponse',
+    //   error: error,
+    //   stackTrace: stackTrace,
+    //   name: 'ApiExceptionMapper',
+    // );
 
     if (error is DioException) {
       return _handleDioException(error);

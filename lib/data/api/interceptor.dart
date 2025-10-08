@@ -26,7 +26,6 @@ class CustomInterceptors extends InterceptorsWrapper {
 
     options.headers.addAll({
       if (token != '') 'Authorization': "Bearer $token",
-      'x-api-key': ApiConstant.apiKey,
     });
 
     var data = options.data ?? {};
@@ -35,7 +34,7 @@ class CustomInterceptors extends InterceptorsWrapper {
     Headers: ${jsonEncode(options.headers)} 
     Data: ${jsonEncode(data)} 
     Param: ${options.queryParameters}''');
-    return handler.next(options.copyWith(data: data));
+    return handler.next(options);
   }
 
   @override
