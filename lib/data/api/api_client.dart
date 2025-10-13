@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:dio/dio.dart';
 import 'package:service_app/domain/model/auth/login_response.dart';
 import 'package:service_app/domain/model/auth/user_response.dart';
@@ -26,6 +24,5 @@ abstract class ApiClient {
 
   @GET("profile")
   Future<BaseResponse<UserResponse>> getProfile();
-
 
 }
