@@ -1,0 +1,79 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'service_response.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+ServiceResponse _$ServiceResponseFromJson(Map<String, dynamic> json) =>
+    ServiceResponse(
+      id: (json['id'] as num?)?.toInt(),
+      name: json['name'] as String?,
+      slug: json['slug'] as String?,
+      description: json['description'] as String?,
+      duration: json['duration'] as String?,
+      providerId: (json['provider_id'] as num?)?.toInt(),
+      bannerImage: json['banner_image'] as String?,
+      contactNo: json['contact_no'] as String?,
+      price: json['price'] as String?,
+      note: json['note'] as String?,
+      discountId: json['discount_id'],
+      subCategoryId: (json['sub_category_id'] as num?)?.toInt(),
+      status: json['status'] as String?,
+      createdBy: (json['created_by'] as num?)?.toInt(),
+      updatedBy: (json['updated_by'] as num?)?.toInt(),
+      deletedAt: json['deleted_at'],
+      createdAt: json['created_at'] == null
+          ? null
+          : DateTime.parse(json['created_at'] as String),
+      updatedAt: json['updated_at'] == null
+          ? null
+          : DateTime.parse(json['updated_at'] as String),
+      provider: json['provider'] == null
+          ? null
+          : ServiceCompany.fromJson(json['provider'] as Map<String, dynamic>),
+      images: json['images'] as List<dynamic>?,
+    );
+
+Map<String, dynamic> _$ServiceResponseToJson(ServiceResponse instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'name': instance.name,
+      'slug': instance.slug,
+      'description': instance.description,
+      'duration': instance.duration,
+      'provider_id': instance.providerId,
+      'banner_image': instance.bannerImage,
+      'contact_no': instance.contactNo,
+      'price': instance.price,
+      'note': instance.note,
+      'discount_id': instance.discountId,
+      'sub_category_id': instance.subCategoryId,
+      'status': instance.status,
+      'created_by': instance.createdBy,
+      'updated_by': instance.updatedBy,
+      'deleted_at': instance.deletedAt,
+      'created_at': instance.createdAt?.toIso8601String(),
+      'updated_at': instance.updatedAt?.toIso8601String(),
+      'provider': instance.provider,
+      'images': instance.images,
+    };
+
+ServiceCompany _$ServiceCompanyFromJson(Map<String, dynamic> json) =>
+    ServiceCompany(
+      id: (json['id'] as num?)?.toInt(),
+      firstName: json['first_name'] as String?,
+      lastName: json['last_name'] as String?,
+      email: json['email'] as String?,
+      profilePicture: json['profile_picture'],
+    );
+
+Map<String, dynamic> _$ServiceCompanyToJson(ServiceCompany instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'email': instance.email,
+      'profile_picture': instance.profilePicture,
+    };

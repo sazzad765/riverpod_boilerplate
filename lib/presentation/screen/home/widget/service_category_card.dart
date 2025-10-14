@@ -4,7 +4,7 @@ import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
 class ServiceCategoryCard extends StatelessWidget {
-  final IconData categoryIconData;
+  final String categoryIconData;
   final String serviceCount;
   final String serviceName;
   final VoidCallback onTapViewSubService;
@@ -40,7 +40,15 @@ class ServiceCategoryCard extends StatelessWidget {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Icon(categoryIconData, color: Colors.white, size: 35),
+              Image.network(
+                categoryIconData,
+                errorBuilder: (context, error, stackTrace) {
+                  return const Icon(Icons.error);
+                },
+                width: 35,
+                height: 35,
+              ),
+
               CustomCard(
                 borderRadius: 10,
                 padding: const EdgeInsets.symmetric(

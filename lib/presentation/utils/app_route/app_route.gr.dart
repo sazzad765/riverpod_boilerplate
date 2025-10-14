@@ -266,18 +266,61 @@ class RegistrationRoute extends _i14.PageRouteInfo<void> {
 
 /// generated route for
 /// [_i11.ServiceCompaniesScreen]
-class ServiceCompaniesRoute extends _i14.PageRouteInfo<void> {
-  const ServiceCompaniesRoute({List<_i14.PageRouteInfo>? children})
-    : super(ServiceCompaniesRoute.name, initialChildren: children);
+class ServiceCompaniesRoute
+    extends _i14.PageRouteInfo<ServiceCompaniesRouteArgs> {
+  ServiceCompaniesRoute({
+    _i15.Key? key,
+    required int id,
+    required String title,
+    List<_i14.PageRouteInfo>? children,
+  }) : super(
+         ServiceCompaniesRoute.name,
+         args: ServiceCompaniesRouteArgs(key: key, id: id, title: title),
+         initialChildren: children,
+       );
 
   static const String name = 'ServiceCompaniesRoute';
 
   static _i14.PageInfo page = _i14.PageInfo(
     name,
     builder: (data) {
-      return const _i11.ServiceCompaniesScreen();
+      final args = data.argsAs<ServiceCompaniesRouteArgs>();
+      return _i11.ServiceCompaniesScreen(
+        key: args.key,
+        id: args.id,
+        title: args.title,
+      );
     },
   );
+}
+
+class ServiceCompaniesRouteArgs {
+  const ServiceCompaniesRouteArgs({
+    this.key,
+    required this.id,
+    required this.title,
+  });
+
+  final _i15.Key? key;
+
+  final int id;
+
+  final String title;
+
+  @override
+  String toString() {
+    return 'ServiceCompaniesRouteArgs{key: $key, id: $id, title: $title}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ServiceCompaniesRouteArgs) return false;
+    return key == other.key && id == other.id && title == other.title;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ id.hashCode ^ title.hashCode;
 }
 
 /// generated route for

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
 class SubCategoryItem extends StatelessWidget {
-  final IconData iconData;
+  final String iconData;
   final String title;
   final String description;
   final bool isFavorite;
@@ -38,7 +38,14 @@ class SubCategoryItem extends StatelessWidget {
             padding: EdgeInsets.all(6),
             borderRadius: 28,
             backgroundColor: Colors.white.withValues(alpha: .1),
-            child: Icon(iconData, size: 28, color: Colors.white),
+            child: Image.network(
+              iconData,
+              errorBuilder: (context, error, stackTrace) {
+                return const Icon(Icons.error);
+              },
+              width: 28,
+              height: 28,
+            ),
           ),
           const SizedBox(width: 12),
 
@@ -92,12 +99,13 @@ class SubCategoryItem extends StatelessWidget {
               ),
               const SizedBox(height: 8), // Spacing between fav and chevron
               SizedBox(
-                // To ensure consistent height for CircleAvatar
                 height: 30,
                 width: 30,
                 child: CircleAvatar(
                   radius: 15,
-                  backgroundColor: theme.colorScheme.secondary.withOpacity(0.1),
+                  backgroundColor: theme.colorScheme.secondary.withValues(
+                    alpha: 0.1,
+                  ),
                   child: Icon(
                     Icons.chevron_right,
                     size: 20,

@@ -144,6 +144,141 @@ class _ApiClient implements ApiClient {
     return _value;
   }
 
+  @override
+  Future<BaseResponse<PaginationResponse<List<ServiceCategory>>>>
+  getCategory() async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options =
+        _setStreamType<BaseResponse<PaginationResponse<List<ServiceCategory>>>>(
+          Options(method: 'GET', headers: _headers, extra: _extra)
+              .compose(
+                _dio.options,
+                'categories',
+                queryParameters: queryParameters,
+                data: _data,
+              )
+              .copyWith(
+                baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl),
+              ),
+        );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BaseResponse<PaginationResponse<List<ServiceCategory>>> _value;
+    try {
+      _value = BaseResponse<PaginationResponse<List<ServiceCategory>>>.fromJson(
+        _result.data!,
+        (json) => PaginationResponse<List<ServiceCategory>>.fromJson(
+          json as Map<String, dynamic>,
+          (json) => json is List<dynamic>
+              ? json
+                    .map<ServiceCategory>(
+                      (i) =>
+                          ServiceCategory.fromJson(i as Map<String, dynamic>),
+                    )
+                    .toList()
+              : List.empty(),
+        ),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<BaseResponse<PaginationResponse<List<SubCategory>>>> getSubCategory(
+    Map<String, dynamic> map,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.addAll(map);
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options =
+        _setStreamType<BaseResponse<PaginationResponse<List<SubCategory>>>>(
+          Options(method: 'GET', headers: _headers, extra: _extra)
+              .compose(
+                _dio.options,
+                'sub-categories',
+                queryParameters: queryParameters,
+                data: _data,
+              )
+              .copyWith(
+                baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl),
+              ),
+        );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BaseResponse<PaginationResponse<List<SubCategory>>> _value;
+    try {
+      _value = BaseResponse<PaginationResponse<List<SubCategory>>>.fromJson(
+        _result.data!,
+        (json) => PaginationResponse<List<SubCategory>>.fromJson(
+          json as Map<String, dynamic>,
+          (json) => json is List<dynamic>
+              ? json
+                    .map<SubCategory>(
+                      (i) => SubCategory.fromJson(i as Map<String, dynamic>),
+                    )
+                    .toList()
+              : List.empty(),
+        ),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
+  @override
+  Future<BaseResponse<PaginationResponse<List<ServiceResponse>>>> getService(
+    Map<String, dynamic> map,
+  ) async {
+    final _extra = <String, dynamic>{};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.addAll(map);
+    final _headers = <String, dynamic>{};
+    const Map<String, dynamic>? _data = null;
+    final _options =
+        _setStreamType<BaseResponse<PaginationResponse<List<ServiceResponse>>>>(
+          Options(method: 'GET', headers: _headers, extra: _extra)
+              .compose(
+                _dio.options,
+                'services',
+                queryParameters: queryParameters,
+                data: _data,
+              )
+              .copyWith(
+                baseUrl: _combineBaseUrls(_dio.options.baseUrl, baseUrl),
+              ),
+        );
+    final _result = await _dio.fetch<Map<String, dynamic>>(_options);
+    late BaseResponse<PaginationResponse<List<ServiceResponse>>> _value;
+    try {
+      _value = BaseResponse<PaginationResponse<List<ServiceResponse>>>.fromJson(
+        _result.data!,
+        (json) => PaginationResponse<List<ServiceResponse>>.fromJson(
+          json as Map<String, dynamic>,
+          (json) => json is List<dynamic>
+              ? json
+                    .map<ServiceResponse>(
+                      (i) =>
+                          ServiceResponse.fromJson(i as Map<String, dynamic>),
+                    )
+                    .toList()
+              : List.empty(),
+        ),
+      );
+    } on Object catch (e, s) {
+      errorLogger?.logError(e, s, _options);
+      rethrow;
+    }
+    return _value;
+  }
+
   RequestOptions _setStreamType<T>(RequestOptions requestOptions) {
     if (T != dynamic &&
         !(requestOptions.responseType == ResponseType.bytes ||

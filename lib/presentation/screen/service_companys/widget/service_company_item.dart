@@ -1,13 +1,16 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:service_app/domain/model/service/service_response.dart';
 import 'package:service_app/gen/assets.gen.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
 class ServiceCompanyItem extends StatelessWidget {
-  const ServiceCompanyItem({super.key});
+  const ServiceCompanyItem({super.key, required this.item});
+
+  final ServiceResponse item;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +51,7 @@ class ServiceCompanyItem extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Company Name',
+                  '${item.provider?.firstName} ${item.provider?.lastName ?? ''}',
                   style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
@@ -86,7 +89,7 @@ class ServiceCompanyItem extends StatelessWidget {
                 ),
                 SizedBox(height: 4),
                 Text(
-                  'Professional house cleaning services with safe and eco-friendly materials',
+                  item.description ?? '',
                   style: textTheme.bodyMedium?.copyWith(
                     color: Colors.grey[700],
                   ),
@@ -115,7 +118,7 @@ class ServiceCompanyItem extends StatelessWidget {
                     Icon(FontAwesomeIcons.phone, size: 15, color: Colors.grey),
                     SizedBox(width: 4),
                     Text(
-                      '097546787543',
+                      item.contactNo ?? '',
                       style: textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,

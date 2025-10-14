@@ -1,9 +1,20 @@
-import 'dart:io';
 
-import 'package:service_app/domain/model/auth/user_response.dart';
 import 'package:service_app/domain/model/base_response.dart';
+import 'package:service_app/domain/model/category/service_category.dart';
+import 'package:service_app/domain/model/category/sub_category.dart';
+import 'package:service_app/domain/model/pagination_response.dart';
+import 'package:service_app/domain/model/service/service_response.dart';
 
 abstract class ServiceRepository {
-  Future<BaseResponse<UserResponse>> getProfile();
+  Future<BaseResponse<PaginationResponse<List<ServiceCategory>>>> getCategory();
 
+  Future<BaseResponse<PaginationResponse<List<SubCategory>>>> getSubCategory({
+    int? categoryId,
+    int? page,
+  });
+
+  Future<BaseResponse<PaginationResponse<List<ServiceResponse>>>> getService({
+    int? subCatId,
+    int? page,
+  });
 }

@@ -4,6 +4,10 @@ import 'package:service_app/domain/model/auth/user_response.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
+import 'package:service_app/domain/model/category/service_category.dart';
+import 'package:service_app/domain/model/category/sub_category.dart';
+import 'package:service_app/domain/model/pagination_response.dart';
+import 'package:service_app/domain/model/service/service_response.dart';
 
 part 'api_client.g.dart';
 
@@ -25,4 +29,16 @@ abstract class ApiClient {
   @GET("profile")
   Future<BaseResponse<UserResponse>> getProfile();
 
+  @GET("categories")
+  Future<BaseResponse<PaginationResponse<List<ServiceCategory>>>> getCategory();
+
+  @GET("sub-categories")
+  Future<BaseResponse<PaginationResponse<List<SubCategory>>>> getSubCategory(
+    @Queries() Map<String, dynamic> map,
+  );
+
+  @GET("services")
+  Future<BaseResponse<PaginationResponse<List<ServiceResponse>>>> getService(
+    @Queries() Map<String, dynamic> map,
+  );
 }

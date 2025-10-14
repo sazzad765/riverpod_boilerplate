@@ -2,12 +2,18 @@ import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart'; // Required for ScrollDirection
+import 'package:provider/provider.dart';
+import 'package:service_app/domain/model/service/service_response.dart';
 import 'package:service_app/l10n/app_localizations.dart';
+import 'package:service_app/presentation/screen/service_companys/provider/service_provider.dart';
 import 'package:service_app/presentation/screen/sub_service/widget/sub_category_item.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
+import 'package:service_app/presentation/utils/extension/color_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
+import 'package:service_app/presentation/widget/loading.dart';
 
 @RoutePage()
 class SubServiceScreen extends StatefulWidget {
@@ -20,96 +26,27 @@ class SubServiceScreen extends StatefulWidget {
 }
 
 class _SubServiceScreenState extends State<SubServiceScreen> {
-  final List<Map<String, dynamic>> _sampleSubCategories = const [
-    // ... your sample data remains here ...
-    {
-      'icon': Icons.cleaning_services_rounded,
-      'title': 'Deep Home Cleaning',
-      'description':
-          'Comprehensive cleaning for your entire home, top to bottom.',
-      'isFavorite': true,
-    },
-    {
-      'icon': Icons.iron_outlined,
-      'title': 'Laundry & Ironing Express',
-      'description': 'Quick wash, dry, and professional ironing services.',
-      'isFavorite': false,
-    },
-    {
-      'icon': Icons.plumbing_rounded,
-      'title': 'Emergency Plumbing Fix',
-      'description':
-          'Urgent repairs for leaks, clogs, and other plumbing issues.',
-      'isFavorite': false,
-    },
-    {
-      'icon': Icons.plumbing_rounded,
-      'title': 'Emergency Plumbing Fix',
-      'description':
-          'Urgent repairs for leaks, clogs, and other plumbing issues.',
-      'isFavorite': false,
-    },
-    {
-      'icon': Icons.plumbing_rounded,
-      'title': 'Emergency Plumbing Fix',
-      'description':
-          'Urgent repairs for leaks, clogs, and other plumbing issues.',
-      'isFavorite': false,
-    },
-    {
-      'icon': Icons.electrical_services_rounded,
-      'title': 'Electrical Wiring Check',
-      'description': 'Inspection and repair of home electrical systems.',
-      'isFavorite': true,
-    },
-    {
-      'icon': Icons.carpenter_outlined,
-      'title': 'Custom Furniture Assembly',
-      'description': 'Professional assembly for all types of furniture.',
-      'isFavorite': false,
-    },
-    {
-      'icon': Icons.carpenter_outlined,
-      'title': 'Custom Furniture Assembly',
-      'description': 'Professional assembly for all types of furniture.',
-      'isFavorite': false,
-    },
-    {
-      'icon': Icons.carpenter_outlined,
-      'title': 'Custom Furniture Assembly',
-      'description': 'Professional assembly for all types of furniture.',
-      'isFavorite': false,
-    },
-    {
-      'icon': Icons.carpenter_outlined,
-      'title': 'Custom Furniture Assembly',
-      'description': 'Professional assembly for all types of furniture.',
-      'isFavorite': false,
-    },
-    {
-      'icon': Icons.carpenter_outlined,
-      'title': 'Custom Furniture Assembly',
-      'description': 'Professional assembly for all types of furniture.',
-      'isFavorite': false,
-    },
-  ];
+  Future? _future;
 
   late ScrollController _scrollController;
   bool _isSearchCardVisible = true;
-  static const double _searchCardVisibilityThreshold =
-      50.0; // Pixels to scroll before hiding
+  static const double _searchCardVisibilityThreshold = 50.0;
 
   @override
   void initState() {
     super.initState();
     _scrollController = ScrollController();
     _scrollController.addListener(_scrollListener);
+    _future = context.read<ServiceProvider>().getSubCategory(
+      categoryId: widget.id,
+    );
   }
 
   @override
   void dispose() {
     _scrollController.removeListener(_scrollListener);
     _scrollController.dispose();
+
     super.dispose();
   }
 
@@ -141,60 +78,7 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
     final theme = Theme.of(context);
     final lang = AppLocalizations.of(context)!;
 
-    // The Search Card Widget
-    Widget searchCard = Card(
-      key: const ValueKey('searchCardVisible'), // Key for AnimatedSwitcher
-      elevation: 3.0,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
-      child: Padding(
-        padding: const EdgeInsets.all(12.0),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.search_rounded,
-                  color: theme.colorScheme.primary,
-                  size: 26,
-                ),
-                const SizedBox(width: 10),
-                Text(
-                  'Search Service',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
-              ],
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              decoration: InputDecoration(
-                hintText: 'E.g., "Kitchen Cleaning", "Pipe Repair"',
-                prefixIcon: Icon(
-                  Icons.tune_rounded,
-                  color: theme.colorScheme.outline,
-                ),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8.0),
-                  borderSide: BorderSide.none,
-                ),
-                filled: true,
-                fillColor: theme.colorScheme.surfaceVariant.withOpacity(0.4),
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16.0,
-                  vertical: 0,
-                ),
-              ),
-              onChanged: (value) {
-                // TODO: Implement search logic
-                print('Search query: $value');
-              },
-            ),
-          ],
-        ),
-      ),
-    );
+    final provider = Provider.of<ServiceProvider>(context);
 
     return Scaffold(
       appBar: CustomAppBar(title: lang.service),
@@ -225,7 +109,7 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
                   ? Padding(
                       // Add padding here to be consistent with body padding
                       padding: const EdgeInsets.only(top: 16.0),
-                      child: searchCard,
+                      child: searchCard(theme),
                     )
                   : const SizedBox(key: ValueKey('searchCardHidden')),
             ),
@@ -259,27 +143,41 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
                       ),
                     ),
                     Expanded(
-                      child: ListView.builder(
-                        controller: _scrollController, // Attach controller
-                        itemCount: _sampleSubCategories.length,
-                        itemBuilder: (context, index) {
-                          final item = _sampleSubCategories[index];
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 16.0),
-                            child: SubCategoryItem(
-                              iconData: item['icon'] as IconData,
-                              title: item['title'] as String,
-                              description: item['description'] as String,
-                              isFavorite: item['isFavorite'] as bool,
-                              backgroundColor: const Color(0xFF055BAF),
-                              // Example color
-                              onTap: () {
-                                context.router.pushPath(
-                                  AppRouter.serviceCompanies,
-                                );
-                              },
-                              onFavoriteTap: () {},
-                            ),
+                      child: FutureBuilder(
+                        future: _future,
+                        builder: (context, asyncSnapshot) {
+                          if (asyncSnapshot.connectionState ==
+                              ConnectionState.waiting) {
+                            return Loading();
+                          }
+                          return ListView.builder(
+                            controller: _scrollController,
+                            itemCount: provider.subCategoryList.length,
+                            itemBuilder: (context, index) {
+                              final item = provider.subCategoryList[index];
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 16.0),
+                                child: SubCategoryItem(
+                                  iconData: item.icon ?? '',
+                                  title: item.name ?? '',
+                                  description: '',
+                                  isFavorite: false,
+                                  backgroundColor:
+                                      item.color?.hexToColor ??
+                                      AppColors.primary,
+                                  // Example color
+                                  onTap: () {
+                                    context.router.push(
+                                      ServiceCompaniesRoute(
+                                        id: item.id ?? 0,
+                                        title: item.name ?? '',
+                                      ),
+                                    );
+                                  },
+                                  onFavoriteTap: () {},
+                                ),
+                              );
+                            },
                           );
                         },
                       ),
@@ -293,4 +191,58 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
       ),
     );
   }
+
+  Widget searchCard(ThemeData theme) => Card(
+    key: const ValueKey('searchCardVisible'), // Key for AnimatedSwitcher
+    elevation: 3.0,
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
+    child: Padding(
+      padding: const EdgeInsets.all(12.0),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Icon(
+                Icons.search_rounded,
+                color: theme.colorScheme.primary,
+                size: 26,
+              ),
+              const SizedBox(width: 10),
+              Text(
+                'Search Service',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            decoration: InputDecoration(
+              hintText: 'E.g., "Kitchen Cleaning", "Pipe Repair"',
+              prefixIcon: Icon(
+                Icons.tune_rounded,
+                color: theme.colorScheme.outline,
+              ),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(8.0),
+                borderSide: BorderSide.none,
+              ),
+              filled: true,
+              fillColor: theme.colorScheme.surfaceVariant.withOpacity(0.4),
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 0,
+              ),
+            ),
+            onChanged: (value) {
+              // TODO: Implement search logic
+              print('Search query: $value');
+            },
+          ),
+        ],
+      ),
+    ),
+  );
 }
