@@ -6,6 +6,7 @@ import 'package:service_app/gen/assets.gen.dart';
 import 'package:service_app/presentation/screen/home/provider/home_provider.dart';
 import 'package:service_app/presentation/screen/home/widget/offer_card.dart';
 import 'package:service_app/presentation/screen/home/widget/service_category_card.dart';
+import 'package:service_app/presentation/screen/profile/provider/profile_provider.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/color_extension.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
@@ -35,6 +36,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final theme = context.theme;
     final provider = Provider.of<HomeProvider>(context);
+    final profileProvider = Provider.of<ProfileProvider>(context);
 
     return Scaffold(
       body: Container(
@@ -76,7 +78,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Welcome Sazzad',
+                            'Welcome ${profileProvider.profile?.firstName??''}',
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w700,
