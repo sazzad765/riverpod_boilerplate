@@ -10,9 +10,23 @@ class ServiceProvider extends ChangeNotifier {
 
   List<SubCategory> get subCategoryList => _subCategoryList;
 
-  List<ServiceResponse> _subServiceList = [];
+  List<ServiceResponse> _serviceList = [];
 
-  List<ServiceResponse> get subServiceList => _subServiceList;
+  List<ServiceResponse> get serviceList => _serviceList;
+
+  List<SubCategory> searchSubCategory(String query) {
+    if (query.isNotEmpty) {
+      return _subCategoryList
+          .where(
+            (element) => (element.name ?? '').toLowerCase().contains(
+              query.toLowerCase(),
+            ),
+          )
+          .toList();
+    } else {
+      return _subCategoryList;
+    }
+  }
 
   Future<BaseResponse> getSubCategory({int? categoryId}) async {
     final useCase = getIt.get<ServiceRepository>();
@@ -25,7 +39,7 @@ class ServiceProvider extends ChangeNotifier {
   Future<BaseResponse> getService({int? id}) async {
     final useCase = getIt.get<ServiceRepository>();
     final result = await useCase.getService(subCatId: id);
-    _subServiceList = result.data?.data ?? [];
+    _serviceList = result.data?.data ?? [];
     notifyListeners();
     return result;
   }

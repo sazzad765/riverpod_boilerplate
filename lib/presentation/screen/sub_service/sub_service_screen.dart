@@ -27,6 +27,7 @@ class SubServiceScreen extends StatefulWidget {
 
 class _SubServiceScreenState extends State<SubServiceScreen> {
   Future? _future;
+  final TextEditingController _textController = TextEditingController();
 
   late ScrollController _scrollController;
   bool _isSearchCardVisible = true;
@@ -79,6 +80,7 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
     final lang = AppLocalizations.of(context)!;
 
     final provider = Provider.of<ServiceProvider>(context);
+    final list = provider.searchSubCategory(_textController.text);
 
     return Scaffold(
       appBar: CustomAppBar(title: lang.service),
@@ -152,9 +154,9 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
                           }
                           return ListView.builder(
                             controller: _scrollController,
-                            itemCount: provider.subCategoryList.length,
+                            itemCount: list.length,
                             itemBuilder: (context, index) {
-                              final item = provider.subCategoryList[index];
+                              final item = list[index];
                               return Padding(
                                 padding: const EdgeInsets.only(bottom: 16.0),
                                 child: SubCategoryItem(
@@ -219,6 +221,7 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
           ),
           const SizedBox(height: 12),
           TextField(
+            controller: _textController,
             decoration: InputDecoration(
               hintText: 'E.g., "Kitchen Cleaning", "Pipe Repair"',
               prefixIcon: Icon(
@@ -237,8 +240,7 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
               ),
             ),
             onChanged: (value) {
-              // TODO: Implement search logic
-              print('Search query: $value');
+              setState(() {});
             },
           ),
         ],

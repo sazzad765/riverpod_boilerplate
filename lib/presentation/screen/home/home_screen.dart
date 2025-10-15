@@ -28,7 +28,11 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
-    _future = context.read<HomeProvider>().getCategory();
+    _future = Future.wait([
+      context.read<HomeProvider>().getCategory(),
+      if (context.read<ProfileProvider>().profile == null)
+        context.read<ProfileProvider>().getProfile(),
+    ]);
     super.initState();
   }
 
@@ -78,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Welcome ${profileProvider.profile?.firstName??''}',
+                            'Welcome ${profileProvider.profile?.firstName ?? ''}',
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w700,

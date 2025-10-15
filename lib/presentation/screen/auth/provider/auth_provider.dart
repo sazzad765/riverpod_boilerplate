@@ -11,7 +11,7 @@ class AuthProvider extends ChangeNotifier {
 
   Future<void> checkLogin({bool isNotify = false}) async {
     final token = await getIt.get<SharePref>().getToken();
-    if (token == null && token == '') {
+    if (token == null || token == '') {
       _isLoggedIn = false;
     } else {
       _isLoggedIn = true;

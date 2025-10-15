@@ -43,7 +43,7 @@ class ServiceCategoryCard extends StatelessWidget {
               Image.network(
                 categoryIconData,
                 errorBuilder: (context, error, stackTrace) {
-                  return const Icon(Icons.error);
+                  return const Icon(Icons.ac_unit, color: Colors.white);
                 },
                 width: 35,
                 height: 35,
@@ -66,15 +66,22 @@ class ServiceCategoryCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          Text(
-            serviceName,
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
+          // const SizedBox(height: 8),
+          SizedBox(
+            height: 45,
+            child: Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                serviceName,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  height: 1.2,
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
           ),
           InkWell(
             onTap: onTapViewSubService,

@@ -73,7 +73,7 @@ class _ServiceCompaniesScreenState extends State<ServiceCompaniesScreen> {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
     final provider = Provider.of<ServiceProvider>(context);
-    final companies = provider.subServiceList;
+    final companies = provider.serviceList;
 
     return Scaffold(
       appBar: CustomAppBar(title: 'House Cleaning'),

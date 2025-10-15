@@ -41,7 +41,7 @@ class SubCategoryItem extends StatelessWidget {
             child: Image.network(
               iconData,
               errorBuilder: (context, error, stackTrace) {
-                return const Icon(Icons.error);
+                return const Icon(Icons.ac_unit, color: Colors.white);
               },
               width: 28,
               height: 28,
@@ -49,7 +49,6 @@ class SubCategoryItem extends StatelessWidget {
           ),
           const SizedBox(width: 12),
 
-          // Middle: Title and Description
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
