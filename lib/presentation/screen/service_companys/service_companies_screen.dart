@@ -1,17 +1,18 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
-import 'package:provider/provider.dart';
-import 'package:service_app/presentation/screen/service_companys/provider/service_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:service_app/presentation/screen/service_companys/provider/service_notifier.dart';
 import 'package:service_app/presentation/screen/service_companys/widget/service_company_item.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 import 'package:service_app/presentation/widget/empty_state.dart';
 import 'package:service_app/presentation/widget/loading.dart';
+import '';
 
 @RoutePage()
-class ServiceCompaniesScreen extends StatefulWidget {
+class ServiceCompaniesScreen extends ConsumerStatefulWidget {
   const ServiceCompaniesScreen({
     super.key,
     required this.id,
@@ -22,10 +23,12 @@ class ServiceCompaniesScreen extends StatefulWidget {
   final String title;
 
   @override
-  State<ServiceCompaniesScreen> createState() => _ServiceCompaniesScreenState();
+  ConsumerState<ServiceCompaniesScreen> createState() =>
+      _ServiceCompaniesScreenState();
 }
 
-class _ServiceCompaniesScreenState extends State<ServiceCompaniesScreen> {
+class _ServiceCompaniesScreenState
+    extends ConsumerState<ServiceCompaniesScreen> {
   Future? _future;
   late ScrollController _scrollController;
   bool _isSearchCardVisible = true;
@@ -36,7 +39,7 @@ class _ServiceCompaniesScreenState extends State<ServiceCompaniesScreen> {
     super.initState();
     _scrollController = ScrollController();
     _scrollController.addListener(_scrollListener);
-    _future = context.read<ServiceProvider>().getService(id: widget.id);
+    _future = ref.read(serviceProvider.notifier).getService(id: widget.id);
   }
 
   @override
@@ -72,7 +75,7 @@ class _ServiceCompaniesScreenState extends State<ServiceCompaniesScreen> {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    final provider = Provider.of<ServiceProvider>(context);
+    final provider = ref.watch(serviceProvider);
     final companies = provider.serviceList;
 
     return Scaffold(

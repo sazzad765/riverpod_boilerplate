@@ -1,17 +1,17 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/enum/otp_type.dart';
 import 'package:service_app/presentation/screen/auth/login/widgets/google_login_button.dart';
 import 'package:service_app/presentation/screen/auth/login/widgets/login_text_field.dart';
-import 'package:service_app/presentation/screen/auth/provider/auth_provider.dart';
+import 'package:service_app/presentation/screen/auth/provider/auth_notifier.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_toast.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class LoginCard extends StatefulWidget {
   const LoginCard({super.key});
@@ -26,8 +26,7 @@ class _LoginCardState extends State<LoginCard> {
   final _passwordController = TextEditingController();
   Future<BaseResponse>? _future;
 
-  Future<void> login() async {
-    final provider = context.read<AuthProvider>();
+  Future<void> login(AuthNotifier provider) async {
     if (_formKey.currentState!.validate()) {
       setState(() {
         _future = provider.login(
@@ -131,39 +130,46 @@ class _LoginCardState extends State<LoginCard> {
               SizedBox(
                 width: double.infinity,
                 height: 48,
-                child: FutureBuilder(
-                  future: _future,
-                  builder: (context, snapshot) {
-                    return ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                        padding: EdgeInsets.zero,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                      ),
-                      onPressed: login,
-                      child: Ink(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: AppColors.gradientPrimary,
+                child: Consumer(
+                  builder: (context, ref, child) {
+                    final authNotifier = ref.read(authProvider.notifier);
+                    return FutureBuilder(
+                      future: _future,
+                      builder: (context, snapshot) {
+                        return ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
                           ),
-                          borderRadius: BorderRadius.all(Radius.circular(12)),
-                        ),
-                        child: Container(
-                          alignment: Alignment.center,
-                          child:
-                              snapshot.connectionState ==
-                                  ConnectionState.waiting
-                              ? CircularProgressIndicator()
-                              : Text(
-                                  lang?.login ?? '',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                        ),
-                      ),
+                          onPressed: () => login(authNotifier),
+                          child: Ink(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: AppColors.gradientPrimary,
+                              ),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(12),
+                              ),
+                            ),
+                            child: Container(
+                              alignment: Alignment.center,
+                              child:
+                                  snapshot.connectionState ==
+                                      ConnectionState.waiting
+                                  ? CircularProgressIndicator()
+                                  : Text(
+                                      lang?.login ?? '',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                            ),
+                          ),
+                        );
+                      },
                     );
                   },
                 ),

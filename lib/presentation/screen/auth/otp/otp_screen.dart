@@ -4,17 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:service_app/presentation/enum/otp_type.dart';
-import 'package:service_app/presentation/enum/toast_type.dart';
-import 'package:service_app/presentation/screen/auth/provider/auth_provider.dart';
+import 'package:service_app/presentation/screen/auth/provider/auth_notifier.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
-import 'package:service_app/presentation/widget/button_loader.dart';
 import 'package:service_app/presentation/widget/custom_back_button.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 import 'package:service_app/presentation/widget/custom_toast.dart';
 import 'package:pinput/pinput.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 @RoutePage()
 class OtpScreen extends StatefulWidget {
@@ -52,11 +50,10 @@ class _OtpScreenState extends State<OtpScreen> {
     });
   }
 
-  Future<void> loginOtp() async {
-    final provider = context.read<AuthProvider>();
+  void loginOtp(AuthNotifier authNotifier) async {
     if (_formKey.currentState!.validate()) {
       setState(() {
-        _future = provider.otpVerification(
+        _future = authNotifier.otpVerification(
           email: widget.email ?? '',
           code: pinController.text,
         );
@@ -268,49 +265,60 @@ class _OtpScreenState extends State<OtpScreen> {
                         SizedBox(
                           width: double.infinity,
                           height: 48,
-                          child: FutureBuilder(
-                            future: _future,
-                            builder: (context, snapshot) {
-                              return ElevatedButton(
-                                style: ElevatedButton.styleFrom(
-                                  padding: EdgeInsets.zero,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(12),
-                                  ),
-                                ),
-                                onPressed:
-                                    snapshot.connectionState ==
-                                        ConnectionState.waiting
-                                    ? null
-                                    : switch (widget.type) {
-                                        OtpType.login => loginOtp,
-                                        OtpType.registration => loginOtp,
-                                        OtpType.forgetPassword => () {},
-                                      },
-                                child: Ink(
-                                  decoration: BoxDecoration(
-                                    gradient: LinearGradient(
-                                      colors: AppColors.gradientPrimary,
+                          child: Consumer(
+                            builder: (context, ref, child) {
+                              final authNotifier = ref.read(
+                                authProvider.notifier,
+                              );
+                              return FutureBuilder(
+                                future: _future,
+                                builder: (context, snapshot) {
+                                  return ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      padding: EdgeInsets.zero,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(12),
+                                      ),
                                     ),
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(12),
-                                    ),
-                                  ),
-                                  child: Container(
-                                    alignment: Alignment.center,
-                                    child:
+                                    onPressed:
                                         snapshot.connectionState ==
                                             ConnectionState.waiting
-                                        ? CircularProgressIndicator()
-                                        : Text(
-                                            'Submit',
-                                            style: TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
+                                        ? null
+                                        : () => switch (widget.type) {
+                                            OtpType.login => loginOtp(
+                                              authNotifier,
                                             ),
-                                          ),
-                                  ),
-                                ),
+                                            OtpType.registration => loginOtp(
+                                              authNotifier,
+                                            ),
+                                            OtpType.forgetPassword => () {},
+                                          },
+                                    child: Ink(
+                                      decoration: BoxDecoration(
+                                        gradient: LinearGradient(
+                                          colors: AppColors.gradientPrimary,
+                                        ),
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(12),
+                                        ),
+                                      ),
+                                      child: Container(
+                                        alignment: Alignment.center,
+                                        child:
+                                            snapshot.connectionState ==
+                                                ConnectionState.waiting
+                                            ? CircularProgressIndicator()
+                                            : Text(
+                                                'Submit',
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                      ),
+                                    ),
+                                  );
+                                },
                               );
                             },
                           ),

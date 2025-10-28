@@ -1,13 +1,10 @@
-import 'package:auto_route/annotations.dart';
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart'; // Required for ScrollDirection
-import 'package:provider/provider.dart';
-import 'package:service_app/domain/model/service/service_response.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:service_app/l10n/app_localizations.dart';
-import 'package:service_app/presentation/screen/service_companys/provider/service_provider.dart';
+import 'package:service_app/presentation/screen/service_companys/provider/service_notifier.dart';
 import 'package:service_app/presentation/screen/sub_service/widget/sub_category_item.dart';
-import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/color_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
@@ -16,16 +13,16 @@ import 'package:service_app/presentation/widget/custom_card.dart';
 import 'package:service_app/presentation/widget/loading.dart';
 
 @RoutePage()
-class SubServiceScreen extends StatefulWidget {
+class SubServiceScreen extends ConsumerStatefulWidget {
   const SubServiceScreen({super.key, this.id});
 
   final int? id;
 
   @override
-  State<SubServiceScreen> createState() => _SubServiceScreenState();
+  ConsumerState<SubServiceScreen> createState() => _SubServiceScreenState();
 }
 
-class _SubServiceScreenState extends State<SubServiceScreen> {
+class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
   Future? _future;
   final TextEditingController _textController = TextEditingController();
 
@@ -38,9 +35,9 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
     super.initState();
     _scrollController = ScrollController();
     _scrollController.addListener(_scrollListener);
-    _future = context.read<ServiceProvider>().getSubCategory(
-      categoryId: widget.id,
-    );
+    _future = ref
+        .read(serviceProvider.notifier)
+        .getSubCategory(categoryId: widget.id);
   }
 
   @override
@@ -79,7 +76,7 @@ class _SubServiceScreenState extends State<SubServiceScreen> {
     final theme = Theme.of(context);
     final lang = AppLocalizations.of(context)!;
 
-    final provider = Provider.of<ServiceProvider>(context);
+    final provider = ref.watch(serviceProvider.notifier);
     final list = provider.searchSubCategory(_textController.text);
 
     return Scaffold(

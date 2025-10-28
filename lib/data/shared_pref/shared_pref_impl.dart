@@ -7,11 +7,10 @@ class SharePrefImpl extends SharePref {
   static const _kUserIdKey = '_user_id_key_';
   static const _kUserRoleKey = '_user_role_key_';
   static const _kLanguageKey = '_language_key_';
+
   // Notification keys
   static const _kEnabledTopics = '_enabled_topics_';
   static const _kSoundEnabledKey = '_sound_enabled_key_';
-
-
 
   final SharedPreferences _prefs;
 
@@ -46,11 +45,13 @@ class SharePrefImpl extends SharePref {
   }
 
   @override
-  void removeSession() {
-    _prefs.remove(_kTokenKey);
-    _prefs.remove(_kUserIdKey);
-    _prefs.remove(_kUserRoleKey);
-    _prefs.remove(_kRefreshTokenKey);
+  Future<void> removeSession() async {
+    await Future.wait([
+      _prefs.remove(_kTokenKey),
+      _prefs.remove(_kUserIdKey),
+      _prefs.remove(_kUserRoleKey),
+      _prefs.remove(_kRefreshTokenKey),
+    ]);
   }
 
   // 👇 Language methods

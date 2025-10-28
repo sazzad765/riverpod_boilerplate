@@ -1,28 +1,27 @@
-import 'package:flutter/cupertino.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:service_app/domain/repository/auth_repository.dart';
 import 'package:service_app/domain/share_pref/shared_pref.dart';
 import 'package:service_app/injection_container.dart';
+import 'package:service_app/presentation/screen/auth/provider/auth_state.dart';
 
-class AuthProvider extends ChangeNotifier {
-  bool _isLoggedIn = false;
+part 'auth_notifier.g.dart';
 
-  bool get isLoggedIn => _isLoggedIn;
+@Riverpod(keepAlive: true)
+class AuthNotifier extends _$AuthNotifier {
+  @override
+  AuthState build() {
+    return const AuthState(isLoggedIn: false);
+  }
 
-  Future<void> checkLogin({bool isNotify = false}) async {
+  Future<void> checkLogin() async {
     final token = await getIt.get<SharePref>().getToken();
-    if (token == null || token == '') {
-      _isLoggedIn = false;
-    } else {
-      _isLoggedIn = true;
-    }
-    if (isNotify) notifyListeners();
+    state = state.copyWith(isLoggedIn: token != null && token.isNotEmpty);
   }
 
   Future<void> logout() async {
-    getIt.get<SharePref>().removeSession();
-    await checkLogin(isNotify: true);
-    notifyListeners();
+    await getIt.get<SharePref>().removeSession();
+    await checkLogin();
   }
 
   Future<BaseResponse> login({
@@ -31,6 +30,7 @@ class AuthProvider extends ChangeNotifier {
   }) async {
     final useCase = getIt.get<AuthRepository>();
     final result = await useCase.login(email: userName, password: password);
+    await checkLogin();
     return result;
   }
 
@@ -56,6 +56,7 @@ class AuthProvider extends ChangeNotifier {
       email: email,
       password: password,
     );
+    await checkLogin();
     return result;
   }
 }

@@ -15,7 +15,7 @@ abstract class SharePref {
 
   void setSession({required String token, int? userId});
 
-  void removeSession();
+  Future<void> removeSession();
 
   // For language preference
   String? getLanguage();

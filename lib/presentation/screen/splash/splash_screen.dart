@@ -1,32 +1,32 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:provider/provider.dart';
-import 'package:service_app/presentation/screen/auth/provider/auth_provider.dart';
-import 'package:service_app/presentation/screen/profile/provider/profile_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:service_app/presentation/screen/auth/provider/auth_notifier.dart';
+import 'package:service_app/presentation/screen/profile/provider/profile_notifier.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 
 @RoutePage()
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen>
+class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
   late Animation<double> _opacityAnimation;
 
   void navigateToMain() async {
-    await context.read<ProfileProvider>().getProfile();
+    await ref.read(profileProvider.notifier).getProfile();
 
     if (mounted) {
-      final isLoggedIn = context.read<AuthProvider>().isLoggedIn;
+      final isLoggedIn = ref.read(authProvider).isLoggedIn;
       if (isLoggedIn) {
         context.router.pushAndPopUntil(
           MainRoute(),

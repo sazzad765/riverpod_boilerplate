@@ -1,25 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'package:service_app/presentation/service/locale_provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:service_app/presentation/service/locale_notifier.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 
-class LanguageSwitcher extends StatefulWidget {
+class LanguageSwitcher extends ConsumerWidget {
   const LanguageSwitcher({super.key});
 
   @override
-  State<LanguageSwitcher> createState() => _LanguageSwitcherState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeProvider);
 
-class _LanguageSwitcherState extends State<LanguageSwitcher> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final localeProvider = Provider.of<LocaleProvider>(context);
-    final lang = localeProvider.locale;
     return Container(
       height: 40,
       padding: const EdgeInsets.all(4),
@@ -32,13 +22,15 @@ class _LanguageSwitcherState extends State<LanguageSwitcher> {
         children: [
           _LangButton(
             text: "عربي",
-            isSelected: lang == Locale('ar'),
-            onTap: () => localeProvider.setLocale(Locale('ar')),
+            isSelected: locale == const Locale('ar'),
+            onTap: () =>
+                ref.read(localeProvider.notifier).setLocale(const Locale('ar')),
           ),
           _LangButton(
             text: "EN",
-            isSelected: lang == Locale('en'),
-            onTap: () => localeProvider.setLocale(Locale('en')),
+            isSelected: locale == const Locale('en'),
+            onTap: () =>
+                ref.read(localeProvider.notifier).setLocale(const Locale('en')),
           ),
         ],
       ),

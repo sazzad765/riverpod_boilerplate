@@ -11,9 +11,9 @@ class CustomInterceptors extends InterceptorsWrapper {
     required SharePref sharePref,
     required DioClient dioClient,
     required Dio dio,
-  })  : _sharePref = sharePref,
-        _dioClient = dioClient,
-        _dio = dio;
+  }) : _sharePref = sharePref,
+       _dioClient = dioClient,
+       _dio = dio;
 
   final SharePref _sharePref;
   final DioClient _dioClient;
@@ -21,12 +21,12 @@ class CustomInterceptors extends InterceptorsWrapper {
 
   @override
   void onRequest(
-      RequestOptions options, RequestInterceptorHandler handler) async {
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
     final token = await _sharePref.getToken();
 
-    options.headers.addAll({
-      if (token != '') 'Authorization': "Bearer $token",
-    });
+    options.headers.addAll({if (token != '') 'Authorization': "Bearer $token"});
 
     var data = options.data ?? {};
 
@@ -52,9 +52,7 @@ class CustomInterceptors extends InterceptorsWrapper {
     //   return handler.resolve(await _dio.fetch(err.requestOptions));
     // }
 
-    log('''❌ Url: ${err.requestOptions.baseUrl}${err.requestOptions.path} 
-    Status Code: ${err.response?.statusCode}
-    Error: ${err.response.toString()}''');
+    logError(err);
     return handler.next(err);
   }
 
@@ -65,8 +63,10 @@ class CustomInterceptors extends InterceptorsWrapper {
     response.data = data;
 
     if (_isErrorResponse(response.data)) {
-      log('''❌ Url: ${response.requestOptions.baseUrl}${response.requestOptions.path} 
-      Response: ${jsonEncode(response.data)}''');
+      log(
+        '''❌ Url: ${response.requestOptions.baseUrl}${response.requestOptions.path} 
+      Response: ${jsonEncode(response.data)}''',
+      );
 
       return handler.reject(
         DioException(
@@ -78,8 +78,10 @@ class CustomInterceptors extends InterceptorsWrapper {
       );
     }
 
-    log('''✅ Url: ${response.requestOptions.baseUrl}${response.requestOptions.path} 
-    Response: ${jsonEncode(response.data)}''');
+    log(
+      '''✅ Url: ${response.requestOptions.baseUrl}${response.requestOptions.path} 
+    Response: ${jsonEncode(response.data)}''',
+    );
     return handler.next(response);
   }
 
@@ -88,5 +90,17 @@ class CustomInterceptors extends InterceptorsWrapper {
       return data['success'] == false;
     }
     return false;
+  }
+
+  void logError(dynamic err) {
+    final logMessage =
+        '''❌ Url: ${err.requestOptions.baseUrl}${err.requestOptions.path} 
+    Status Code: ${err.response?.statusCode}
+    Error: ${err.response.toString()}''';
+    final lines = logMessage.split('\n').take(5).toList();
+
+    for (final line in lines) {
+      log(line);
+    }
   }
 }

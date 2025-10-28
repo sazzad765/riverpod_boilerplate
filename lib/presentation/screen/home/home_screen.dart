@@ -1,12 +1,12 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:provider/provider.dart';
 import 'package:service_app/gen/assets.gen.dart';
-import 'package:service_app/presentation/screen/home/provider/home_provider.dart';
+import 'package:service_app/presentation/screen/home/provider/home_notifier.dart';
 import 'package:service_app/presentation/screen/home/widget/offer_card.dart';
 import 'package:service_app/presentation/screen/home/widget/service_category_card.dart';
-import 'package:service_app/presentation/screen/profile/provider/profile_provider.dart';
+import 'package:service_app/presentation/screen/profile/provider/profile_notifier.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/color_extension.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
@@ -16,22 +16,22 @@ import 'package:service_app/presentation/widget/count_card.dart';
 import 'package:service_app/presentation/widget/loading.dart';
 
 @RoutePage()
-class HomeScreen extends StatefulWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends ConsumerState<HomeScreen> {
   Future? _future;
 
   @override
   void initState() {
     _future = Future.wait([
-      context.read<HomeProvider>().getCategory(),
-      if (context.read<ProfileProvider>().profile == null)
-        context.read<ProfileProvider>().getProfile(),
+      ref.read(homeProvider.notifier).getCategory(),
+      if (ref.read(profileProvider).profile == null)
+        ref.read(profileProvider.notifier).getProfile(),
     ]);
     super.initState();
   }
@@ -39,8 +39,8 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
-    final provider = Provider.of<HomeProvider>(context);
-    final profileProvider = Provider.of<ProfileProvider>(context);
+    final profileState = ref.watch(profileProvider);
+    final homeState = ref.watch(homeProvider);
 
     return Scaffold(
       body: Container(
@@ -82,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Welcome ${profileProvider.profile?.firstName ?? ''}',
+                            'Welcome ${profileState.profile?.firstName ?? ''}',
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w700,
@@ -165,11 +165,11 @@ class _HomeScreenState extends State<HomeScreen> {
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
                               crossAxisCount: 2,
-                              itemCount: provider.categoryList.length,
+                              itemCount: homeState.categoryList.length,
                               crossAxisSpacing: 16,
                               mainAxisSpacing: 16,
                               itemBuilder: (context, index) {
-                                final category = provider.categoryList[index];
+                                final category = homeState.categoryList[index];
                                 final baseColor =
                                     category.color?.hexToColor ??
                                     AppColors.primary;
