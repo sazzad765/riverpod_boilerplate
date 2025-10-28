@@ -34,16 +34,4 @@ class ServiceNotifier extends _$ServiceNotifier {
 
     return result;
   }
-
-  /// Search subcategories
-  List<SubCategory> searchSubCategory(String query) {
-    if (query.isEmpty) return state.subCategoryList;
-
-    return state.subCategoryList
-        .where(
-          (element) =>
-              (element.name ?? '').toLowerCase().contains(query.toLowerCase()),
-        )
-        .toList();
-  }
 }

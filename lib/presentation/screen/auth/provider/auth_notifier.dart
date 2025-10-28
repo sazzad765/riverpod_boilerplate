@@ -48,6 +48,7 @@ class AuthNotifier extends _$AuthNotifier {
     required String lastName,
     required String email,
     required String password,
+    required String mobile,
   }) async {
     final useCase = getIt.get<AuthRepository>();
     final result = await useCase.registration(
@@ -55,6 +56,7 @@ class AuthNotifier extends _$AuthNotifier {
       lastName: lastName,
       email: email,
       password: password,
+      mobile: mobile,
     );
     await checkLogin();
     return result;

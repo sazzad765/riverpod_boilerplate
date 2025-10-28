@@ -45,12 +45,14 @@ class AuthRepoImpl extends AuthRepository {
     required String lastName,
     required String email,
     required String password,
+    required String mobile,
   }) => _client
       .signup({
         "first_name": firstName,
         "last_name": lastName,
         "email": email,
         "password": password,
+        "mobile_no": mobile,
       })
       .onError(ApiExceptionMapper.toBaseResponse);
 }

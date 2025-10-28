@@ -1,5 +1,6 @@
-
 import 'package:service_app/domain/model/base_response.dart';
+import 'package:service_app/domain/model/booking/booking.dart';
+import 'package:service_app/domain/model/booking/booking_req.dart';
 import 'package:service_app/domain/model/category/service_category.dart';
 import 'package:service_app/domain/model/category/sub_category.dart';
 import 'package:service_app/domain/model/pagination_response.dart';
@@ -17,4 +18,10 @@ abstract class ServiceRepository {
     int? subCatId,
     int? page,
   });
+
+  Future<BaseResponse<PaginationResponse<List<Booking>>>> getBookingList();
+
+  Future<BaseResponse<Booking>> submitBooking(BookingReq req);
+
+  Future<BaseResponse<dynamic>> cancelBooking({required int bookingId});
 }

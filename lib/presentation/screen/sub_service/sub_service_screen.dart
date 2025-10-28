@@ -76,8 +76,8 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
     final theme = Theme.of(context);
     final lang = AppLocalizations.of(context)!;
 
-    final provider = ref.watch(serviceProvider.notifier);
-    final list = provider.searchSubCategory(_textController.text);
+    final providerState = ref.watch(serviceProvider);
+    final list = providerState.searchSubCategory(_textController.text);
 
     return Scaffold(
       appBar: CustomAppBar(title: lang.service),

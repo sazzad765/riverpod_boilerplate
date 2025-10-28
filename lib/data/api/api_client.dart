@@ -4,6 +4,8 @@ import 'package:service_app/domain/model/auth/user_response.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
+import 'package:service_app/domain/model/booking/booking.dart';
+import 'package:service_app/domain/model/booking/booking_req.dart';
 import 'package:service_app/domain/model/category/service_category.dart';
 import 'package:service_app/domain/model/category/sub_category.dart';
 import 'package:service_app/domain/model/pagination_response.dart';
@@ -41,4 +43,13 @@ abstract class ApiClient {
   Future<BaseResponse<PaginationResponse<List<ServiceResponse>>>> getService(
     @Queries() Map<String, dynamic> map,
   );
+
+  @GET("bookings")
+  Future<BaseResponse<PaginationResponse<List<Booking>>>> getBookingList();
+
+  @POST("bookings")
+  Future<BaseResponse<Booking>> submitBooking(@Body() BookingReq req);
+
+  @GET("bookings/{id}/cancel")
+  Future<BaseResponse<dynamic>> cancelBooking(@Path() int id);
 }

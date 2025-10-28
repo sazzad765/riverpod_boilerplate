@@ -197,7 +197,7 @@ class _OtpScreenState extends State<OtpScreen> {
                             separatorBuilder: (index) =>
                                 const SizedBox(width: 8),
                             validator: (value) {
-                              return value?.length == 6
+                              return value!.length >= 5
                                   ? null
                                   : 'Pin is incorrect';
                             },

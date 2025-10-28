@@ -12,7 +12,6 @@ import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_toast.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-
 class RegistrationCard extends StatefulWidget {
   const RegistrationCard({super.key});
 
@@ -26,6 +25,7 @@ class _RegistrationCardState extends State<RegistrationCard> {
   final _lastNameController = TextEditingController();
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
+  final _mobileController = TextEditingController();
   Future<BaseResponse>? _future;
 
   Future<void> registration(AuthNotifier authNotifier) async {
@@ -36,6 +36,7 @@ class _RegistrationCardState extends State<RegistrationCard> {
           lastName: _lastNameController.text,
           email: _emailController.text,
           password: _passwordController.text,
+          mobile: _mobileController.text,
         );
       });
       final result = await _future;
@@ -59,6 +60,7 @@ class _RegistrationCardState extends State<RegistrationCard> {
     _lastNameController.dispose();
     _emailController.dispose();
     _passwordController.dispose();
+    _mobileController.dispose();
     super.dispose();
   }
 
@@ -112,6 +114,18 @@ class _RegistrationCardState extends State<RegistrationCard> {
               ),
               const SizedBox(height: 16),
               LoginTextField(
+                controller: _mobileController,
+                label: lang?.email ?? '',
+                hint: "",
+                keyboardType: TextInputType.phone,
+                validator: (value) {
+                  if (value == null || value.isEmpty) {
+                    return lang?.emailRequired ?? '';
+                  }
+                  return null;
+                },
+              ),const SizedBox(height: 16),
+              LoginTextField(
                 controller: _emailController,
                 label: lang?.email ?? '',
                 hint: "",
@@ -143,46 +157,47 @@ class _RegistrationCardState extends State<RegistrationCard> {
                 width: double.infinity,
                 height: 48,
                 child: Consumer(
-                    builder: (context, ref, child) {
-                      final authNotifier = ref.watch(authProvider.notifier);
-                      return FutureBuilder(
-                        future: _future,
-                        builder: (context, snapshot) {
-                          return ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              padding: EdgeInsets.zero,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
+                  builder: (context, ref, child) {
+                    final authNotifier = ref.watch(authProvider.notifier);
+                    return FutureBuilder(
+                      future: _future,
+                      builder: (context, snapshot) {
+                        return ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            padding: EdgeInsets.zero,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                          ),
+                          onPressed: () => registration(authNotifier),
+                          child: Ink(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                colors: AppColors.gradientPrimary,
+                              ),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(12),
                               ),
                             ),
-                            onPressed: () => registration(authNotifier),
-                            child: Ink(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: AppColors.gradientPrimary,
-                                ),
-                                borderRadius: BorderRadius.all(
-                                    Radius.circular(12)),
-                              ),
-                              child: Container(
-                                alignment: Alignment.center,
-                                child:
-                                snapshot.connectionState ==
-                                    ConnectionState.waiting
-                                    ? CircularProgressIndicator()
-                                    : Text(
-                                  lang?.login ?? '',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
+                            child: Container(
+                              alignment: Alignment.center,
+                              child:
+                                  snapshot.connectionState ==
+                                      ConnectionState.waiting
+                                  ? CircularProgressIndicator()
+                                  : Text(
+                                      lang?.login ?? '',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
                             ),
-                          );
-                        },
-                      );
-                    }
+                          ),
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
             ],

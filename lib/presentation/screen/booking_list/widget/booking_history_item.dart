@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:service_app/domain/model/booking/booking.dart';
+import 'package:service_app/presentation/utils/extension/date_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
 class BookingHistoryItem extends StatelessWidget {
-  const BookingHistoryItem({super.key});
+  const BookingHistoryItem({super.key, required this.item});
+
+  final Booking item;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +24,7 @@ class BookingHistoryItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Sparkle Clean Co.',
+                '${item.provider?.firstName} ${item.provider?.lastName}',
                 style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
@@ -44,7 +48,7 @@ class BookingHistoryItem extends StatelessWidget {
                     ),
                     const SizedBox(width: 4.0),
                     Text(
-                      'Completed',
+                      '${item.status}',
                       style: textTheme.bodySmall?.copyWith(
                         color: Colors.green.shade700,
                         fontWeight: FontWeight.w500,
@@ -56,7 +60,7 @@ class BookingHistoryItem extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8.0),
-          Text('Deep House Cleaning (3 Rooms)', style: textTheme.bodyMedium),
+          Text('${item.service?.title} (3 Rooms)', style: textTheme.bodyMedium),
           const SizedBox(height: 12.0),
           Row(
             children: [
@@ -79,7 +83,7 @@ class BookingHistoryItem extends StatelessWidget {
                       ),
                       const SizedBox(width: 6.0),
                       Text(
-                        '15 Jan 2024',
+                        '${item.bookingDate?.format()}',
                         style: textTheme.bodyMedium?.copyWith(
                           color: Colors.blue.shade900,
                           fontWeight: FontWeight.w500,
@@ -107,7 +111,7 @@ class BookingHistoryItem extends StatelessWidget {
                       ),
                       const SizedBox(width: 6.0),
                       Text(
-                        '02:30 PM',
+                        '${item.scheduleTime}',
                         style: textTheme.bodyMedium?.copyWith(
                           color: AppColors.deepPurple,
                           fontWeight: FontWeight.w500,
@@ -124,7 +128,7 @@ class BookingHistoryItem extends StatelessWidget {
             children: [
               Icon(Icons.phone_outlined, size: 16, color: Colors.green),
               const SizedBox(width: 8.0),
-              Text('+966 50 123 4567', style: textTheme.titleSmall),
+              Text( '${item.provider?.email}', style: textTheme.titleSmall),
             ],
           ),
           const SizedBox(height: 12.0),
@@ -139,7 +143,7 @@ class BookingHistoryItem extends StatelessWidget {
                   borderRadius: 8,
                   padding: const EdgeInsets.all(8.0),
                   child: Text(
-                    'Entrance via back gate. Guest parking available.',
+                    '${item.notes}',
                     style: textTheme.bodySmall?.copyWith(
                       color: Colors.orange.shade900,
                     ),
@@ -185,13 +189,13 @@ class BookingHistoryItem extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Booking ID: #BK789C12',
+                'Booking ID: #${item.id}',
                 style: textTheme.bodySmall?.copyWith(
                   color: Colors.grey.shade600,
                 ),
               ),
               Text(
-                'Created: 10 Jan 2024',
+                'Created: ${item.createdAt?.format()}',
                 style: textTheme.bodySmall?.copyWith(
                   color: Colors.grey.shade600,
                 ),

@@ -4,6 +4,8 @@ import 'package:injectable/injectable.dart';
 import 'package:service_app/data/api/api_client.dart';
 import 'package:service_app/data/utils/api_exception_mapper.dart';
 import 'package:service_app/domain/model/base_response.dart';
+import 'package:service_app/domain/model/booking/booking.dart';
+import 'package:service_app/domain/model/booking/booking_req.dart';
 import 'package:service_app/domain/model/category/service_category.dart';
 import 'package:service_app/domain/model/category/sub_category.dart';
 import 'package:service_app/domain/model/pagination_response.dart';
@@ -44,4 +46,17 @@ class ServiceRepoImpl extends ServiceRepository {
         if (page == null) 'per_page': -1,
       })
       .onError(ApiExceptionMapper.toBaseResponse);
+
+  @override
+  Future<BaseResponse> cancelBooking({required int bookingId}) => _client
+      .cancelBooking(bookingId)
+      .onError(ApiExceptionMapper.toBaseResponse);
+
+  @override
+  Future<BaseResponse<PaginationResponse<List<Booking>>>> getBookingList() =>
+      _client.getBookingList().onError(ApiExceptionMapper.toBaseResponse);
+
+  @override
+  Future<BaseResponse<Booking>> submitBooking(BookingReq req) =>
+      _client.submitBooking(req).onError(ApiExceptionMapper.toBaseResponse);
 }

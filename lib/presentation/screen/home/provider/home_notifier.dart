@@ -15,15 +15,10 @@ class HomeNotifier extends _$HomeNotifier {
   }
 
   Future<BaseResponse> getCategory() async {
-    state = state.copyWith(isLoading: true);
-
     final repository = getIt.get<ServiceRepository>();
     final result = await repository.getCategory();
 
-    state = state.copyWith(
-      categoryList: result.data?.data ?? [],
-      isLoading: false,
-    );
+    state = state.copyWith(categoryList: result.data?.data ?? []);
 
     return result;
   }

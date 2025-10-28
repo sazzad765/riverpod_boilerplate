@@ -19,4 +19,26 @@ class ServiceState {
       serviceList: serviceList ?? this.serviceList,
     );
   }
+
+  List<SubCategory> searchSubCategory(String query) {
+    if (query.isEmpty) return subCategoryList;
+
+    return subCategoryList
+        .where(
+          (subCategory) =>
+              _subCategoryMatchesQuery(subCategory, query.toLowerCase()),
+        )
+        .toList();
+  }
+
+  bool _subCategoryMatchesQuery(
+    SubCategory subCategory,
+    String lowerCaseQuery,
+  ) {
+    final name = subCategory.name;
+    if (name == null) {
+      return false;
+    }
+    return name.toLowerCase().contains(lowerCaseQuery);
+  }
 }
