@@ -117,12 +117,12 @@ class _RegistrationCardState extends State<RegistrationCard> {
               const SizedBox(height: 16),
               LoginTextField(
                 controller: _mobileController,
-                label: lang?.email ?? '',
+                label: lang?.mobile ?? '',
                 hint: "",
                 keyboardType: TextInputType.phone,
                 validator: (value) {
                   if (value == null || value.isEmpty) {
-                    return lang?.emailRequired ?? '';
+                    return lang?.empty ?? '';
                   }
                   return null;
                 },

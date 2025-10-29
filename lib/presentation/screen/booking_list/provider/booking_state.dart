@@ -18,9 +18,10 @@ class BookingState {
     return BookingState(bookings: [...bookings, item]);
   }
 
-  BookingState removeItem(int id) {
-    return BookingState(
-      bookings: bookings.where((item) => item.id != id).toList(),
-    );
+  BookingState updateItem(int id, Booking item) {
+    final updatedBookings = bookings.map((booking) {
+      return booking.id == id ? item : booking;
+    }).toList();
+    return BookingState(bookings: updatedBookings);
   }
 }

@@ -18,6 +18,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get email => 'Email';
 
   @override
+  String get mobile => 'Mobile';
+
+  @override
   String get empty => 'Field can\'t be empty';
 
   @override

@@ -23,5 +23,5 @@ abstract class ServiceRepository {
 
   Future<BaseResponse<Booking>> submitBooking(BookingReq req);
 
-  Future<BaseResponse<dynamic>> cancelBooking({required int bookingId});
+  Future<BaseResponse<Booking>> cancelBooking({required int bookingId});
 }

@@ -249,18 +249,48 @@ class LoginRouteArgs {
 
 /// generated route for
 /// [_i8.MainScreen]
-class MainRoute extends _i15.PageRouteInfo<void> {
-  const MainRoute({List<_i15.PageRouteInfo>? children})
-    : super(MainRoute.name, initialChildren: children);
+class MainRoute extends _i15.PageRouteInfo<MainRouteArgs> {
+  MainRoute({_i16.Key? key, int? index, List<_i15.PageRouteInfo>? children})
+    : super(
+        MainRoute.name,
+        args: MainRouteArgs(key: key, index: index),
+        initialChildren: children,
+      );
 
   static const String name = 'MainRoute';
 
   static _i15.PageInfo page = _i15.PageInfo(
     name,
     builder: (data) {
-      return const _i8.MainScreen();
+      final args = data.argsAs<MainRouteArgs>(
+        orElse: () => const MainRouteArgs(),
+      );
+      return _i8.MainScreen(key: args.key, index: args.index);
     },
   );
+}
+
+class MainRouteArgs {
+  const MainRouteArgs({this.key, this.index});
+
+  final _i16.Key? key;
+
+  final int? index;
+
+  @override
+  String toString() {
+    return 'MainRouteArgs{key: $key, index: $index}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! MainRouteArgs) return false;
+    return key == other.key && index == other.index;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ index.hashCode;
 }
 
 /// generated route for

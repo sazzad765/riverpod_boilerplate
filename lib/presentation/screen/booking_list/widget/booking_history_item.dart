@@ -5,9 +5,10 @@ import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
 class BookingHistoryItem extends StatelessWidget {
-  const BookingHistoryItem({super.key, required this.item});
+  const BookingHistoryItem({super.key, required this.item, this.onCancel});
 
   final Booking item;
+  final void Function()? onCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -36,21 +37,41 @@ class BookingHistoryItem extends StatelessWidget {
                   vertical: 4.0,
                 ),
                 decoration: BoxDecoration(
-                  color: Colors.green.shade100,
+                  color: switch (item.status?.toLowerCase()) {
+                    'approved' => Colors.green.shade100,
+                    'rejected' => Colors.red.shade100,
+                    'cancelled' => Colors.red.shade100,
+                    _ => Colors.orange.shade100,
+                  },
                   borderRadius: BorderRadius.circular(8.0),
                 ),
                 child: Row(
                   children: [
                     Icon(
-                      Icons.check_circle_outline,
-                      color: Colors.green.shade700,
+                      switch (item.status?.toLowerCase()) {
+                        'approved' => Icons.check_circle_outline,
+                        'rejected' => Icons.cancel_outlined,
+                        'cancelled' => Icons.cancel_outlined,
+                        _ => Icons.access_time,
+                      },
+                      color: switch (item.status?.toLowerCase()) {
+                        'approved' => Colors.green.shade700,
+                        'rejected' => Colors.red.shade700,
+                        'cancelled' => Colors.red.shade700,
+                        _ => Colors.orange.shade700,
+                      },
                       size: 16,
                     ),
                     const SizedBox(width: 4.0),
                     Text(
-                      '${item.status}',
+                      '${item.status?.toUpperCase()}',
                       style: textTheme.bodySmall?.copyWith(
-                        color: Colors.green.shade700,
+                        color: switch (item.status?.toLowerCase()) {
+                          'approved' => Colors.green.shade700,
+                          'rejected' => Colors.red.shade700,
+                          'cancelled' => Colors.red.shade700,
+                          _ => Colors.orange.shade700,
+                        },
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -128,7 +149,7 @@ class BookingHistoryItem extends StatelessWidget {
             children: [
               Icon(Icons.phone_outlined, size: 16, color: Colors.green),
               const SizedBox(width: 8.0),
-              Text( '${item.provider?.email}', style: textTheme.titleSmall),
+              Text('${item.provider?.email}', style: textTheme.titleSmall),
             ],
           ),
           const SizedBox(height: 12.0),
@@ -157,33 +178,35 @@ class BookingHistoryItem extends StatelessWidget {
           const SizedBox(height: 12.0),
           Divider(color: Colors.grey.shade300),
           const SizedBox(height: 8.0),
-          InkWell(
-            onTap: () {},
-            borderRadius: BorderRadius.circular(4.0),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 4.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.cancel_outlined,
-                    color: Colors.red.shade700,
-                    size: 18,
-                  ),
-                  const SizedBox(width: 8.0),
-                  Text(
-                    'Cancel Booking',
-                    style: textTheme.bodyMedium?.copyWith(
+          if (item.status?.toLowerCase() == 'pending') ...[
+            InkWell(
+              onTap: onCancel,
+              borderRadius: BorderRadius.circular(4.0),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.cancel_outlined,
                       color: Colors.red.shade700,
-                      fontWeight: FontWeight.w500,
+                      size: 18,
                     ),
-                  ),
-                ],
+                    const SizedBox(width: 8.0),
+                    Text(
+                      'Cancel Booking',
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: Colors.red.shade700,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
-          ),
-          const SizedBox(height: 8.0),
-          Divider(color: Colors.grey.shade300),
+            const SizedBox(height: 8.0),
+            Divider(color: Colors.grey.shade300),
+          ],
           const SizedBox(height: 8.0),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,

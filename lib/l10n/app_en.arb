@@ -3,6 +3,7 @@
   "login": "Login",
   "registration": "Registration",
   "email": "Email",
+  "mobile": "Mobile",
   "empty": "Field can't be empty",
   "firstName": "First Name",
   "lastName": "Last Name",

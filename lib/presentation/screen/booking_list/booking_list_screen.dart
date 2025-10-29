@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:service_app/presentation/screen/booking_list/provider/booking_notifier.dart';
 import 'package:service_app/presentation/screen/booking_list/widget/booking_history_item.dart';
+import 'package:service_app/presentation/screen/booking_list/widget/cancel_confirmation.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
+import 'package:service_app/presentation/widget/confirmation_dialog.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
+import 'package:service_app/presentation/widget/custom_toast.dart';
 import 'package:service_app/presentation/widget/empty_state.dart';
 import 'package:service_app/presentation/widget/loading.dart';
 
@@ -21,6 +24,44 @@ class _BookingListScreenState extends ConsumerState<BookingListScreen> {
   void initState() {
     _future = ref.read(bookingProvider.notifier).getBookingList();
     super.initState();
+  }
+
+  void cancelBooking(int id) async {
+    showLoader();
+    final result = await ref.read(bookingProvider.notifier).cancelBooking(id);
+    if (mounted) Navigator.pop(context);
+    if (result.status) {
+      CustomToast.success(msg: result.message);
+    } else {
+      CustomToast.error(msg: result.message);
+    }
+  }
+
+  void showLoader() {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return Dialog(
+          child: SizedBox(height: 200, width: 100, child: Loading()),
+        );
+      },
+    );
+  }
+
+  void showCancelConfirmation(int id) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return CancelConfirmation(
+          title: 'Cancel Booking',
+          content: 'Are you sure you want to cancel this booking?',
+          onConfirm: () {
+            Navigator.pop(context);
+            cancelBooking(id);
+          },
+        );
+      },
+    );
   }
 
   @override
@@ -56,7 +97,12 @@ class _BookingListScreenState extends ConsumerState<BookingListScreen> {
               itemCount: state.bookings.length,
               itemBuilder: (context, index) {
                 final item = state.bookings[index];
-                return BookingHistoryItem(item: item);
+                return BookingHistoryItem(
+                  item: item,
+                  onCancel: () {
+                    showCancelConfirmation(item.id ?? 0);
+                  },
+                );
               },
             );
           },
@@ -65,8 +111,3 @@ class _BookingListScreenState extends ConsumerState<BookingListScreen> {
     );
   }
 }
-
-// EmptyState(
-//            title: 'No Booking Found',
-//            desc: "You haven't made any bookings yet",
-//          ),

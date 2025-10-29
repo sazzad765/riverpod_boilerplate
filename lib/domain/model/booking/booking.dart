@@ -8,7 +8,7 @@ part 'booking.g.dart';
 class Booking {
   @JsonKey(name: "id")
   final int? id;
-  @JsonKey(name: "service_id")
+  @JsonKey(name: "service_id", fromJson: _serviceIdFromJson)
   final int? serviceId;
   @JsonKey(name: "provider_id")
   final int? providerId;
@@ -75,6 +75,60 @@ class Booking {
     this.subCategory,
     this.customer,
   });
+
+  Booking copyWith({
+    int? id,
+    int? serviceId,
+    int? providerId,
+    int? subCategoryId,
+    dynamic promotionId,
+    String? price,
+    String? currency,
+    String? discountAmount,
+    String? netAmount,
+    String? scheduleTime,
+    DateTime? bookingDate,
+    String? mobileNo,
+    String? notes,
+    String? status,
+    int? createdBy,
+    int? updatedBy,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Service? service,
+    Customer? provider,
+    SubCategory? subCategory,
+    Customer? customer,
+  }) =>
+      Booking(
+        id: id ?? this.id,
+        serviceId: serviceId ?? this.serviceId,
+        providerId: providerId ?? this.providerId,
+        subCategoryId: subCategoryId ?? this.subCategoryId,
+        promotionId: promotionId ?? this.promotionId,
+        price: price ?? this.price,
+        currency: currency ?? this.currency,
+        discountAmount: discountAmount ?? this.discountAmount,
+        netAmount: netAmount ?? this.netAmount,
+        scheduleTime: scheduleTime ?? this.scheduleTime,
+        bookingDate: bookingDate ?? this.bookingDate,
+        mobileNo: mobileNo ?? this.mobileNo,
+        notes: notes ?? this.notes,
+        status: status ?? this.status,
+        createdBy: createdBy ?? this.createdBy,
+        updatedBy: updatedBy ?? this.updatedBy,
+        createdAt: createdAt ?? this.createdAt,
+        updatedAt: updatedAt ?? this.updatedAt,
+        service: service ?? this.service,
+        provider: provider ?? this.provider,
+        subCategory: subCategory ?? this.subCategory,
+        customer: customer ?? this.customer,
+      );
+
+  static int _serviceIdFromJson(dynamic value) {
+    if (value is int) return value;
+    return int.tryParse(value) ?? 0;
+  }
 
   factory Booking.fromJson(Map<String, dynamic> json) =>
       _$BookingFromJson(json);

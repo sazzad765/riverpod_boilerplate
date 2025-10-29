@@ -4,12 +4,13 @@ import 'package:service_app/presentation/screen/booking_list/booking_list_screen
 import 'package:service_app/presentation/screen/home/home_screen.dart';
 import 'package:service_app/presentation/screen/profile/profile_screen.dart';
 import 'package:service_app/presentation/screen/sub_service/sub_service_screen.dart';
-import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 
 @RoutePage()
 class MainScreen extends StatefulWidget {
-  const MainScreen({super.key});
+  const MainScreen({super.key, this.index});
+
+  final int? index;
 
   @override
   State<MainScreen> createState() => _MainScreenState();
@@ -26,11 +27,27 @@ class _MainScreenState extends State<MainScreen> {
   ];
 
   @override
+  void initState() {
+    super.initState();
+    if (widget.index != null) {
+      _currentIndex = widget.index!;
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant MainScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.index != null && widget.index != oldWidget.index) {
+      setState(() {
+        _currentIndex = widget.index!;
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final theme = context.theme;
     return Scaffold(
       body: _screens[_currentIndex],
-
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: Colors.white,

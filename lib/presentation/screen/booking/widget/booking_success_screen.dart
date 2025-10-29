@@ -20,7 +20,7 @@ class BookingSuccessScreen extends StatelessWidget {
         width: double.infinity,
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: AppColors.appGradient,
+            colors: AppColors.gradientPrimary,
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
@@ -44,15 +44,17 @@ class BookingSuccessScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Your appointment has been confirmed.\nYou will receive a notification shortly.',
+              'Your appointment has been confirmed.\nYou will receive a confirmation shortly.',
               textAlign: TextAlign.center,
               style: textTheme.bodyLarge?.copyWith(color: Colors.white70),
             ),
             const SizedBox(height: 48),
             ElevatedButton(
               onPressed: () {
-                // Pop until back to the home/main screen
-                context.router.popUntil((route) => route.isFirst);
+                context.router.pushAndPopUntil(
+                  MainRoute(index: 2),
+                  predicate: (route) => false,
+                );
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.white,

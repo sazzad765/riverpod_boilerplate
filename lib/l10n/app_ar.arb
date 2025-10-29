@@ -3,6 +3,7 @@
   "login": "تسجيل الدخول",
   "registration": "تسجيل الدخول",
   "email": "اسم المستخدم",
+  "mobile": "متحرك",
   "password": "كلمة المرور",
   "empty": "لا يمكن أن يكون الحقل فارغًا",
   "loginWithGoogle": "Google تسجيل الدخول مع",

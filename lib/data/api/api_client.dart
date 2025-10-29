@@ -51,5 +51,5 @@ abstract class ApiClient {
   Future<BaseResponse<Booking>> submitBooking(@Body() BookingReq req);
 
   @GET("bookings/{id}/cancel")
-  Future<BaseResponse<dynamic>> cancelBooking(@Path() int id);
+  Future<BaseResponse<Booking>> cancelBooking(@Path() int id);
 }

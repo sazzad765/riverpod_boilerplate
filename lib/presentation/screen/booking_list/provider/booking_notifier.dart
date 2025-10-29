@@ -38,8 +38,9 @@ class BookingNotifier extends _$BookingNotifier {
   Future<BaseResponse> cancelBooking(int id) async {
     final repository = getIt.get<ServiceRepository>();
     final result = await repository.cancelBooking(bookingId: id);
-    if (result.status) state = state.removeItem(id);
-
+    if (result.status && result.data != null) {
+      state = state.updateItem(id, result.data!);
+    }
     return result;
   }
 }

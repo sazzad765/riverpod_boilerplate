@@ -8,7 +8,7 @@ part of 'booking.dart';
 
 Booking _$BookingFromJson(Map<String, dynamic> json) => Booking(
   id: (json['id'] as num?)?.toInt(),
-  serviceId: (json['service_id'] as num?)?.toInt(),
+  serviceId: Booking._serviceIdFromJson(json['service_id']),
   providerId: (json['provider_id'] as num?)?.toInt(),
   subCategoryId: (json['sub_category_id'] as num?)?.toInt(),
   promotionId: json['promotion_id'],

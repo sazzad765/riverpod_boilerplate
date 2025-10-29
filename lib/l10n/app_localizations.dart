@@ -113,6 +113,12 @@ abstract class AppLocalizations {
   /// **'Email'**
   String get email;
 
+  /// No description provided for @mobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get mobile;
+
   /// No description provided for @empty.
   ///
   /// In en, this message translates to:

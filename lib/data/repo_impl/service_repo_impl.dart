@@ -48,7 +48,7 @@ class ServiceRepoImpl extends ServiceRepository {
       .onError(ApiExceptionMapper.toBaseResponse);
 
   @override
-  Future<BaseResponse> cancelBooking({required int bookingId}) => _client
+  Future<BaseResponse<Booking>> cancelBooking({required int bookingId}) => _client
       .cancelBooking(bookingId)
       .onError(ApiExceptionMapper.toBaseResponse);
 
