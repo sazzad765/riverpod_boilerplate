@@ -27,6 +27,8 @@ class _LoginCardState extends State<LoginCard> {
   Future<BaseResponse>? _future;
 
   Future<void> login(AuthNotifier provider) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+
     if (_formKey.currentState!.validate()) {
       setState(() {
         _future = provider.login(

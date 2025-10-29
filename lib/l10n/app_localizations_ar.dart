@@ -18,6 +18,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get email => 'اسم المستخدم';
 
   @override
+  String get empty => 'لا يمكن أن يكون الحقل فارغًا';
+
+  @override
   String get firstName => 'الاسم الأول';
 
   @override

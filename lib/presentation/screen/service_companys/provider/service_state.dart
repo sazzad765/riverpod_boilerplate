@@ -20,6 +20,10 @@ class ServiceState {
     );
   }
 
+  ServiceResponse getServiceById(int id) {
+    return serviceList.firstWhere((service) => service.id == id);
+  }
+
   List<SubCategory> searchSubCategory(String query) {
     if (query.isEmpty) return subCategoryList;
 

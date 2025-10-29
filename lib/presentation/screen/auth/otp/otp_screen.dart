@@ -51,6 +51,8 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   void loginOtp(AuthNotifier authNotifier) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+
     if (_formKey.currentState!.validate()) {
       setState(() {
         _future = authNotifier.otpVerification(

@@ -24,10 +24,13 @@ class BookingNotifier extends _$BookingNotifier {
   }
 
   Future<BaseResponse> submitBooking(BookingReq req) async {
+    state = state.copyWith(isActionLoading: true);
     final repository = getIt.get<ServiceRepository>();
     final result = await repository.submitBooking(req);
 
     if (result.status) state = state.addItem(result.data);
+
+    state = state.copyWith(isActionLoading: false);
 
     return result;
   }

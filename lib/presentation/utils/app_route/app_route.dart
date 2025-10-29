@@ -16,6 +16,7 @@ class AppRouter extends RootStackRouter {
   static const String subServices = '/subServices';
   static const String companyDetails = '/companyDetails';
   static const String booking = '/booking';
+  static const String bookingSuccess = '/bookingSuccess';
   static const String favorite = '/favorite';
 
   @override
@@ -32,6 +33,7 @@ class AppRouter extends RootStackRouter {
     AutoRoute(path: profile, page: ProfileRoute.page),
     AutoRoute(path: companyDetails, page: CompanyDetailsRoute.page),
     AutoRoute(path: booking, page: BookingRoute.page),
+    AutoRoute(path: bookingSuccess, page: BookingSuccessRoute.page),
     AutoRoute(path: favorite, page: FavoritesRoute.page),
   ];
 }

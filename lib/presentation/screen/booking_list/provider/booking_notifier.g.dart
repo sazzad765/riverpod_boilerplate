@@ -41,7 +41,7 @@ final class BookingNotifierProvider
   }
 }
 
-String _$bookingNotifierHash() => r'9c485962dcec99f997dfddba87b56d47d61fab23';
+String _$bookingNotifierHash() => r'709bb51e877ffd89000beff95635b4d2c0a24962';
 
 abstract class _$BookingNotifier extends $Notifier<BookingState> {
   BookingState build();

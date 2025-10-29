@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:service_app/domain/model/service/service_response.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
 class CompanyCard extends StatelessWidget {
-  const CompanyCard({super.key});
+  const CompanyCard({super.key, required this.serviceCompany});
+
+  final ServiceCompany serviceCompany;
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +27,7 @@ class CompanyCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Perfect Cleaning',
+                '${serviceCompany.firstName} ${serviceCompany.lastName}',
                 style: textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
@@ -32,7 +35,7 @@ class CompanyCard extends StatelessWidget {
                 ),
               ),
               Text(
-                'Riyadh',
+                '${serviceCompany.email}',
                 style: textTheme.bodyMedium?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w400,

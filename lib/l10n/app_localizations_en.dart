@@ -12,10 +12,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get login => 'Login';
 
   @override
-  String get registration => 'registration';
+  String get registration => 'Registration';
 
   @override
   String get email => 'Email';
+
+  @override
+  String get empty => 'Field can\'t be empty';
 
   @override
   String get firstName => 'First Name';

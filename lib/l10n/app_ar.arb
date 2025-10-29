@@ -4,6 +4,7 @@
   "registration": "تسجيل الدخول",
   "email": "اسم المستخدم",
   "password": "كلمة المرور",
+  "empty": "لا يمكن أن يكون الحقل فارغًا",
   "loginWithGoogle": "Google تسجيل الدخول مع",
   "firstName": "الاسم الأول",
   "lastName": "اسم العائلة",

@@ -97,7 +97,7 @@ class CustomInterceptors extends InterceptorsWrapper {
         '''❌ Url: ${err.requestOptions.baseUrl}${err.requestOptions.path} 
     Status Code: ${err.response?.statusCode}
     Error: ${err.response.toString()}''';
-    final lines = logMessage.split('\n').take(5).toList();
+    final lines = logMessage.split('\n').take(10).toList();
 
     for (final line in lines) {
       log(line);

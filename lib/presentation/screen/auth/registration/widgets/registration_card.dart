@@ -29,6 +29,8 @@ class _RegistrationCardState extends State<RegistrationCard> {
   Future<BaseResponse>? _future;
 
   Future<void> registration(AuthNotifier authNotifier) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+
     if (_formKey.currentState!.validate()) {
       setState(() {
         _future = authNotifier.registration(
@@ -124,7 +126,8 @@ class _RegistrationCardState extends State<RegistrationCard> {
                   }
                   return null;
                 },
-              ),const SizedBox(height: 16),
+              ),
+              const SizedBox(height: 16),
               LoginTextField(
                 controller: _emailController,
                 label: lang?.email ?? '',

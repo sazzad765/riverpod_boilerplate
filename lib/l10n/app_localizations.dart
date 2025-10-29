@@ -104,7 +104,7 @@ abstract class AppLocalizations {
   /// No description provided for @registration.
   ///
   /// In en, this message translates to:
-  /// **'registration'**
+  /// **'Registration'**
   String get registration;
 
   /// No description provided for @email.
@@ -112,6 +112,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Email'**
   String get email;
+
+  /// No description provided for @empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Field can\'t be empty'**
+  String get empty;
 
   /// No description provided for @firstName.
   ///

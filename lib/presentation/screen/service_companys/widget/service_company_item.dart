@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:service_app/domain/model/service/service_response.dart';
 import 'package:service_app/gen/assets.gen.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
@@ -175,7 +176,8 @@ class ServiceCompanyItem extends StatelessWidget {
                       flex: 2,
                       child: OutlinedButton(
                         onPressed: () {
-                          context.router.pushPath(AppRouter.booking);
+                          if (item.id == null) return;
+                          context.router.push(BookingRoute(id: item.id ?? 0));
                         },
                         style: OutlinedButton.styleFrom(
                           padding: EdgeInsets.symmetric(vertical: 10),
