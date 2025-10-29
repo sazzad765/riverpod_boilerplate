@@ -9,6 +9,7 @@ import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/booking/widget/company_card.dart';
 import 'package:service_app/presentation/screen/booking_list/provider/booking_notifier.dart';
 import 'package:service_app/presentation/screen/service_companys/provider/service_notifier.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/date_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
@@ -61,6 +62,10 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     );
     final result = await ref.read(bookingProvider.notifier).submitBooking(req);
     if (result.status) {
+      if (mounted) {
+        Navigator.pop(context);
+        context.router.push(BookingSuccessRoute(booking: result.data));
+      }
     } else {
       CustomToast.error(msg: result.message);
     }
