@@ -1,6 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:service_app/domain/model/category/sub_category.dart';
+import 'package:service_app/domain/model/pagination_response.dart';
 import 'package:service_app/domain/model/service/service_response.dart';
 import 'package:service_app/domain/repository/service_repository.dart';
 import 'package:service_app/injection_container.dart';
@@ -15,17 +16,42 @@ class ServiceNotifier extends _$ServiceNotifier {
     return const ServiceState();
   }
 
-  /// Get subcategories
-  Future<BaseResponse> getSubCategory({int? categoryId}) async {
+  Future<void> getSubCategory({int? categoryId}) async {
+    if (state.isSubCategoryLoading || !state.subCategoryHasNextPage) return;
+    state = state.copyWith(isSubCategoryLoading: true, clearError: true);
+
     final repository = getIt.get<ServiceRepository>();
-    final result = await repository.getSubCategory(categoryId: categoryId);
+    final result = await repository.getSubCategory(
+      categoryId: categoryId,
+      page: state.subCategoryPage,
+    );
 
-    state = state.copyWith(subCategoryList: result.data?.data ?? []);
-
-    return result;
+    if (result.status == true && result.data != null) {
+      final newData = result.data!.data;
+      state = state.copyWith(
+        subCategoryList: [...state.subCategoryList, ...?newData],
+        subCategoryPage: state.subCategoryPage + 1,
+        subCategoryHasNextPage:
+            state.subCategoryPage < (result.data?.lastPage ?? 1),
+        isSubCategoryLoading: false,
+      );
+    } else {
+      state = state.copyWith(
+        isSubCategoryLoading: false,
+        errorMessage: result.error,
+      );
+    }
   }
 
-  /// Get services
+  Future<void> resetSubCategoryPage() async {
+    state = state.copyWith(
+      subCategoryList: [],
+      subCategoryPage: 1,
+      subCategoryHasNextPage: true,
+      isSubCategoryLoading: false,
+    );
+  }
+
   Future<BaseResponse> getService({int? id}) async {
     final repository = getIt.get<ServiceRepository>();
     final result = await repository.getService(subCatId: id);
@@ -33,5 +59,14 @@ class ServiceNotifier extends _$ServiceNotifier {
     state = state.copyWith(serviceList: result.data?.data ?? []);
 
     return result;
+  }
+
+  Future<void> resetServicePage() async {
+    state = state.copyWith(
+      serviceList: [],
+      servicePage: 1,
+      serviceHasNextPage: true,
+      isServiceLoading: false,
+    );
   }
 }
