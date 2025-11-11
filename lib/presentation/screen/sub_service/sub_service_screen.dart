@@ -1,9 +1,10 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/rendering.dart'; // Required for ScrollDirection
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/service_companys/provider/service_notifier.dart';
+import 'package:service_app/presentation/screen/service_companys/provider/service_state.dart';
 import 'package:service_app/presentation/screen/sub_service/widget/sub_category_item.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/color_extension.dart';
@@ -23,32 +24,33 @@ class SubServiceScreen extends ConsumerStatefulWidget {
 }
 
 class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
-  Future? _future;
+  final _scrollController = ScrollController();
   final TextEditingController _textController = TextEditingController();
-
-  late ScrollController _scrollController;
   bool _isSearchCardVisible = true;
-  static const double _searchCardVisibilityThreshold = 50.0;
 
   @override
   void initState() {
     super.initState();
-    _scrollController = ScrollController();
-    _scrollController.addListener(_scrollListener);
-    _future = ref
-        .read(serviceProvider.notifier)
-        .getSubCategory(categoryId: widget.id);
+    // Add listener to scroll controller
+    _scrollController.addListener(_onScroll);
+    // Fetch initial data
+    Future.microtask(() {
+      ref.read(serviceProvider.notifier).resetSubCategoryPage();
+      ref.read(serviceProvider.notifier).getSubCategory(categoryId: widget.id);
+    });
   }
 
   @override
   void dispose() {
-    _scrollController.removeListener(_scrollListener);
     _scrollController.dispose();
-
     super.dispose();
   }
 
-  void _scrollListener() {
+  void _onScroll() {
+    if (_isBottom) {
+      ref.read(serviceProvider.notifier).getSubCategory(categoryId: widget.id);
+    }
+
     if (!_scrollController.hasClients) return;
 
     final offset = _scrollController.offset;
@@ -59,7 +61,7 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
     if (offset <= 0) {
       newIsSearchCardVisible = true;
     } else if (direction == ScrollDirection.reverse) {
-      if (offset > _searchCardVisibilityThreshold) {
+      if (offset > 50) {
         newIsSearchCardVisible = false;
       }
     }
@@ -71,13 +73,25 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
     }
   }
 
+  bool get _isBottom {
+    if (!_scrollController.hasClients) return false;
+    final maxScroll = _scrollController.position.maxScrollExtent;
+    final currentScroll = _scrollController.offset;
+    return currentScroll >= (maxScroll * 0.9);
+  }
+
+  Future<void> _onRefresh() async {
+    await ref.read(serviceProvider.notifier).resetSubCategoryPage();
+    await ref
+        .read(serviceProvider.notifier)
+        .getSubCategory(categoryId: widget.id);
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final lang = AppLocalizations.of(context)!;
-
-    final providerState = ref.watch(serviceProvider);
-    final list = providerState.searchSubCategory(_textController.text);
+    final state = ref.watch(serviceProvider);
 
     return Scaffold(
       appBar: CustomAppBar(title: lang.service),
@@ -86,13 +100,11 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
         decoration: BoxDecoration(
           gradient: LinearGradient(
             colors: AppColors.appGradient,
-            // Ensure AppColors.appGradient is defined
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
           ),
         ),
         padding: const EdgeInsets.fromLTRB(16.0, 0, 16.0, 16.0),
-        // Adjust top padding
         child: Column(
           children: [
             AnimatedSwitcher(
@@ -120,65 +132,18 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16.0,
-                        vertical: 24.0,
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            Icons.miscellaneous_services_outlined,
-                            color: AppColors.primary,
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            'Available Service', // Consider localizing this
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
+                      padding: const EdgeInsets.all(16.0),
+                      child: Text(
+                        'Available Services',
+                        style: theme.textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                     Expanded(
-                      child: FutureBuilder(
-                        future: _future,
-                        builder: (context, asyncSnapshot) {
-                          if (asyncSnapshot.connectionState ==
-                              ConnectionState.waiting) {
-                            return Loading();
-                          }
-                          return ListView.builder(
-                            controller: _scrollController,
-                            itemCount: list.length,
-                            itemBuilder: (context, index) {
-                              final item = list[index];
-                              return Padding(
-                                padding: const EdgeInsets.only(bottom: 16.0),
-                                child: SubCategoryItem(
-                                  iconData: item.icon ?? '',
-                                  title: item.name ?? '',
-                                  description: '',
-                                  isFavorite: false,
-                                  backgroundColor:
-                                      item.color?.hexToColor ??
-                                      AppColors.primary,
-                                  // Example color
-                                  onTap: () {
-                                    context.router.push(
-                                      ServiceCompaniesRoute(
-                                        id: item.id ?? 0,
-                                        title: item.name ?? '',
-                                      ),
-                                    );
-                                  },
-                                  onFavoriteTap: () {},
-                                ),
-                              );
-                            },
-                          );
-                        },
+                      child: RefreshIndicator(
+                        onRefresh: _onRefresh,
+                        child: _buildBody(state),
                       ),
                     ),
                   ],
@@ -244,4 +209,50 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
       ),
     ),
   );
+
+  Widget _buildBody(ServiceState state) {
+    if (state.subCategoryList.isEmpty && state.isSubCategoryLoading) {
+      return const Center(child: Loading());
+    }
+
+    if (state.subCategoryList.isEmpty) {
+      return const Center(child: Text('No services found.'));
+    }
+
+    if (state.errorMessage != null && !state.isSubCategoryLoading) {
+      return Center(child: Text(state.errorMessage!));
+    }
+
+    return ListView.builder(
+      controller: _scrollController,
+      itemCount:
+          state.subCategoryList.length + (state.subCategoryHasNextPage ? 1 : 0),
+      itemBuilder: (context, index) {
+        if (index >= state.subCategoryList.length) {
+          return const Padding(
+            padding: EdgeInsets.symmetric(vertical: 20.0),
+            child: Center(child: CircularProgressIndicator()),
+          );
+        }
+
+        final item = state.subCategoryList[index];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 16.0),
+          child: SubCategoryItem(
+            iconData: item.icon ?? '',
+            title: item.name ?? '',
+            description: '',
+            isFavorite: false,
+            backgroundColor: item.color?.hexToColor ?? AppColors.primary,
+            onTap: () {
+              context.router.push(
+                ServiceCompaniesRoute(id: item.id ?? 0, title: item.name ?? ''),
+              );
+            },
+            onFavoriteTap: () {},
+          ),
+        );
+      },
+    );
+  }
 }
