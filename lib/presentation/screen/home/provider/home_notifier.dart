@@ -22,4 +22,22 @@ class HomeNotifier extends _$HomeNotifier {
 
     return result;
   }
+
+  Future<BaseResponse> getPromotion() async {
+    final repository = getIt.get<ServiceRepository>();
+    final result = await repository.promotion();
+
+    state = state.copyWith(promotion: result.data);
+
+    return result;
+  }
+
+  Future<BaseResponse> getStatistics() async {
+    final repository = getIt.get<ServiceRepository>();
+    final result = await repository.statistics();
+
+    state = state.copyWith(statistics: result.data);
+
+    return result;
+  }
 }

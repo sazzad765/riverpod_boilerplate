@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
+import 'package:service_app/domain/model/other/promotion.dart';
 import 'package:service_app/gen/assets.gen.dart';
 import 'package:service_app/presentation/screen/home/provider/home_notifier.dart';
 import 'package:service_app/presentation/screen/home/widget/offer_card.dart';
@@ -30,6 +31,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
   void initState() {
     _future = Future.wait([
       ref.read(homeProvider.notifier).getCategory(),
+      ref.read(homeProvider.notifier).getPromotion(),
+      ref.read(homeProvider.notifier).getStatistics(),
       if (ref.read(profileProvider).profile == null)
         ref.read(profileProvider.notifier).getProfile(),
     ]);
@@ -93,10 +96,13 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ],
                       ),
                       const SizedBox(height: 24),
-                      const Row(
+                      Row(
                         children: [
                           CountCard(
-                            count: "125",
+                            count:
+                                homeState.statistics?.totalBookings
+                                    ?.toString() ??
+                                '',
                             iconData: Icons.calendar_today_outlined,
                             text: "Total Booking",
                             gradient: LinearGradient(
@@ -105,7 +111,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           ),
                           SizedBox(width: 16),
                           CountCard(
-                            count: "98",
+                            count:
+                                homeState.statistics?.confirmedBookings
+                                    ?.toString() ??
+                                '',
                             iconData: Icons.check_circle_outline,
                             text: "Confirm Bookings",
                             gradient: LinearGradient(
@@ -115,17 +124,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         ],
                       ),
                       const SizedBox(height: 24),
-                      OfferCard(
-                        discount: "30%",
-                        discountText: "discount on all services",
-                        exclusiveOfferText:
-                            "Exclusive discount for our valued customers",
-                        validDate: "December 31, 2024",
-                        onClaimOffer: () {
-                          debugPrint("Claim Offer tapped!");
-                        },
-                      ),
-                      const SizedBox(height: 24),
+                      if (homeState.promotion != null) ...[
+                        OfferCard(
+                          promotion: homeState.promotion!,
+                          onClaimOffer: () {
+                            debugPrint("Claim Offer tapped!");
+                          },
+                        ),
+                        const SizedBox(height: 24),
+                      ],
                       CustomCard(
                         padding: EdgeInsets.symmetric(
                           vertical: 24,

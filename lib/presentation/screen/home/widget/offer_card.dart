@@ -1,22 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:service_app/domain/model/other/promotion.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
+import 'package:service_app/presentation/utils/extension/date_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
 class OfferCard extends StatefulWidget {
-  final String discount;
-  final String discountText;
-  final String exclusiveOfferText;
-  final String validDate;
+  final Promotion promotion;
   final VoidCallback onClaimOffer;
 
   const OfferCard({
     super.key,
-    required this.discount,
-    required this.discountText,
-    required this.exclusiveOfferText,
-    required this.validDate,
+
     required this.onClaimOffer,
+    required this.promotion,
   });
 
   @override
@@ -69,7 +66,7 @@ class _OfferCardState extends State<OfferCard>
               const Icon(Icons.local_offer_outlined, color: Colors.white),
               const SizedBox(width: 8),
               Text(
-                'Special Offers',
+                '${widget.promotion.title}',
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
@@ -92,7 +89,7 @@ class _OfferCardState extends State<OfferCard>
           FadeTransition(
             opacity: _opacityAnimation,
             child: Text(
-              widget.discount,
+              '${widget.promotion.percentage}%',
               style: theme.textTheme.headlineLarge?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
@@ -103,12 +100,12 @@ class _OfferCardState extends State<OfferCard>
 
           const SizedBox(height: 8),
           Text(
-            widget.discountText,
+            '${widget.promotion.subtitle}',
             style: theme.textTheme.titleMedium?.copyWith(color: Colors.white),
           ),
           const SizedBox(height: 4),
           Text(
-            widget.exclusiveOfferText,
+            '${widget.promotion.subtext}',
             style: theme.textTheme.bodySmall?.copyWith(color: Colors.white70),
           ),
           const SizedBox(height: 24),
@@ -120,7 +117,7 @@ class _OfferCardState extends State<OfferCard>
               width: double.infinity,
               child: Center(
                 child: Text(
-                  'Valid until: ${widget.validDate}',
+                  'Valid until: ${widget.promotion.expiredAt?.format('MMMM dd yyyy')}',
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: Colors.white,
                   ),

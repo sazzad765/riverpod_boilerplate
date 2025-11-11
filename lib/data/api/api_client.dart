@@ -8,6 +8,8 @@ import 'package:service_app/domain/model/booking/booking.dart';
 import 'package:service_app/domain/model/booking/booking_req.dart';
 import 'package:service_app/domain/model/category/service_category.dart';
 import 'package:service_app/domain/model/category/sub_category.dart';
+import 'package:service_app/domain/model/other/promotion.dart';
+import 'package:service_app/domain/model/other/statistics.dart';
 import 'package:service_app/domain/model/pagination_response.dart';
 import 'package:service_app/domain/model/service/service_response.dart';
 
@@ -52,4 +54,16 @@ abstract class ApiClient {
 
   @GET("bookings/{id}/cancel")
   Future<BaseResponse<Booking>> cancelBooking(@Path() int id);
+
+  @GET("bookings/statistics")
+  Future<BaseResponse<Statistics>> statistics();
+
+  @GET("promotions")
+  Future<BaseResponse<Promotion>> promotions();
+
+  @POST("bookings/{id}/rate")
+  Future<BaseResponse<dynamic>> rate(
+    @Path() int id,
+    @Body() Map<String, dynamic> map,
+  );
 }

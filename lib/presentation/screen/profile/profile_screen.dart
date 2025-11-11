@@ -32,6 +32,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final gradients = AppColors.gradients;
     int gradientIndex = 0;
 
+
     return Scaffold(
       appBar: CustomAppBar(title: 'Profile'),
       body: Consumer(
