@@ -20,7 +20,7 @@ final class HomeNotifierProvider
         argument: null,
         retry: null,
         name: r'homeProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -41,7 +41,7 @@ final class HomeNotifierProvider
   }
 }
 
-String _$homeNotifierHash() => r'73564bba78d4bed29c351dcd21cb48eb8b0103c0';
+String _$homeNotifierHash() => r'cf178001d790c79cd6c339432c720105f63deff2';
 
 abstract class _$HomeNotifier extends $Notifier<HomeState> {
   HomeState build();

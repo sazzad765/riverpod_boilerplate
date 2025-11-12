@@ -14,14 +14,21 @@ class ServiceResponse {
   final String? description;
   @JsonKey(name: "duration")
   final String? duration;
+  @JsonKey(name: "is_verified")
+  final int? isVerified;
   @JsonKey(name: "provider_id")
   final int? providerId;
   @JsonKey(name: "banner_image")
   final String? bannerImage;
+
+  @JsonKey(name: "location")
+  final String? location;
   @JsonKey(name: "contact_no")
   final String? contactNo;
   @JsonKey(name: "price")
   final String? price;
+  @JsonKey(name: "currency")
+  final String? currency;
   @JsonKey(name: "note")
   final String? note;
   @JsonKey(name: "discount_id")
@@ -40,7 +47,6 @@ class ServiceResponse {
   final DateTime? createdAt;
   @JsonKey(name: "updated_at")
   final DateTime? updatedAt;
-
   @JsonKey(name: "provider")
   final ServiceCompany? provider;
   @JsonKey(name: "images")
@@ -54,8 +60,11 @@ class ServiceResponse {
     this.duration,
     this.providerId,
     this.bannerImage,
+    this.location,
+    this.isVerified,
     this.contactNo,
     this.price,
+    this.currency,
     this.note,
     this.discountId,
     this.subCategoryId,
@@ -86,7 +95,15 @@ class ServiceCompany {
   @JsonKey(name: "email")
   final String? email;
   @JsonKey(name: "profile_picture")
-  final dynamic profilePicture;
+  final String? profilePicture;
+  @JsonKey(name: "company_name")
+  final String? companyName;
+  @JsonKey(name: "business_license")
+  final String? businessLicense;
+  @JsonKey(name: "experience")
+  final String? experience;
+  @JsonKey(name: "certifications")
+  final String? certifications;
 
   ServiceCompany({
     this.id,
@@ -94,6 +111,10 @@ class ServiceCompany {
     this.lastName,
     this.email,
     this.profilePicture,
+    this.companyName,
+    this.businessLicense,
+    this.experience,
+    this.certifications,
   });
 
   factory ServiceCompany.fromJson(Map<String, dynamic> json) =>

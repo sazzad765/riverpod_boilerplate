@@ -136,18 +136,49 @@ class BookingSuccessRouteArgs {
 
 /// generated route for
 /// [_i3.CompanyDetailsScreen]
-class CompanyDetailsRoute extends _i15.PageRouteInfo<void> {
-  const CompanyDetailsRoute({List<_i15.PageRouteInfo>? children})
-    : super(CompanyDetailsRoute.name, initialChildren: children);
+class CompanyDetailsRoute extends _i15.PageRouteInfo<CompanyDetailsRouteArgs> {
+  CompanyDetailsRoute({
+    _i16.Key? key,
+    required int id,
+    List<_i15.PageRouteInfo>? children,
+  }) : super(
+         CompanyDetailsRoute.name,
+         args: CompanyDetailsRouteArgs(key: key, id: id),
+         initialChildren: children,
+       );
 
   static const String name = 'CompanyDetailsRoute';
 
   static _i15.PageInfo page = _i15.PageInfo(
     name,
     builder: (data) {
-      return const _i3.CompanyDetailsScreen();
+      final args = data.argsAs<CompanyDetailsRouteArgs>();
+      return _i3.CompanyDetailsScreen(key: args.key, id: args.id);
     },
   );
+}
+
+class CompanyDetailsRouteArgs {
+  const CompanyDetailsRouteArgs({this.key, required this.id});
+
+  final _i16.Key? key;
+
+  final int id;
+
+  @override
+  String toString() {
+    return 'CompanyDetailsRouteArgs{key: $key, id: $id}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! CompanyDetailsRouteArgs) return false;
+    return key == other.key && id == other.id;
+  }
+
+  @override
+  int get hashCode => key.hashCode ^ id.hashCode;
 }
 
 /// generated route for

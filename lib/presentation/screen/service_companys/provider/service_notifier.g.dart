@@ -41,7 +41,7 @@ final class ServiceNotifierProvider
   }
 }
 
-String _$serviceNotifierHash() => r'00515bbd5d87b9d46dad9a57ca8b53aa4a346fa1';
+String _$serviceNotifierHash() => r'2f2c8c563278504b52a26829d1999eafd21ef117';
 
 abstract class _$ServiceNotifier extends $Notifier<ServiceState> {
   ServiceState build();

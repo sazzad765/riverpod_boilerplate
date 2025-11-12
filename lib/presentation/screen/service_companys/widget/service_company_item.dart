@@ -1,10 +1,15 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:service_app/domain/model/service/service_response.dart';
 import 'package:service_app/gen/assets.gen.dart';
+import 'package:service_app/presentation/screen/home/provider/home_notifier.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
+import 'package:service_app/presentation/utils/constant/app_constant.dart';
+import 'package:service_app/presentation/utils/extension/currency_extension.dart';
+import 'package:service_app/presentation/utils/extension/price_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
@@ -73,14 +78,15 @@ class ServiceCompanyItem extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: 24),
-                    Icon(
-                      Icons.verified_user_outlined,
-                      color: Colors.green,
-                      size: 16,
-                    ),
+                    if (item.isVerified == 1)
+                      Icon(
+                        Icons.verified_user_outlined,
+                        color: Colors.green,
+                        size: 16,
+                      ),
                     SizedBox(width: 4),
                     Text(
-                      'Verified',
+                      item.isVerified == 1 ? 'Verified' : '',
                       style: textTheme.bodyMedium?.copyWith(
                         color: Colors.green,
                         fontWeight: FontWeight.w600,
@@ -105,7 +111,7 @@ class ServiceCompanyItem extends StatelessWidget {
                     ),
                     SizedBox(width: 4),
                     Text(
-                      'Riyadh',
+                      item.location ?? '',
                       style: textTheme.bodyMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
@@ -127,6 +133,40 @@ class ServiceCompanyItem extends StatelessWidget {
                     ),
                   ],
                 ),
+                Consumer(
+                  builder: (context, ref, child) {
+                    final homeState = ref.watch(homeProvider);
+                    final hasPromotion = homeState.promotion != null;
+                    final discountPrice = double.tryParse(item.price ?? '0.0')
+                        ?.discountPrice(
+                          percent: homeState.promotion?.percentage ?? 0,
+                          maxDiscount: homeState.promotion?.maxAmount ?? 0,
+                        );
+
+                    return Row(
+                      children: [
+                        Text(
+                          '${item.currency?.getCurrencySign} ${item.price}',
+                          style: textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                            decoration: hasPromotion
+                                ? TextDecoration.lineThrough
+                                : null,
+                          ),
+                        ),
+                        SizedBox(width: 16),
+                        Text(
+                          '${item.currency?.getCurrencySign} $discountPrice',
+                          style: textTheme.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 14,
+                          ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
                 SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -137,7 +177,9 @@ class ServiceCompanyItem extends StatelessWidget {
                         height: 40,
                         child: ElevatedButton(
                           onPressed: () {
-                            context.router.pushPath(AppRouter.companyDetails);
+                            context.router.push(
+                              CompanyDetailsRoute(id: item.id ?? 0),
+                            );
                           },
                           style: ElevatedButton.styleFrom(
                             padding: EdgeInsets.zero,
