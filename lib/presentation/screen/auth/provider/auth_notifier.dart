@@ -61,4 +61,11 @@ class AuthNotifier extends _$AuthNotifier {
     await checkLogin();
     return result;
   }
+
+  Future<BaseResponse> loginWithGoogle({
+    required String userName,
+    required String password,
+  }) async {
+    return BaseResponse();
+  }
 }

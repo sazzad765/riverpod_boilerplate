@@ -6,6 +6,7 @@ import 'package:retrofit/error_logger.dart';
 import 'package:retrofit/http.dart';
 import 'package:service_app/domain/model/booking/booking.dart';
 import 'package:service_app/domain/model/booking/booking_req.dart';
+import 'package:service_app/domain/model/bookmark/bookmark_response.dart';
 import 'package:service_app/domain/model/category/service_category.dart';
 import 'package:service_app/domain/model/category/sub_category.dart';
 import 'package:service_app/domain/model/other/promotion.dart';
@@ -66,4 +67,27 @@ abstract class ApiClient {
     @Path() int id,
     @Body() Map<String, dynamic> map,
   );
+
+  @GET("about-us")
+  Future<BaseResponse<String>> getAboutUs();
+
+  @GET("contact-us")
+  Future<BaseResponse<String>> getContactUs();
+
+  @GET("privacy")
+  Future<BaseResponse<String>> getPrivacy();
+
+  @GET("bookmarks")
+  Future<BaseResponse<List<BookmarkResponse<ServiceResponse>>>>
+  getServiceBookmarks(@Query('type') String type);
+
+  @GET("bookmarks")
+  Future<BaseResponse<List<BookmarkResponse<SubCategory>>>>
+  getSubCategoryBookmarks(@Query('type') String type);
+
+  @POST("bookmarks")
+  Future<BaseResponse<dynamic>> addBookmark(@Body() Map<String, dynamic> map);
+
+  @DELETE("bookmarks/{id}")
+  Future<BaseResponse<dynamic>> deleteBookmark(@Path() int id);
 }

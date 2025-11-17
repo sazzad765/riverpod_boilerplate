@@ -9,44 +9,47 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
-import 'package:auto_route/auto_route.dart' as _i15;
-import 'package:flutter/material.dart' as _i16;
-import 'package:service_app/domain/model/booking/booking.dart' as _i17;
-import 'package:service_app/presentation/enum/otp_type.dart' as _i18;
+import 'package:auto_route/auto_route.dart' as _i16;
+import 'package:flutter/material.dart' as _i17;
+import 'package:service_app/domain/model/booking/booking.dart' as _i18;
+import 'package:service_app/presentation/enum/content_page_type.dart' as _i19;
+import 'package:service_app/presentation/enum/otp_type.dart' as _i20;
 import 'package:service_app/presentation/screen/auth/forgetPassword/forget_password_screen.dart'
-    as _i5;
+    as _i6;
 import 'package:service_app/presentation/screen/auth/login/login_screen.dart'
-    as _i7;
+    as _i8;
 import 'package:service_app/presentation/screen/auth/otp/otp_screen.dart'
-    as _i9;
+    as _i10;
 import 'package:service_app/presentation/screen/auth/registration/registration_screen.dart'
-    as _i11;
+    as _i12;
 import 'package:service_app/presentation/screen/booking/booking_screen.dart'
     as _i1;
 import 'package:service_app/presentation/screen/booking/widget/booking_success_screen.dart'
     as _i2;
 import 'package:service_app/presentation/screen/company_details/company_details_screen.dart'
     as _i3;
-import 'package:service_app/presentation/screen/favorites/favorites_screen.dart'
+import 'package:service_app/presentation/screen/content/content_screen.dart'
     as _i4;
-import 'package:service_app/presentation/screen/home/home_screen.dart' as _i6;
-import 'package:service_app/presentation/screen/main/main_screen.dart' as _i8;
+import 'package:service_app/presentation/screen/favorites/favorites_screen.dart'
+    as _i5;
+import 'package:service_app/presentation/screen/home/home_screen.dart' as _i7;
+import 'package:service_app/presentation/screen/main/main_screen.dart' as _i9;
 import 'package:service_app/presentation/screen/profile/profile_screen.dart'
-    as _i10;
+    as _i11;
 import 'package:service_app/presentation/screen/service_companys/service_companies_screen.dart'
-    as _i12;
-import 'package:service_app/presentation/screen/splash/splash_screen.dart'
     as _i13;
-import 'package:service_app/presentation/screen/sub_service/sub_service_screen.dart'
+import 'package:service_app/presentation/screen/splash/splash_screen.dart'
     as _i14;
+import 'package:service_app/presentation/screen/sub_service/sub_service_screen.dart'
+    as _i15;
 
 /// generated route for
 /// [_i1.BookingScreen]
-class BookingRoute extends _i15.PageRouteInfo<BookingRouteArgs> {
+class BookingRoute extends _i16.PageRouteInfo<BookingRouteArgs> {
   BookingRoute({
-    _i16.Key? key,
+    _i17.Key? key,
     required int id,
-    List<_i15.PageRouteInfo>? children,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          BookingRoute.name,
          args: BookingRouteArgs(key: key, id: id),
@@ -55,7 +58,7 @@ class BookingRoute extends _i15.PageRouteInfo<BookingRouteArgs> {
 
   static const String name = 'BookingRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<BookingRouteArgs>();
@@ -67,7 +70,7 @@ class BookingRoute extends _i15.PageRouteInfo<BookingRouteArgs> {
 class BookingRouteArgs {
   const BookingRouteArgs({this.key, required this.id});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
   final int id;
 
@@ -89,11 +92,11 @@ class BookingRouteArgs {
 
 /// generated route for
 /// [_i2.BookingSuccessScreen]
-class BookingSuccessRoute extends _i15.PageRouteInfo<BookingSuccessRouteArgs> {
+class BookingSuccessRoute extends _i16.PageRouteInfo<BookingSuccessRouteArgs> {
   BookingSuccessRoute({
-    _i16.Key? key,
-    required _i17.Booking booking,
-    List<_i15.PageRouteInfo>? children,
+    _i17.Key? key,
+    required _i18.Booking booking,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          BookingSuccessRoute.name,
          args: BookingSuccessRouteArgs(key: key, booking: booking),
@@ -102,7 +105,7 @@ class BookingSuccessRoute extends _i15.PageRouteInfo<BookingSuccessRouteArgs> {
 
   static const String name = 'BookingSuccessRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<BookingSuccessRouteArgs>();
@@ -114,9 +117,9 @@ class BookingSuccessRoute extends _i15.PageRouteInfo<BookingSuccessRouteArgs> {
 class BookingSuccessRouteArgs {
   const BookingSuccessRouteArgs({this.key, required this.booking});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
-  final _i17.Booking booking;
+  final _i18.Booking booking;
 
   @override
   String toString() {
@@ -136,11 +139,11 @@ class BookingSuccessRouteArgs {
 
 /// generated route for
 /// [_i3.CompanyDetailsScreen]
-class CompanyDetailsRoute extends _i15.PageRouteInfo<CompanyDetailsRouteArgs> {
+class CompanyDetailsRoute extends _i16.PageRouteInfo<CompanyDetailsRouteArgs> {
   CompanyDetailsRoute({
-    _i16.Key? key,
+    _i17.Key? key,
     required int id,
-    List<_i15.PageRouteInfo>? children,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          CompanyDetailsRoute.name,
          args: CompanyDetailsRouteArgs(key: key, id: id),
@@ -149,7 +152,7 @@ class CompanyDetailsRoute extends _i15.PageRouteInfo<CompanyDetailsRouteArgs> {
 
   static const String name = 'CompanyDetailsRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<CompanyDetailsRouteArgs>();
@@ -161,7 +164,7 @@ class CompanyDetailsRoute extends _i15.PageRouteInfo<CompanyDetailsRouteArgs> {
 class CompanyDetailsRouteArgs {
   const CompanyDetailsRouteArgs({this.key, required this.id});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
   final int id;
 
@@ -182,60 +185,107 @@ class CompanyDetailsRouteArgs {
 }
 
 /// generated route for
-/// [_i4.FavoritesScreen]
-class FavoritesRoute extends _i15.PageRouteInfo<void> {
-  const FavoritesRoute({List<_i15.PageRouteInfo>? children})
+/// [_i4.ContentScreen]
+class ContentRoute extends _i16.PageRouteInfo<ContentRouteArgs> {
+  ContentRoute({
+    required _i19.ContentPageType type,
+    _i17.Key? key,
+    List<_i16.PageRouteInfo>? children,
+  }) : super(
+         ContentRoute.name,
+         args: ContentRouteArgs(type: type, key: key),
+         initialChildren: children,
+       );
+
+  static const String name = 'ContentRoute';
+
+  static _i16.PageInfo page = _i16.PageInfo(
+    name,
+    builder: (data) {
+      final args = data.argsAs<ContentRouteArgs>();
+      return _i4.ContentScreen(args.type, key: args.key);
+    },
+  );
+}
+
+class ContentRouteArgs {
+  const ContentRouteArgs({required this.type, this.key});
+
+  final _i19.ContentPageType type;
+
+  final _i17.Key? key;
+
+  @override
+  String toString() {
+    return 'ContentRouteArgs{type: $type, key: $key}';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    if (other is! ContentRouteArgs) return false;
+    return type == other.type && key == other.key;
+  }
+
+  @override
+  int get hashCode => type.hashCode ^ key.hashCode;
+}
+
+/// generated route for
+/// [_i5.FavoritesScreen]
+class FavoritesRoute extends _i16.PageRouteInfo<void> {
+  const FavoritesRoute({List<_i16.PageRouteInfo>? children})
     : super(FavoritesRoute.name, initialChildren: children);
 
   static const String name = 'FavoritesRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
-      return const _i4.FavoritesScreen();
+      return const _i5.FavoritesScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i5.ForgetPasswordScreen]
-class ForgetPasswordRoute extends _i15.PageRouteInfo<void> {
-  const ForgetPasswordRoute({List<_i15.PageRouteInfo>? children})
+/// [_i6.ForgetPasswordScreen]
+class ForgetPasswordRoute extends _i16.PageRouteInfo<void> {
+  const ForgetPasswordRoute({List<_i16.PageRouteInfo>? children})
     : super(ForgetPasswordRoute.name, initialChildren: children);
 
   static const String name = 'ForgetPasswordRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
-      return const _i5.ForgetPasswordScreen();
+      return const _i6.ForgetPasswordScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i6.HomeScreen]
-class HomeRoute extends _i15.PageRouteInfo<void> {
-  const HomeRoute({List<_i15.PageRouteInfo>? children})
+/// [_i7.HomeScreen]
+class HomeRoute extends _i16.PageRouteInfo<void> {
+  const HomeRoute({List<_i16.PageRouteInfo>? children})
     : super(HomeRoute.name, initialChildren: children);
 
   static const String name = 'HomeRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
-      return const _i6.HomeScreen();
+      return const _i7.HomeScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i7.LoginScreen]
-class LoginRoute extends _i15.PageRouteInfo<LoginRouteArgs> {
+/// [_i8.LoginScreen]
+class LoginRoute extends _i16.PageRouteInfo<LoginRouteArgs> {
   LoginRoute({
-    _i16.Key? key,
+    _i17.Key? key,
     bool isPopUp = false,
-    List<_i15.PageRouteInfo>? children,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          LoginRoute.name,
          args: LoginRouteArgs(key: key, isPopUp: isPopUp),
@@ -244,13 +294,13 @@ class LoginRoute extends _i15.PageRouteInfo<LoginRouteArgs> {
 
   static const String name = 'LoginRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<LoginRouteArgs>(
         orElse: () => const LoginRouteArgs(),
       );
-      return _i7.LoginScreen(key: args.key, isPopUp: args.isPopUp);
+      return _i8.LoginScreen(key: args.key, isPopUp: args.isPopUp);
     },
   );
 }
@@ -258,7 +308,7 @@ class LoginRoute extends _i15.PageRouteInfo<LoginRouteArgs> {
 class LoginRouteArgs {
   const LoginRouteArgs({this.key, this.isPopUp = false});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
   final bool isPopUp;
 
@@ -279,9 +329,9 @@ class LoginRouteArgs {
 }
 
 /// generated route for
-/// [_i8.MainScreen]
-class MainRoute extends _i15.PageRouteInfo<MainRouteArgs> {
-  MainRoute({_i16.Key? key, int? index, List<_i15.PageRouteInfo>? children})
+/// [_i9.MainScreen]
+class MainRoute extends _i16.PageRouteInfo<MainRouteArgs> {
+  MainRoute({_i17.Key? key, int? index, List<_i16.PageRouteInfo>? children})
     : super(
         MainRoute.name,
         args: MainRouteArgs(key: key, index: index),
@@ -290,13 +340,13 @@ class MainRoute extends _i15.PageRouteInfo<MainRouteArgs> {
 
   static const String name = 'MainRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<MainRouteArgs>(
         orElse: () => const MainRouteArgs(),
       );
-      return _i8.MainScreen(key: args.key, index: args.index);
+      return _i9.MainScreen(key: args.key, index: args.index);
     },
   );
 }
@@ -304,7 +354,7 @@ class MainRoute extends _i15.PageRouteInfo<MainRouteArgs> {
 class MainRouteArgs {
   const MainRouteArgs({this.key, this.index});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
   final int? index;
 
@@ -325,13 +375,13 @@ class MainRouteArgs {
 }
 
 /// generated route for
-/// [_i9.OtpScreen]
-class OtpRoute extends _i15.PageRouteInfo<OtpRouteArgs> {
+/// [_i10.OtpScreen]
+class OtpRoute extends _i16.PageRouteInfo<OtpRouteArgs> {
   OtpRoute({
-    _i16.Key? key,
-    required _i18.OtpType type,
+    _i17.Key? key,
+    required _i20.OtpType type,
     String? email,
-    List<_i15.PageRouteInfo>? children,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          OtpRoute.name,
          args: OtpRouteArgs(key: key, type: type, email: email),
@@ -340,11 +390,11 @@ class OtpRoute extends _i15.PageRouteInfo<OtpRouteArgs> {
 
   static const String name = 'OtpRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<OtpRouteArgs>();
-      return _i9.OtpScreen(key: args.key, type: args.type, email: args.email);
+      return _i10.OtpScreen(key: args.key, type: args.type, email: args.email);
     },
   );
 }
@@ -352,9 +402,9 @@ class OtpRoute extends _i15.PageRouteInfo<OtpRouteArgs> {
 class OtpRouteArgs {
   const OtpRouteArgs({this.key, required this.type, this.email});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
-  final _i18.OtpType type;
+  final _i20.OtpType type;
 
   final String? email;
 
@@ -375,46 +425,46 @@ class OtpRouteArgs {
 }
 
 /// generated route for
-/// [_i10.ProfileScreen]
-class ProfileRoute extends _i15.PageRouteInfo<void> {
-  const ProfileRoute({List<_i15.PageRouteInfo>? children})
+/// [_i11.ProfileScreen]
+class ProfileRoute extends _i16.PageRouteInfo<void> {
+  const ProfileRoute({List<_i16.PageRouteInfo>? children})
     : super(ProfileRoute.name, initialChildren: children);
 
   static const String name = 'ProfileRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
-      return const _i10.ProfileScreen();
+      return const _i11.ProfileScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i11.RegistrationScreen]
-class RegistrationRoute extends _i15.PageRouteInfo<void> {
-  const RegistrationRoute({List<_i15.PageRouteInfo>? children})
+/// [_i12.RegistrationScreen]
+class RegistrationRoute extends _i16.PageRouteInfo<void> {
+  const RegistrationRoute({List<_i16.PageRouteInfo>? children})
     : super(RegistrationRoute.name, initialChildren: children);
 
   static const String name = 'RegistrationRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
-      return const _i11.RegistrationScreen();
+      return const _i12.RegistrationScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i12.ServiceCompaniesScreen]
+/// [_i13.ServiceCompaniesScreen]
 class ServiceCompaniesRoute
-    extends _i15.PageRouteInfo<ServiceCompaniesRouteArgs> {
+    extends _i16.PageRouteInfo<ServiceCompaniesRouteArgs> {
   ServiceCompaniesRoute({
-    _i16.Key? key,
+    _i17.Key? key,
     required int id,
     required String title,
-    List<_i15.PageRouteInfo>? children,
+    List<_i16.PageRouteInfo>? children,
   }) : super(
          ServiceCompaniesRoute.name,
          args: ServiceCompaniesRouteArgs(key: key, id: id, title: title),
@@ -423,11 +473,11 @@ class ServiceCompaniesRoute
 
   static const String name = 'ServiceCompaniesRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<ServiceCompaniesRouteArgs>();
-      return _i12.ServiceCompaniesScreen(
+      return _i13.ServiceCompaniesScreen(
         key: args.key,
         id: args.id,
         title: args.title,
@@ -443,7 +493,7 @@ class ServiceCompaniesRouteArgs {
     required this.title,
   });
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
   final int id;
 
@@ -466,25 +516,25 @@ class ServiceCompaniesRouteArgs {
 }
 
 /// generated route for
-/// [_i13.SplashScreen]
-class SplashRoute extends _i15.PageRouteInfo<void> {
-  const SplashRoute({List<_i15.PageRouteInfo>? children})
+/// [_i14.SplashScreen]
+class SplashRoute extends _i16.PageRouteInfo<void> {
+  const SplashRoute({List<_i16.PageRouteInfo>? children})
     : super(SplashRoute.name, initialChildren: children);
 
   static const String name = 'SplashRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
-      return const _i13.SplashScreen();
+      return const _i14.SplashScreen();
     },
   );
 }
 
 /// generated route for
-/// [_i14.SubServiceScreen]
-class SubServiceRoute extends _i15.PageRouteInfo<SubServiceRouteArgs> {
-  SubServiceRoute({_i16.Key? key, int? id, List<_i15.PageRouteInfo>? children})
+/// [_i15.SubServiceScreen]
+class SubServiceRoute extends _i16.PageRouteInfo<SubServiceRouteArgs> {
+  SubServiceRoute({_i17.Key? key, int? id, List<_i16.PageRouteInfo>? children})
     : super(
         SubServiceRoute.name,
         args: SubServiceRouteArgs(key: key, id: id),
@@ -493,13 +543,13 @@ class SubServiceRoute extends _i15.PageRouteInfo<SubServiceRouteArgs> {
 
   static const String name = 'SubServiceRoute';
 
-  static _i15.PageInfo page = _i15.PageInfo(
+  static _i16.PageInfo page = _i16.PageInfo(
     name,
     builder: (data) {
       final args = data.argsAs<SubServiceRouteArgs>(
         orElse: () => const SubServiceRouteArgs(),
       );
-      return _i14.SubServiceScreen(key: args.key, id: args.id);
+      return _i15.SubServiceScreen(key: args.key, id: args.id);
     },
   );
 }
@@ -507,7 +557,7 @@ class SubServiceRoute extends _i15.PageRouteInfo<SubServiceRouteArgs> {
 class SubServiceRouteArgs {
   const SubServiceRouteArgs({this.key, this.id});
 
-  final _i16.Key? key;
+  final _i17.Key? key;
 
   final int? id;
 

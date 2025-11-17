@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:service_app/presentation/enum/content_page_type.dart';
 import 'package:service_app/presentation/screen/auth/provider/auth_notifier.dart';
 import 'package:service_app/presentation/screen/notification_setting/notification_setting_screen.dart';
 import 'package:service_app/presentation/screen/profile/widget/menu_card.dart';
@@ -31,7 +32,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final theme = Theme.of(context);
     final gradients = AppColors.gradients;
     int gradientIndex = 0;
-
 
     return Scaffold(
       appBar: CustomAppBar(title: 'Profile'),
@@ -82,21 +82,33 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     icon: Icons.info_outline_rounded,
                     title: 'About Us',
                     gradient: gradients[gradientIndex++ % gradients.length],
-                    onTap: () {},
+                    onTap: () {
+                      context.router.push(
+                        ContentRoute(type: ContentPageType.aboutUs),
+                      );
+                    },
                     subtitle: 'Learn more about the app',
                   ),
                   MenuCard(
                     icon: Icons.email_outlined,
                     title: 'Contact Us',
                     gradient: gradients[gradientIndex++ % gradients.length],
-                    onTap: () {},
+                    onTap: () {
+                      context.router.push(
+                        ContentRoute(type: ContentPageType.contactUs),
+                      );
+                    },
                     subtitle: 'Get in touch with support',
                   ),
                   MenuCard(
                     icon: Icons.policy_outlined,
                     title: 'App Policy',
                     gradient: gradients[gradientIndex++ % gradients.length],
-                    onTap: () {},
+                    onTap: () {
+                      context.router.push(
+                        ContentRoute(type: ContentPageType.privacy),
+                      );
+                    },
                     subtitle: 'Read our terms and conditions',
                   ),
 

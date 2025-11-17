@@ -63,6 +63,9 @@ dependencies:
   fluttertoast: ^9.0.0
   riverpod_annotation: ^3.0.3
   flutter_riverpod: ^3.0.3
+  google_sign_in: ^7.2.0
+  firebase_auth: ^6.1.2
+  flutter_html: ^3.0.0
 
 
 dependency_overrides:
