@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:injectable/injectable.dart';
 import 'package:service_app/data/api/api_client.dart';
 import 'package:service_app/data/utils/api_exception_mapper.dart';
@@ -38,12 +39,12 @@ class OtherRepoImpl extends OtherRepository {
   @override
   Future<BaseResponse<List<BookmarkResponse<ServiceResponse>>>>
   getServiceBookmarks() => _client
-      .getServiceBookmarks('service')
+      .getServiceBookmarks({"type": "service", 'per_page': -1})
       .onError(ApiExceptionMapper.toBaseResponse);
 
   @override
   Future<BaseResponse<List<BookmarkResponse<SubCategory>>>>
   getSubCategoryBookmarks() => _client
-      .getSubCategoryBookmarks('subcategory')
+      .getSubCategoryBookmarks({"type": "subcategory", 'per_page': -1})
       .onError(ApiExceptionMapper.toBaseResponse);
 }

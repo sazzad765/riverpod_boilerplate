@@ -1,3 +1,4 @@
+import 'package:collection/collection.dart';
 import 'package:service_app/domain/model/category/sub_category.dart';
 import 'package:service_app/domain/model/service/service_response.dart';
 
@@ -52,8 +53,8 @@ class ServiceState {
     );
   }
 
-  ServiceResponse getServiceById(int id) {
-    return serviceList.firstWhere((service) => service.id == id);
+  ServiceResponse? getServiceById(int id) {
+    return serviceList.firstWhereOrNull((service) => service.id == id);
   }
 
   List<SubCategory> searchSubCategory(String query) {

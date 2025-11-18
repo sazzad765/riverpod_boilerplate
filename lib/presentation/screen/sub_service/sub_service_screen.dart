@@ -241,7 +241,7 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
           child: SubCategoryItem(
             iconData: item.icon ?? '',
             title: item.name ?? '',
-            description: '',
+            description: 'Tap to view available companies',
             isFavorite: false,
             backgroundColor: item.color?.hexToColor ?? AppColors.primary,
             onTap: () {

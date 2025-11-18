@@ -79,11 +79,11 @@ abstract class ApiClient {
 
   @GET("bookmarks")
   Future<BaseResponse<List<BookmarkResponse<ServiceResponse>>>>
-  getServiceBookmarks(@Query('type') String type);
+  getServiceBookmarks(@Queries() Map<String, dynamic> map);
 
   @GET("bookmarks")
   Future<BaseResponse<List<BookmarkResponse<SubCategory>>>>
-  getSubCategoryBookmarks(@Query('type') String type);
+  getSubCategoryBookmarks(@Queries() Map<String, dynamic> map);
 
   @POST("bookmarks")
   Future<BaseResponse<dynamic>> addBookmark(@Body() Map<String, dynamic> map);

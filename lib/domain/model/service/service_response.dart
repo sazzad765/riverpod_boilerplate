@@ -6,8 +6,8 @@ part 'service_response.g.dart';
 class ServiceResponse {
   @JsonKey(name: "id")
   final int? id;
-  @JsonKey(name: "name")
-  final String? name;
+  @JsonKey(name: "title")
+  final String? title;
   @JsonKey(name: "slug")
   final String? slug;
   @JsonKey(name: "description")
@@ -54,7 +54,7 @@ class ServiceResponse {
 
   ServiceResponse({
     this.id,
-    this.name,
+    this.title,
     this.slug,
     this.description,
     this.duration,

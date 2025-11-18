@@ -1,24 +1,42 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:service_app/presentation/screen/favorites/provider/bookmark_notifier.dart';
 import 'package:service_app/presentation/screen/favorites/widget/favorite_company_card.dart';
 import 'package:service_app/presentation/screen/favorites/widget/favorite_service_card.dart';
 import 'package:service_app/presentation/screen/favorites/widget/filter_item.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
+import 'package:service_app/presentation/widget/loading.dart';
 
 @RoutePage()
-class FavoritesScreen extends StatefulWidget {
+class FavoritesScreen extends ConsumerStatefulWidget {
   const FavoritesScreen({super.key});
 
   @override
-  State<FavoritesScreen> createState() => _FavoritesScreenState();
+  ConsumerState<FavoritesScreen> createState() => _FavoritesScreenState();
 }
 
-class _FavoritesScreenState extends State<FavoritesScreen> {
+class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
   bool _isService = true;
 
   @override
+  void initState() {
+    Future.microtask(() {
+      ref.read(bookmarkProvider.notifier).getServiceBookmarks();
+      ref.read(bookmarkProvider.notifier).getSubCategoryBookmarks();
+    });
+    super.initState();
+  }
+
+  void removeBookmark(int id) async {
+    await ref.read(bookmarkProvider.notifier).removeBookmark(id);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final state = ref.watch(bookmarkProvider);
+
     return Scaffold(
       appBar: CustomAppBar(title: 'Favorites'),
       body: Container(
@@ -49,7 +67,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       },
                       icon: Icons.favorite_border_outlined,
                       title: 'Favorite Service',
-                      count: 2,
+                      count: state.serviceBookmarkList.length,
                       isSelected: _isService,
                     ),
                     SizedBox(width: 16),
@@ -61,26 +79,43 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                       },
                       icon: Icons.business,
                       title: 'Favorite Companies',
-                      count: 0,
+                      count: state.subCategoryBookmarkList.length,
                       isSelected: !_isService,
                     ),
                   ],
                 ),
               ),
             ),
-            _isService
-                ? Expanded(
-                    child: ListView.builder(
-                      itemCount: 10,
-                      itemBuilder: (context, index) => FavoriteServiceCard(),
-                    ),
-                  )
-                : Expanded(
-                    child: ListView.builder(
-                      itemCount: 10,
-                      itemBuilder: (context, index) => FavoriteCompanyCard(),
-                    ),
-                  ),
+            Expanded(
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  _isService
+                      ? state.isLoadingService
+                            ? Loading()
+                            : ListView.builder(
+                                itemCount: state.subCategoryBookmarkList.length,
+                                itemBuilder: (context, index) {
+                                  final item =
+                                      state.subCategoryBookmarkList[index];
+                                  return FavoriteServiceCard(
+                                    item: item.bookmarkable,
+                                  );
+                                },
+                              )
+                      : state.isLoadingSubCategory
+                      ? Loading()
+                      : ListView.builder(
+                          itemCount: state.serviceBookmarkList.length,
+                          itemBuilder: (context, index) {
+                            final item = state.serviceBookmarkList[index];
+                            return FavoriteCompanyCard(item: item.bookmarkable);
+                          },
+                        ),
+                  if (state.actionLoading) Loading(),
+                ],
+              ),
+            ),
           ],
         ),
       ),

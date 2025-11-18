@@ -22,6 +22,9 @@ SubCategory _$SubCategoryFromJson(Map<String, dynamic> json) => SubCategory(
   updatedAt: json['updated_at'] == null
       ? null
       : DateTime.parse(json['updated_at'] as String),
+  category: json['category'] == null
+      ? null
+      : Category.fromJson(json['category'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$SubCategoryToJson(SubCategory instance) =>
@@ -37,4 +40,13 @@ Map<String, dynamic> _$SubCategoryToJson(SubCategory instance) =>
       'updated_by': instance.updatedBy,
       'created_at': instance.createdAt?.toIso8601String(),
       'updated_at': instance.updatedAt?.toIso8601String(),
+      'category': instance.category,
     };
+
+Category _$CategoryFromJson(Map<String, dynamic> json) =>
+    Category(id: (json['id'] as num?)?.toInt(), name: json['name'] as String?);
+
+Map<String, dynamic> _$CategoryToJson(Category instance) => <String, dynamic>{
+  'id': instance.id,
+  'name': instance.name,
+};

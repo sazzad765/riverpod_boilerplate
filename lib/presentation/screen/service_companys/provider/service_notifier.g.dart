@@ -20,7 +20,7 @@ final class ServiceNotifierProvider
         argument: null,
         retry: null,
         name: r'serviceProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -41,7 +41,7 @@ final class ServiceNotifierProvider
   }
 }
 
-String _$serviceNotifierHash() => r'2f2c8c563278504b52a26829d1999eafd21ef117';
+String _$serviceNotifierHash() => r'3d107ade5d693b330133b23de146318f827cc3d9';
 
 abstract class _$ServiceNotifier extends $Notifier<ServiceState> {
   ServiceState build();

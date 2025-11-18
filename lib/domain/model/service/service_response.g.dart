@@ -9,7 +9,7 @@ part of 'service_response.dart';
 ServiceResponse _$ServiceResponseFromJson(Map<String, dynamic> json) =>
     ServiceResponse(
       id: (json['id'] as num?)?.toInt(),
-      name: json['name'] as String?,
+      title: json['title'] as String?,
       slug: json['slug'] as String?,
       description: json['description'] as String?,
       duration: json['duration'] as String?,
@@ -42,7 +42,7 @@ ServiceResponse _$ServiceResponseFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$ServiceResponseToJson(ServiceResponse instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'name': instance.name,
+      'title': instance.title,
       'slug': instance.slug,
       'description': instance.description,
       'duration': instance.duration,

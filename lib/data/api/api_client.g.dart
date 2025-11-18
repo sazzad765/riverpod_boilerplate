@@ -566,9 +566,10 @@ class _ApiClient implements ApiClient {
 
   @override
   Future<BaseResponse<List<BookmarkResponse<ServiceResponse>>>>
-  getServiceBookmarks(String type) async {
+  getServiceBookmarks(Map<String, dynamic> map) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'type': type};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.addAll(map);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options =
@@ -611,9 +612,10 @@ class _ApiClient implements ApiClient {
 
   @override
   Future<BaseResponse<List<BookmarkResponse<SubCategory>>>>
-  getSubCategoryBookmarks(String type) async {
+  getSubCategoryBookmarks(Map<String, dynamic> map) async {
     final _extra = <String, dynamic>{};
-    final queryParameters = <String, dynamic>{r'type': type};
+    final queryParameters = <String, dynamic>{};
+    queryParameters.addAll(map);
     final _headers = <String, dynamic>{};
     const Map<String, dynamic>? _data = null;
     final _options =

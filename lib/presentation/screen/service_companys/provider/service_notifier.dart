@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:service_app/domain/model/category/sub_category.dart';
@@ -9,7 +10,7 @@ import 'package:service_app/presentation/screen/service_companys/provider/servic
 
 part 'service_notifier.g.dart';
 
-@riverpod
+@Riverpod(keepAlive: true)
 class ServiceNotifier extends _$ServiceNotifier {
   @override
   ServiceState build() {
@@ -68,5 +69,9 @@ class ServiceNotifier extends _$ServiceNotifier {
       serviceHasNextPage: true,
       isServiceLoading: false,
     );
+  }
+
+  void addService(ServiceResponse service) {
+    state = state.copyWith(serviceList: [...state.serviceList, service]);
   }
 }

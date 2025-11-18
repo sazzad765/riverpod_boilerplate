@@ -79,7 +79,7 @@ class _ServiceCompaniesScreenState
     final companies = provider.serviceList;
 
     return Scaffold(
-      appBar: CustomAppBar(title: 'House Cleaning'),
+      appBar: CustomAppBar(title: widget.title),
       body: Container(
         height: double.infinity,
         decoration: BoxDecoration(

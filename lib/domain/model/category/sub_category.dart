@@ -1,8 +1,6 @@
-
 import 'package:json_annotation/json_annotation.dart';
 
 part 'sub_category.g.dart';
-
 
 @JsonSerializable()
 class SubCategory {
@@ -28,6 +26,8 @@ class SubCategory {
   final DateTime? createdAt;
   @JsonKey(name: "updated_at")
   final DateTime? updatedAt;
+  @JsonKey(name: "category")
+  final Category? category;
 
   SubCategory({
     this.id,
@@ -41,9 +41,26 @@ class SubCategory {
     this.updatedBy,
     this.createdAt,
     this.updatedAt,
+    this.category,
   });
 
-  factory SubCategory.fromJson(Map<String, dynamic> json) => _$SubCategoryFromJson(json);
+  factory SubCategory.fromJson(Map<String, dynamic> json) =>
+      _$SubCategoryFromJson(json);
 
   Map<String, dynamic> toJson() => _$SubCategoryToJson(this);
+}
+
+@JsonSerializable()
+class Category {
+  @JsonKey(name: "id")
+  final int? id;
+  @JsonKey(name: "name")
+  final String? name;
+
+  Category({this.id, this.name});
+
+  factory Category.fromJson(Map<String, dynamic> json) =>
+      _$CategoryFromJson(json);
+
+  Map<String, dynamic> toJson() => _$CategoryToJson(this);
 }

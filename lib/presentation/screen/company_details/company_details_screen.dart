@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:service_app/domain/model/service/service_response.dart';
 import 'package:service_app/presentation/screen/service_companys/provider/service_notifier.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
@@ -39,7 +40,8 @@ class _CompanyDetailsScreenState extends State<CompanyDetailsScreen> {
         child: Consumer(
           builder: (context, ref, child) {
             final homeState = ref.watch(serviceProvider);
-            final companies = homeState.getServiceById(widget.id);
+            final companies =
+                homeState.getServiceById(widget.id) ?? ServiceResponse();
 
             return Column(
               children: [

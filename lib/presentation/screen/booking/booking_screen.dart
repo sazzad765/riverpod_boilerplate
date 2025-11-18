@@ -97,7 +97,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
             child: Column(
               children: [
                 CompanyCard(
-                  serviceCompany: service.provider ?? ServiceCompany(),
+                  serviceCompany: service?.provider ?? ServiceCompany(),
                 ),
                 CustomCard(
                   margin: EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -267,7 +267,7 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
                       ElevatedButton(
                         onPressed: () {
                           if (_formKey.currentState!.validate()) {
-                            submitBooking(service);
+                            submitBooking(service!);
                           }
                         },
                         style: ElevatedButton.styleFrom(

@@ -1,16 +1,27 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:service_app/presentation/utils/theme/app_color.dart';
+import 'package:service_app/domain/model/category/sub_category.dart';
+import 'package:service_app/domain/model/service/service_response.dart';
+import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
+import 'package:service_app/presentation/utils/extension/date_extension.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
 class FavoriteServiceCard extends StatelessWidget {
-  const FavoriteServiceCard({super.key});
+  const FavoriteServiceCard({super.key, this.item, this.onRemove});
+
+  final SubCategory? item;
+  final void Function()? onRemove;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     return CustomCard(
+      onTap: () {
+        context.router.push(
+          ServiceCompaniesRoute(id: item?.id ?? 0, title: item?.name ?? ''),
+        );
+      },
       margin: EdgeInsets.fromLTRB(16, 0, 16, 16),
       padding: EdgeInsets.all(12),
       child: Row(
@@ -25,20 +36,20 @@ class FavoriteServiceCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'House Cleaning',
+                  item?.name ?? '',
                   style: textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                 ),
                 Text(
-                  'Riyadh',
+                  item?.category?.name ?? '',
                   style: textTheme.titleSmall?.copyWith(
                     fontWeight: FontWeight.w500,
                   ),
                 ),
                 SizedBox(height: 2),
                 Text(
-                  'Added on 09/23/2025',
+                  'Added on ${item?.updatedAt?.format()}',
                   style: textTheme.bodySmall?.copyWith(
                     fontWeight: FontWeight.w400,
                     fontSize: 12,
@@ -49,7 +60,7 @@ class FavoriteServiceCard extends StatelessWidget {
           ),
           SizedBox(width: 16),
           IconButton(
-            onPressed: () {},
+            onPressed: onRemove,
             icon: Icon(Icons.delete_outline, color: Colors.red),
           ),
         ],
