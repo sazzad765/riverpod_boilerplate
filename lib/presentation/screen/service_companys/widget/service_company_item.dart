@@ -232,7 +232,9 @@ class ServiceCompanyItem extends StatelessWidget {
                     ),
                     SizedBox(width: 8),
                     IconButton(
-                      icon: Icon(Icons.favorite_border, color: Colors.red),
+                      icon: item.isBookmarked == 1
+                          ? Icon(Icons.favorite_outlined, color: Colors.red)
+                          : Icon(Icons.favorite_border, color: Colors.red),
                       onPressed: () {},
                     ),
                   ],

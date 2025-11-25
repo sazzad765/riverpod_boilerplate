@@ -20,7 +20,8 @@ class ServiceResponse {
   final int? providerId;
   @JsonKey(name: "banner_image")
   final String? bannerImage;
-
+  @JsonKey(name: "is_bookmarked")
+  final int? isBookmarked;
   @JsonKey(name: "location")
   final String? location;
   @JsonKey(name: "contact_no")
@@ -76,6 +77,7 @@ class ServiceResponse {
     this.updatedAt,
     this.provider,
     this.images,
+    this.isBookmarked,
   });
 
   factory ServiceResponse.fromJson(Map<String, dynamic> json) =>

@@ -242,7 +242,7 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
             iconData: item.icon ?? '',
             title: item.name ?? '',
             description: 'Tap to view available companies',
-            isFavorite: false,
+            isFavorite: item.isBookmarked == 1,
             backgroundColor: item.color?.hexToColor ?? AppColors.primary,
             onTap: () {
               context.router.push(

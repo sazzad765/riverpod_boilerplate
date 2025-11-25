@@ -37,6 +37,7 @@ ServiceResponse _$ServiceResponseFromJson(Map<String, dynamic> json) =>
           ? null
           : ServiceCompany.fromJson(json['provider'] as Map<String, dynamic>),
       images: json['images'] as List<dynamic>?,
+      isBookmarked: (json['is_bookmarked'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$ServiceResponseToJson(ServiceResponse instance) =>
@@ -49,6 +50,7 @@ Map<String, dynamic> _$ServiceResponseToJson(ServiceResponse instance) =>
       'is_verified': instance.isVerified,
       'provider_id': instance.providerId,
       'banner_image': instance.bannerImage,
+      'is_bookmarked': instance.isBookmarked,
       'location': instance.location,
       'contact_no': instance.contactNo,
       'price': instance.price,

@@ -28,6 +28,8 @@ class SubCategory {
   final DateTime? updatedAt;
   @JsonKey(name: "category")
   final Category? category;
+  @JsonKey(name: "is_bookmarked")
+  final int? isBookmarked;
 
   SubCategory({
     this.id,
@@ -42,6 +44,8 @@ class SubCategory {
     this.createdAt,
     this.updatedAt,
     this.category,
+    this.isBookmarked,
+
   });
 
   factory SubCategory.fromJson(Map<String, dynamic> json) =>

@@ -25,6 +25,7 @@ SubCategory _$SubCategoryFromJson(Map<String, dynamic> json) => SubCategory(
   category: json['category'] == null
       ? null
       : Category.fromJson(json['category'] as Map<String, dynamic>),
+  isBookmarked: (json['is_bookmarked'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$SubCategoryToJson(SubCategory instance) =>
@@ -41,6 +42,7 @@ Map<String, dynamic> _$SubCategoryToJson(SubCategory instance) =>
       'created_at': instance.createdAt?.toIso8601String(),
       'updated_at': instance.updatedAt?.toIso8601String(),
       'category': instance.category,
+      'is_bookmarked': instance.isBookmarked,
     };
 
 Category _$CategoryFromJson(Map<String, dynamic> json) =>
