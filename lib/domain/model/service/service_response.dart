@@ -80,6 +80,60 @@ class ServiceResponse {
     this.isBookmarked,
   });
 
+  ServiceResponse copyWith({
+    int? id,
+    String? title,
+    String? slug,
+    String? description,
+    String? duration,
+    int? isVerified,
+    int? providerId,
+    String? bannerImage,
+    int? isBookmarked,
+    String? location,
+    String? contactNo,
+    String? price,
+    String? currency,
+    String? note,
+    dynamic discountId,
+    int? subCategoryId,
+    String? status,
+    int? createdBy,
+    int? updatedBy,
+    dynamic deletedAt,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    ServiceCompany? provider,
+    List<dynamic>? images,
+  }) {
+    return ServiceResponse(
+      id: id ?? this.id,
+      title: title ?? this.title,
+      slug: slug ?? this.slug,
+      description: description ?? this.description,
+      duration: duration ?? this.duration,
+      isVerified: isVerified ?? this.isVerified,
+      providerId: providerId ?? this.providerId,
+      bannerImage: bannerImage ?? this.bannerImage,
+      isBookmarked: isBookmarked ?? this.isBookmarked,
+      location: location ?? this.location,
+      contactNo: contactNo ?? this.contactNo,
+      price: price ?? this.price,
+      currency: currency ?? this.currency,
+      note: note ?? this.note,
+      discountId: discountId ?? this.discountId,
+      subCategoryId: subCategoryId ?? this.subCategoryId,
+      status: status ?? this.status,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
+      deletedAt: deletedAt ?? this.deletedAt,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      provider: provider ?? this.provider,
+      images: images ?? this.images,
+    );
+  }
+
   factory ServiceResponse.fromJson(Map<String, dynamic> json) =>
       _$ServiceResponseFromJson(json);
 

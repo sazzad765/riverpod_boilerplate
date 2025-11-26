@@ -7,6 +7,7 @@ import 'package:service_app/presentation/screen/favorites/widget/favorite_servic
 import 'package:service_app/presentation/screen/favorites/widget/filter_item.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
+import 'package:service_app/presentation/widget/empty_state.dart';
 import 'package:service_app/presentation/widget/loading.dart';
 
 @RoutePage()
@@ -29,8 +30,8 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
     super.initState();
   }
 
-  void removeBookmark(int id) async {
-    await ref.read(bookmarkProvider.notifier).removeBookmark(id);
+  void removeBookmark(int id, bool isService) async {
+    await ref.read(bookmarkProvider.notifier).removeBookmark(id, isService);
   }
 
   @override
@@ -67,7 +68,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                       },
                       icon: Icons.favorite_border_outlined,
                       title: 'Favorite Service',
-                      count: state.serviceBookmarkList.length,
+                      count: state.subCategoryBookmarkList.length,
                       isSelected: _isService,
                     ),
                     SizedBox(width: 16),
@@ -79,7 +80,7 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
                       },
                       icon: Icons.business,
                       title: 'Favorite Companies',
-                      count: state.subCategoryBookmarkList.length,
+                      count: state.serviceBookmarkList.length,
                       isSelected: !_isService,
                     ),
                   ],
@@ -90,28 +91,44 @@ class _FavoritesScreenState extends ConsumerState<FavoritesScreen> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  _isService
-                      ? state.isLoadingService
-                            ? Loading()
-                            : ListView.builder(
-                                itemCount: state.subCategoryBookmarkList.length,
-                                itemBuilder: (context, index) {
-                                  final item =
-                                      state.subCategoryBookmarkList[index];
-                                  return FavoriteServiceCard(
-                                    item: item.bookmarkable,
-                                  );
+                  if (_isService) ...[
+                    state.isLoadingSubCategory
+                        ? Loading()
+                        : state.subCategoryBookmarkList.isEmpty
+                        ? EmptyState()
+                        : ListView.builder(
+                            itemCount: state.subCategoryBookmarkList.length,
+                            itemBuilder: (context, index) {
+                              final item = state.subCategoryBookmarkList[index];
+                              return FavoriteServiceCard(
+                                item: item.bookmarkable,
+                                onRemove: () {
+                                  removeBookmark(item.id!, false);
                                 },
-                              )
-                      : state.isLoadingSubCategory
-                      ? Loading()
-                      : ListView.builder(
-                          itemCount: state.serviceBookmarkList.length,
-                          itemBuilder: (context, index) {
-                            final item = state.serviceBookmarkList[index];
-                            return FavoriteCompanyCard(item: item.bookmarkable);
-                          },
-                        ),
+                              );
+                            },
+                          ),
+                  ],
+
+                  if (!_isService) ...[
+                    state.isLoadingService
+                        ? Loading()
+                        : state.serviceBookmarkList.isEmpty
+                        ? EmptyState()
+                        : ListView.builder(
+                            itemCount: state.serviceBookmarkList.length,
+                            itemBuilder: (context, index) {
+                              final item = state.serviceBookmarkList[index];
+                              return FavoriteCompanyCard(
+                                item: item.bookmarkable,
+                                onRemove: () {
+                                  removeBookmark(item.id!, true);
+                                },
+                              );
+                            },
+                          ),
+                  ],
+
                   if (state.actionLoading) Loading(),
                 ],
               ),

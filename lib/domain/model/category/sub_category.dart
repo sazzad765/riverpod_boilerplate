@@ -48,6 +48,38 @@ class SubCategory {
 
   });
 
+  SubCategory copyWith({
+    int? id,
+    String? name,
+    String? icon,
+    String? color,
+    String? slug,
+    int? categoryId,
+    String? status,
+    int? createdBy,
+    int? updatedBy,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Category? category,
+    int? isBookmarked,
+  }) {
+    return SubCategory(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      icon: icon ?? this.icon,
+      color: color ?? this.color,
+      slug: slug ?? this.slug,
+      categoryId: categoryId ?? this.categoryId,
+      status: status ?? this.status,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      category: category ?? this.category,
+      isBookmarked: isBookmarked ?? this.isBookmarked,
+    );
+  }
+
   factory SubCategory.fromJson(Map<String, dynamic> json) =>
       _$SubCategoryFromJson(json);
 

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:service_app/domain/model/service/service_response.dart';
 import 'package:service_app/gen/assets.gen.dart';
+import 'package:service_app/presentation/screen/favorites/provider/bookmark_notifier.dart';
 import 'package:service_app/presentation/screen/home/provider/home_notifier.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
@@ -13,13 +14,13 @@ import 'package:service_app/presentation/utils/extension/price_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
-class ServiceCompanyItem extends StatelessWidget {
+class ServiceCompanyItem extends ConsumerWidget {
   const ServiceCompanyItem({super.key, required this.item});
 
   final ServiceResponse item;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
     return CustomCard(
@@ -235,7 +236,11 @@ class ServiceCompanyItem extends StatelessWidget {
                       icon: item.isBookmarked == 1
                           ? Icon(Icons.favorite_outlined, color: Colors.red)
                           : Icon(Icons.favorite_border, color: Colors.red),
-                      onPressed: () {},
+                      onPressed: () {
+                        ref
+                            .read(bookmarkProvider.notifier)
+                            .addBookmarkService(item.id ?? 0);
+                      },
                     ),
                   ],
                 ),

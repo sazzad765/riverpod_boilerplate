@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:service_app/l10n/app_localizations.dart';
+import 'package:service_app/presentation/screen/favorites/provider/bookmark_notifier.dart';
 import 'package:service_app/presentation/screen/service_companys/provider/service_notifier.dart';
 import 'package:service_app/presentation/screen/service_companys/provider/service_state.dart';
 import 'package:service_app/presentation/screen/sub_service/widget/sub_category_item.dart';
@@ -249,7 +250,11 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
                 ServiceCompaniesRoute(id: item.id ?? 0, title: item.name ?? ''),
               );
             },
-            onFavoriteTap: () {},
+            onFavoriteTap: () {
+              ref
+                  .read(bookmarkProvider.notifier)
+                  .addBookmarkSubCategory(item.id!);
+            },
           ),
         );
       },

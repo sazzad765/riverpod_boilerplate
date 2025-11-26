@@ -1,15 +1,13 @@
-import 'package:flutter/cupertino.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:service_app/domain/repository/other_repository.dart';
-import 'package:service_app/domain/repository/service_repository.dart';
 import 'package:service_app/injection_container.dart';
 import 'package:service_app/presentation/screen/favorites/provider/bookmark_state.dart';
-import 'package:service_app/presentation/screen/home/provider/home_state.dart';
+import 'package:service_app/presentation/screen/service_companys/provider/service_notifier.dart';
 
 part 'bookmark_notifier.g.dart';
 
-@Riverpod()
+@Riverpod(keepAlive: true)
 class BookmarkNotifier extends _$BookmarkNotifier {
   @override
   BookmarkState build() {
@@ -47,6 +45,9 @@ class BookmarkNotifier extends _$BookmarkNotifier {
     state = state.copyWith(actionLoading: true);
     final repository = getIt.get<OtherRepository>();
     final result = await repository.addBookmark(type: 'service', id: id);
+    if (result.status == true) {
+      ref.read(serviceProvider.notifier).updateServiceFavStatue(id, true);
+    }
 
     state = state.copyWith(actionLoading: false);
 
@@ -58,15 +59,33 @@ class BookmarkNotifier extends _$BookmarkNotifier {
     final repository = getIt.get<OtherRepository>();
     final result = await repository.addBookmark(type: 'subcategory', id: id);
 
+    if (result.status == true) {
+      ref.read(serviceProvider.notifier).updateSubCategoryFavStatue(id, true);
+    }
+
     state = state.copyWith(actionLoading: false);
 
     return result;
   }
 
-  Future<BaseResponse> removeBookmark(int id) async {
+  Future<BaseResponse> removeBookmark(int id, bool isService) async {
     state = state.copyWith(actionLoading: true);
     final repository = getIt.get<OtherRepository>();
     final result = await repository.deleteBookmark(id);
+
+    if (result.status) {
+      if (isService) {
+        final updatedList = state.serviceBookmarkList
+            .where((element) => element.id != id)
+            .toList();
+        state = state.copyWith(serviceBookmarkList: updatedList);
+      } else {
+        final updatedList = state.subCategoryBookmarkList
+            .where((element) => element.id != id)
+            .toList();
+        state = state.copyWith(subCategoryBookmarkList: updatedList);
+      }
+    }
 
     state = state.copyWith(actionLoading: false);
 

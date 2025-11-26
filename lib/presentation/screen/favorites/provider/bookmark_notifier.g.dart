@@ -20,7 +20,7 @@ final class BookmarkNotifierProvider
         argument: null,
         retry: null,
         name: r'bookmarkProvider',
-        isAutoDispose: true,
+        isAutoDispose: false,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
@@ -41,7 +41,7 @@ final class BookmarkNotifierProvider
   }
 }
 
-String _$bookmarkNotifierHash() => r'76ee81883c05430aec7fbdcd17038bf04bf93955';
+String _$bookmarkNotifierHash() => r'304071c4ffb4f34c4cf0a1adbf8deeffd3cb550c';
 
 abstract class _$BookmarkNotifier extends $Notifier<BookmarkState> {
   BookmarkState build();

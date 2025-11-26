@@ -74,4 +74,28 @@ class ServiceNotifier extends _$ServiceNotifier {
   void addService(ServiceResponse service) {
     state = state.copyWith(serviceList: [...state.serviceList, service]);
   }
+
+  void updateServiceFavStatue(int id, bool isFav) {
+    final index = state.serviceList.indexWhere((element) => element.id == id);
+    if (index != -1) {
+      final service = state.serviceList[index];
+      final updatedService = service.copyWith(isBookmarked: isFav ? 1 : 0);
+      final newList = List<ServiceResponse>.from(state.serviceList)
+        ..[index] = updatedService;
+      state = state.copyWith(serviceList: newList);
+    }
+  }
+
+  void updateSubCategoryFavStatue(int id, bool isFav) {
+    final index = state.subCategoryList.indexWhere(
+      (element) => element.id == id,
+    );
+    if (index != -1) {
+      final subCategory = state.subCategoryList[index];
+      final updatedService = subCategory.copyWith(isBookmarked: isFav ? 1 : 0);
+      final newList = List<SubCategory>.from(state.subCategoryList)
+        ..[index] = updatedService;
+      state = state.copyWith(subCategoryList: newList);
+    }
+  }
 }
