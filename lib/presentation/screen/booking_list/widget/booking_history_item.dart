@@ -5,10 +5,16 @@ import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 
 class BookingHistoryItem extends StatelessWidget {
-  const BookingHistoryItem({super.key, required this.item, this.onCancel});
+  const BookingHistoryItem({
+    super.key,
+    required this.item,
+    this.onCancel,
+    this.onAddReview,
+  });
 
   final Booking item;
   final void Function()? onCancel;
+  final void Function()? onAddReview;
 
   @override
   Widget build(BuildContext context) {
@@ -197,6 +203,37 @@ class BookingHistoryItem extends StatelessWidget {
                       'Cancel Booking',
                       style: textTheme.bodyMedium?.copyWith(
                         color: Colors.red.shade700,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 8.0),
+            Divider(color: Colors.grey.shade300),
+          ],
+
+          // if (item.status?.toLowerCase() == 'complete')
+          ...[
+            InkWell(
+              onTap: onAddReview,
+              borderRadius: BorderRadius.circular(4.0),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4.0),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  children: [
+                    Icon(
+                      Icons.rate_review,
+                      color: Colors.green.shade700,
+                      size: 18,
+                    ),
+                    const SizedBox(width: 8.0),
+                    Text(
+                      'Review',
+                      style: textTheme.bodyMedium?.copyWith(
+                        color: Colors.green.shade700,
                         fontWeight: FontWeight.w500,
                       ),
                     ),

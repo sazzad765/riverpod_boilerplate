@@ -43,4 +43,22 @@ class BookingNotifier extends _$BookingNotifier {
     }
     return result;
   }
+
+  Future<BaseResponse> rating({
+    required int id,
+    required double rating,
+    required String comment,
+  }) async {
+    final repository = getIt.get<ServiceRepository>();
+    final result = await repository.rating(
+      id: id,
+      rating: rating,
+      comment: comment,
+    );
+
+    if (result.status && result.data != null) {
+      await getBookingList();
+    }
+    return result;
+  }
 }

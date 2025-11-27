@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:service_app/presentation/screen/booking_list/provider/booking_notifier.dart';
 import 'package:service_app/presentation/screen/booking_list/widget/booking_history_item.dart';
 import 'package:service_app/presentation/screen/booking_list/widget/cancel_confirmation.dart';
+import 'package:service_app/presentation/screen/review/add_review_dialog.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
-import 'package:service_app/presentation/widget/confirmation_dialog.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
 import 'package:service_app/presentation/widget/custom_toast.dart';
 import 'package:service_app/presentation/widget/empty_state.dart';
@@ -64,6 +64,15 @@ class _BookingListScreenState extends ConsumerState<BookingListScreen> {
     );
   }
 
+  void showReview(int id) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AddReviewDialog(id: id);
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(bookingProvider);
@@ -102,6 +111,7 @@ class _BookingListScreenState extends ConsumerState<BookingListScreen> {
                   onCancel: () {
                     showCancelConfirmation(item.id ?? 0);
                   },
+                  onAddReview: () => showReview(item.id ?? 0),
                 );
               },
             );

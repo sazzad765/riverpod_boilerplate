@@ -127,12 +127,20 @@ class CustomToast {
   }
 
   static void _showToast(Widget widget) {
+    if (_fToast.context == null) return;
     _fToast.showToast(
       child: widget,
-      gravity: ToastGravity.BOTTOM,
-      toastDuration: const Duration(seconds: 2),
+      gravity: ToastGravity.SNACKBAR,
+      toastDuration: const Duration(seconds: 3),
       positionedToastBuilder: (context, child, gravity) {
-        return Positioned(bottom: 32, left: 16, right: 16, child: child);
+        final keyboardHeight = MediaQuery.of(context).viewInsets.bottom;
+        double safeBottom = keyboardHeight > 0 ? keyboardHeight + 16 : 32;
+        return Positioned(
+          bottom: safeBottom,
+          left: 16,
+          right: 16,
+          child: child,
+        );
       },
     );
   }

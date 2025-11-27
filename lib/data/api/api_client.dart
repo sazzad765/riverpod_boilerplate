@@ -1,9 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:retrofit/error_logger.dart';
+import 'package:retrofit/http.dart';
 import 'package:service_app/domain/model/auth/login_response.dart';
 import 'package:service_app/domain/model/auth/user_response.dart';
 import 'package:service_app/domain/model/base_response.dart';
-import 'package:retrofit/error_logger.dart';
-import 'package:retrofit/http.dart';
 import 'package:service_app/domain/model/booking/booking.dart';
 import 'package:service_app/domain/model/booking/booking_req.dart';
 import 'package:service_app/domain/model/bookmark/bookmark_response.dart';

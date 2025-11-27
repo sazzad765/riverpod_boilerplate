@@ -1,5 +1,9 @@
+import 'dart:developer';
+
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/enum/otp_type.dart';
@@ -11,7 +15,6 @@ import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_toast.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class LoginCard extends StatefulWidget {
   const LoginCard({super.key});
@@ -21,10 +24,13 @@ class LoginCard extends StatefulWidget {
 }
 
 class _LoginCardState extends State<LoginCard> {
+  final clientId =
+      "1096695961262-magb43e7r1gjj1jpievi629h9jsb65jv.apps.googleusercontent.com";
   final _formKey = GlobalKey<FormState>();
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   Future<BaseResponse>? _future;
+  final GoogleSignIn signIn = GoogleSignIn.instance;
 
   Future<void> login(AuthNotifier provider) async {
     FocusManager.instance.primaryFocus?.unfocus();
@@ -49,6 +55,19 @@ class _LoginCardState extends State<LoginCard> {
         );
       }
     }
+  }
+
+  void signInWithGoogle() async {
+    await signIn.initialize(serverClientId: clientId);
+    final auth = await signIn
+        .authenticate()
+        .then((value) {
+          CustomToast.success(msg: value.email);
+        })
+        .onError((error, stackTrace) {
+          log(error.toString());
+          CustomToast.error(msg: error.toString());
+        });
   }
 
   @override
@@ -80,7 +99,7 @@ class _LoginCardState extends State<LoginCard> {
                 ),
               ),
               const SizedBox(height: 20),
-              GoogleLoginButton(),
+              GoogleLoginButton(onPressed: signInWithGoogle),
               const SizedBox(height: 20),
               Row(
                 children: [
