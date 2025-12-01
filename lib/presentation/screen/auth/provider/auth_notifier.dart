@@ -63,9 +63,19 @@ class AuthNotifier extends _$AuthNotifier {
   }
 
   Future<BaseResponse> loginWithGoogle({
-    required String userName,
-    required String password,
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String googleId,
+    String? identificationNumber,
   }) async {
-    return BaseResponse();
+    final useCase = getIt.get<AuthRepository>();
+    final result = await useCase.googleSignIn(
+      firstName: firstName,
+      lastName: lastName,
+      email: email,
+      googleId: googleId,
+    );
+    return result;
   }
 }

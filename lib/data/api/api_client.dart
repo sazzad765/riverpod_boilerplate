@@ -31,6 +31,9 @@ abstract class ApiClient {
   @POST("signup")
   Future<BaseResponse<LoginResponse>> signup(@Body() Map<String, dynamic> map);
 
+  @POST("auth/google/signin")
+  Future<BaseResponse<dynamic>> googleSignIn(@Body() Map<String, dynamic> map);
+
   @GET("profile")
   Future<BaseResponse<UserResponse>> getProfile();
 
