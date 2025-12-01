@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:service_app/domain/model/booking/booking.dart';
 import 'package:service_app/presentation/utils/extension/date_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
@@ -45,6 +47,7 @@ class BookingHistoryItem extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: switch (item.status?.toLowerCase()) {
                     'approved' => Colors.green.shade100,
+                    'completed' => Colors.green.shade100,
                     'rejected' => Colors.red.shade100,
                     'cancelled' => Colors.red.shade100,
                     _ => Colors.orange.shade100,
@@ -56,12 +59,14 @@ class BookingHistoryItem extends StatelessWidget {
                     Icon(
                       switch (item.status?.toLowerCase()) {
                         'approved' => Icons.check_circle_outline,
+                        'completed' => Icons.check_circle_outline,
                         'rejected' => Icons.cancel_outlined,
                         'cancelled' => Icons.cancel_outlined,
                         _ => Icons.access_time,
                       },
                       color: switch (item.status?.toLowerCase()) {
                         'approved' => Colors.green.shade700,
+                        'completed' => Colors.green.shade700,
                         'rejected' => Colors.red.shade700,
                         'cancelled' => Colors.red.shade700,
                         _ => Colors.orange.shade700,
@@ -74,6 +79,7 @@ class BookingHistoryItem extends StatelessWidget {
                       style: textTheme.bodySmall?.copyWith(
                         color: switch (item.status?.toLowerCase()) {
                           'approved' => Colors.green.shade700,
+                          'completed' => Colors.green.shade700,
                           'rejected' => Colors.red.shade700,
                           'cancelled' => Colors.red.shade700,
                           _ => Colors.orange.shade700,
@@ -214,33 +220,72 @@ class BookingHistoryItem extends StatelessWidget {
             Divider(color: Colors.grey.shade300),
           ],
 
-          // if (item.status?.toLowerCase() == 'complete')
-          ...[
-            InkWell(
-              onTap: onAddReview,
-              borderRadius: BorderRadius.circular(4.0),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 4.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    Icon(
-                      Icons.rate_review,
+          if (item.status?.toLowerCase() == 'completed') ...[
+            if (item.rating != null) ...[
+              Row(
+                children: [
+                  Text(
+                    'Rating: ',
+                    style: textTheme.bodyMedium?.copyWith(
                       color: Colors.green.shade700,
-                      size: 18,
+                      fontWeight: FontWeight.w500,
                     ),
-                    const SizedBox(width: 8.0),
-                    Text(
-                      'Review',
-                      style: textTheme.bodyMedium?.copyWith(
-                        color: Colors.green.shade700,
-                        fontWeight: FontWeight.w500,
+                  ),
+                  RatingBar(
+                    initialRating:
+                        double.tryParse(item.rating?.rating ?? '') ?? 0.0,
+                    itemSize: 14,
+                    allowHalfRating: true,
+                    itemPadding: EdgeInsetsGeometry.all(1),
+                    ratingWidget: RatingWidget(
+                      full: Icon(
+                        FontAwesomeIcons.solidStar,
+                        color: Colors.amber,
                       ),
+                      half: Icon(
+                        FontAwesomeIcons.solidStarHalfStroke,
+                        color: Colors.amber,
+                      ),
+                      empty: Icon(FontAwesomeIcons.star, color: Colors.amber),
                     ),
-                  ],
+                    onRatingUpdate: (value) {},
+                  ),
+                ],
+              ),
+              Text(
+                '${item.rating?.comment}',
+                style: textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w500,
                 ),
               ),
-            ),
+            ],
+
+            if (item.rating == null)
+              InkWell(
+                onTap: onAddReview,
+                borderRadius: BorderRadius.circular(4.0),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4.0),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.rate_review,
+                        color: Colors.green.shade700,
+                        size: 18,
+                      ),
+                      const SizedBox(width: 8.0),
+                      Text(
+                        'Write Review',
+                        style: textTheme.bodyMedium?.copyWith(
+                          color: Colors.green.shade700,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             const SizedBox(height: 8.0),
             Divider(color: Colors.grey.shade300),
           ],

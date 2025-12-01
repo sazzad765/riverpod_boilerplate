@@ -43,6 +43,9 @@ Booking _$BookingFromJson(Map<String, dynamic> json) => Booking(
   customer: json['customer'] == null
       ? null
       : Customer.fromJson(json['customer'] as Map<String, dynamic>),
+  rating: json['rating'] == null
+      ? null
+      : Rating.fromJson(json['rating'] as Map<String, dynamic>),
 );
 
 Map<String, dynamic> _$BookingToJson(Booking instance) => <String, dynamic>{
@@ -68,6 +71,7 @@ Map<String, dynamic> _$BookingToJson(Booking instance) => <String, dynamic>{
   'provider': instance.provider,
   'sub_category': instance.subCategory,
   'customer': instance.customer,
+  'rating': instance.rating,
 };
 
 Customer _$CustomerFromJson(Map<String, dynamic> json) => Customer(

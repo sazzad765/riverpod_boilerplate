@@ -86,7 +86,7 @@ class _LoginCardState extends State<LoginCard> {
         googleId: value.id,
       );
     });
-    final result = await _future;
+    final result = await _futureGoogle;
     if (!mounted) return;
 
     if (result?.status == true) {
