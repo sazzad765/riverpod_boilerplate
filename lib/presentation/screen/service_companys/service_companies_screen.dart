@@ -2,6 +2,7 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/service_companys/provider/service_notifier.dart';
 import 'package:service_app/presentation/screen/service_companys/widget/service_company_item.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
@@ -9,7 +10,6 @@ import 'package:service_app/presentation/widget/custom_app_bar.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 import 'package:service_app/presentation/widget/empty_state.dart';
 import 'package:service_app/presentation/widget/loading.dart';
-import '';
 
 @RoutePage()
 class ServiceCompaniesScreen extends ConsumerStatefulWidget {
@@ -77,75 +77,79 @@ class _ServiceCompaniesScreenState
     final textTheme = Theme.of(context).textTheme;
     final provider = ref.watch(serviceProvider);
     final companies = provider.serviceList;
+    final lang = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: CustomAppBar(title: widget.title),
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: AppColors.appGradient,
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Scaffold(
+        appBar: CustomAppBar(title: widget.title),
+        body: Container(
+          height: double.infinity,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: AppColors.appGradient,
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
           ),
-        ),
-        child: FutureBuilder(
-          future: _future,
-          builder: (context, asyncSnapshot) {
-            if (asyncSnapshot.connectionState == ConnectionState.waiting) {
-              return Loading();
-            }
-            if (companies.isEmpty) {
-              return EmptyState(title: 'No company available!');
-            }
-            return Column(
-              children: [
-                AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 300),
-                  transitionBuilder:
-                      (Widget child, Animation<double> animation) {
-                        return SizeTransition(
-                          axisAlignment: -1.0,
-                          // Ensures it animates from/to the top
-                          sizeFactor: animation,
-                          child: child,
-                        );
-                      },
-                  child: _isSearchCardVisible
-                      ? SizedBox(
-                          width: double.infinity,
-                          child: CustomCard(
-                            backgroundColor: AppColors.primary.withValues(
-                              alpha: .07,
-                            ),
-                            margin: EdgeInsets.all(16),
-                            padding: EdgeInsets.all(16),
-                            child: Text(
-                              '${companies.length} Companies available',
-                              textAlign: TextAlign.center,
-                              style: textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.bold,
+          child: FutureBuilder(
+            future: _future,
+            builder: (context, asyncSnapshot) {
+              if (asyncSnapshot.connectionState == ConnectionState.waiting) {
+                return Loading();
+              }
+              if (companies.isEmpty) {
+                return EmptyState(title: lang.noCompanyAvailable);
+              }
+              return Column(
+                children: [
+                  AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 300),
+                    transitionBuilder:
+                        (Widget child, Animation<double> animation) {
+                          return SizeTransition(
+                            axisAlignment: -1.0,
+                            // Ensures it animates from/to the top
+                            sizeFactor: animation,
+                            child: child,
+                          );
+                        },
+                    child: _isSearchCardVisible
+                        ? SizedBox(
+                            width: double.infinity,
+                            child: CustomCard(
+                              backgroundColor: AppColors.primary.withValues(
+                                alpha: .07,
+                              ),
+                              margin: EdgeInsets.all(16),
+                              padding: EdgeInsets.all(16),
+                              child: Text(
+                                '${companies.length} ${lang.companiesAvailable}',
+                                textAlign: TextAlign.center,
+                                style: textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
                               ),
                             ),
-                          ),
-                        )
-                      : const SizedBox(key: ValueKey('searchCardHidden')),
-                ),
-
-                Expanded(
-                  child: ListView.builder(
-                    controller: _scrollController,
-                    padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
-                    itemCount: companies.length,
-                    itemBuilder: (context, index) {
-                      final item = companies[index];
-                      return ServiceCompanyItem(item: item);
-                    },
+                          )
+                        : const SizedBox(key: ValueKey('searchCardHidden')),
                   ),
-                ),
-              ],
-            );
-          },
+
+                  Expanded(
+                    child: ListView.builder(
+                      controller: _scrollController,
+                      padding: EdgeInsets.fromLTRB(16, 0, 16, 16),
+                      itemCount: companies.length,
+                      itemBuilder: (context, index) {
+                        final item = companies[index];
+                        return ServiceCompanyItem(item: item);
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

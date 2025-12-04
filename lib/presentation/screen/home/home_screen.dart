@@ -2,8 +2,8 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:service_app/domain/model/other/promotion.dart';
 import 'package:service_app/gen/assets.gen.dart';
+import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/home/provider/home_notifier.dart';
 import 'package:service_app/presentation/screen/home/widget/offer_card.dart';
 import 'package:service_app/presentation/screen/home/widget/service_category_card.dart';
@@ -12,8 +12,8 @@ import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/color_extension.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
-import 'package:service_app/presentation/widget/custom_card.dart';
 import 'package:service_app/presentation/widget/count_card.dart';
+import 'package:service_app/presentation/widget/custom_card.dart';
 import 'package:service_app/presentation/widget/loading.dart';
 
 @RoutePage()
@@ -44,6 +44,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final theme = context.theme;
     final profileState = ref.watch(profileProvider);
     final homeState = ref.watch(homeProvider);
+    final lang = AppLocalizations.of(context)!;
 
     return Scaffold(
       body: Container(
@@ -85,7 +86,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            'Welcome ${profileState.profile?.firstName ?? ''}',
+                            '${lang.welcome} ${profileState.profile?.firstName ?? ''}',
                             style: theme.textTheme.headlineSmall?.copyWith(
                               color: AppColors.primary,
                               fontWeight: FontWeight.w700,
@@ -104,7 +105,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     ?.toString() ??
                                 '',
                             iconData: Icons.calendar_today_outlined,
-                            text: "Total Booking",
+                            text: lang.totalBooking,
                             gradient: LinearGradient(
                               colors: AppColors.gradientPrimary,
                             ),
@@ -116,7 +117,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                     ?.toString() ??
                                 '',
                             iconData: Icons.check_circle_outline,
-                            text: "Confirm Bookings",
+                            text: lang.confirmBooking,
                             gradient: LinearGradient(
                               colors: AppColors.gradientSecondary,
                             ),
@@ -150,7 +151,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  'Service Categories',
+                                  lang.serviceCategory,
                                   style: theme.textTheme.titleMedium?.copyWith(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 20,
@@ -160,7 +161,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                             ),
                             SizedBox(height: 4),
                             Text(
-                              'Choose the appropriate category to view available services',
+                              lang.serviceCategorySubTitle,
                               style: theme.textTheme.bodyMedium?.copyWith(
                                 color: Colors.black54,
                               ),

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:service_app/domain/model/service/service_response.dart';
+import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/favorites/provider/bookmark_notifier.dart';
 import 'package:service_app/presentation/screen/home/provider/home_notifier.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
@@ -20,6 +21,8 @@ class ServiceCompanyItem extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
+    final lang = AppLocalizations.of(context)!;
+
     return CustomCard(
       padding: EdgeInsets.all(16),
       margin: EdgeInsets.only(bottom: 16),
@@ -84,7 +87,7 @@ class ServiceCompanyItem extends ConsumerWidget {
                       ),
                     SizedBox(width: 4),
                     Text(
-                      item.isVerified == 1 ? 'Verified' : '',
+                      item.isVerified == 1 ? lang.verified : '',
                       style: textTheme.bodyMedium?.copyWith(
                         color: Colors.green,
                         fontWeight: FontWeight.w600,
@@ -200,7 +203,7 @@ class ServiceCompanyItem extends ConsumerWidget {
                             child: Align(
                               alignment: Alignment.center,
                               child: Text(
-                                'View Details',
+                                lang.viewDetails,
                                 style: textTheme.labelLarge?.copyWith(
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
@@ -224,7 +227,7 @@ class ServiceCompanyItem extends ConsumerWidget {
                               borderRadius: BorderRadius.circular(8),
                             ),
                           ),
-                          child: Text('Book Now'),
+                          child: Text(lang.bookNow),
                         ),
                       ),
                       SizedBox(width: 8),

@@ -1,6 +1,7 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:service_app/domain/model/booking/booking.dart';
+import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 
@@ -13,6 +14,8 @@ class BookingSuccessScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final lang = AppLocalizations.of(context)!;
+
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Container(
@@ -36,7 +39,7 @@ class BookingSuccessScreen extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'Booking Successful!',
+              lang.bookingSuccessful,
               style: textTheme.headlineSmall?.copyWith(
                 color: Colors.white,
                 fontWeight: FontWeight.bold,
@@ -44,7 +47,12 @@ class BookingSuccessScreen extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Text(
-              'Your appointment has been confirmed.\nYou will receive a confirmation shortly.',
+              lang.yourAppointmentHasBeenConfirmed,
+              textAlign: TextAlign.center,
+              style: textTheme.bodyLarge?.copyWith(color: Colors.white70),
+            ),
+            Text(
+              lang.youWillReceiveAConfirmationShortly,
               textAlign: TextAlign.center,
               style: textTheme.bodyLarge?.copyWith(color: Colors.white70),
             ),
@@ -68,7 +76,7 @@ class BookingSuccessScreen extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'Done',
+                lang.done,
                 style: textTheme.labelLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                 ),

@@ -184,6 +184,342 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Don\'t have an account? Register'**
   String get registerButtonText;
+
+  /// No description provided for @changeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Language'**
+  String get changeLanguage;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @viewFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'View Favorites'**
+  String get viewFavorites;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @changeApplicationLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change application language'**
+  String get changeApplicationLanguage;
+
+  /// No description provided for @aboutUs.
+  ///
+  /// In en, this message translates to:
+  /// **'About Us'**
+  String get aboutUs;
+
+  /// No description provided for @learnMoreAboutTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn more about the app'**
+  String get learnMoreAboutTheApp;
+
+  /// No description provided for @contactUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Us'**
+  String get contactUs;
+
+  /// No description provided for @getInTouchWithSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Get in touch with support'**
+  String get getInTouchWithSupport;
+
+  /// No description provided for @appPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'App Policy'**
+  String get appPolicy;
+
+  /// No description provided for @readOurTermsAndConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Read our terms and conditions'**
+  String get readOurTermsAndConditions;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @otp.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP'**
+  String get otp;
+
+  /// No description provided for @verifyOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify OTP'**
+  String get verifyOTP;
+
+  /// No description provided for @bookNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Now'**
+  String get bookNow;
+
+  /// No description provided for @viewDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'View Details'**
+  String get viewDetails;
+
+  /// No description provided for @verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get verified;
+
+  /// No description provided for @submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// No description provided for @resendOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend OTP'**
+  String get resendOTP;
+
+  /// No description provided for @services.
+  ///
+  /// In en, this message translates to:
+  /// **'Services'**
+  String get services;
+
+  /// No description provided for @selectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Date'**
+  String get selectDate;
+
+  /// No description provided for @selectTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Time'**
+  String get selectTime;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// No description provided for @bookAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Appointment'**
+  String get bookAppointment;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking'**
+  String get booking;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcome;
+
+  /// No description provided for @totalBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Booking'**
+  String get totalBooking;
+
+  /// No description provided for @confirmBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Booking'**
+  String get confirmBooking;
+
+  /// No description provided for @claimOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Claim Offer'**
+  String get claimOffer;
+
+  /// No description provided for @viewCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'View Category'**
+  String get viewCategory;
+
+  /// No description provided for @viewSubService.
+  ///
+  /// In en, this message translates to:
+  /// **'View Sub Service'**
+  String get viewSubService;
+
+  /// No description provided for @serviceCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Service Category'**
+  String get serviceCategory;
+
+  /// No description provided for @serviceCategorySubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the appropriate category to view available services'**
+  String get serviceCategorySubTitle;
+
+  /// No description provided for @availableServices.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Services'**
+  String get availableServices;
+
+  /// No description provided for @tabToViewAvailableCompanies.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to view available companies'**
+  String get tabToViewAvailableCompanies;
+
+  /// No description provided for @searchService.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Service'**
+  String get searchService;
+
+  /// No description provided for @companiesAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Companies Available'**
+  String get companiesAvailable;
+
+  /// No description provided for @noCompanyAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No company available'**
+  String get noCompanyAvailable;
+
+  /// No description provided for @companyDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Company Details'**
+  String get companyDetails;
+
+  /// No description provided for @callNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Call Now'**
+  String get callNow;
+
+  /// No description provided for @additionalNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional Notes'**
+  String get additionalNotes;
+
+  /// No description provided for @additionalNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Any additional details you want to add...'**
+  String get additionalNoteHint;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optional;
+
+  /// No description provided for @bookingSuccessful.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking Successful'**
+  String get bookingSuccessful;
+
+  /// No description provided for @yourAppointmentHasBeenConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointment has been confirmed.'**
+  String get yourAppointmentHasBeenConfirmed;
+
+  /// No description provided for @youWillReceiveAConfirmationShortly.
+  ///
+  /// In en, this message translates to:
+  /// **'You will receive a confirmation shortly.'**
+  String get youWillReceiveAConfirmationShortly;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @noBookingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Booking Found'**
+  String get noBookingFound;
+
+  /// No description provided for @noBookingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t made any bookings yet'**
+  String get noBookingSub;
+
+  /// No description provided for @cancelBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Booking'**
+  String get cancelBooking;
+
+  /// No description provided for @rating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating:'**
+  String get rating;
+
+  /// No description provided for @writeReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Write Review'**
+  String get writeReview;
+
+  /// No description provided for @addReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Review'**
+  String get addReview;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

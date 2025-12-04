@@ -4,6 +4,7 @@ import 'package:service_app/domain/repository/auth_repository.dart';
 import 'package:service_app/domain/share_pref/shared_pref.dart';
 import 'package:service_app/injection_container.dart';
 import 'package:service_app/presentation/screen/auth/provider/auth_state.dart';
+import 'package:service_app/presentation/screen/profile/provider/profile_notifier.dart';
 
 part 'auth_notifier.g.dart';
 
@@ -40,7 +41,7 @@ class AuthNotifier extends _$AuthNotifier {
   }) async {
     final useCase = getIt.get<AuthRepository>();
     final result = await useCase.otpVerification(otp: code, email: email);
-    await checkLogin();
+    await ref.read(profileProvider.notifier).getProfile();
     return result;
   }
 

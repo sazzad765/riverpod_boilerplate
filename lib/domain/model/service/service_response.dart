@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:service_app/domain/model/booking/rating.dart';
 
 part 'service_response.g.dart';
 
@@ -30,6 +31,10 @@ class ServiceResponse {
   final String? price;
   @JsonKey(name: "currency")
   final String? currency;
+  @JsonKey(name: "ratings_count")
+  final int? ratingsCount;
+  @JsonKey(name: "avg_rating")
+  final String? avgRating;
   @JsonKey(name: "note")
   final String? note;
   @JsonKey(name: "discount_id")
@@ -52,6 +57,8 @@ class ServiceResponse {
   final ServiceCompany? provider;
   @JsonKey(name: "images")
   final List<dynamic>? images;
+  @JsonKey(name: "ratings")
+  final List<Rating>? ratings;
 
   ServiceResponse({
     this.id,
@@ -78,6 +85,9 @@ class ServiceResponse {
     this.provider,
     this.images,
     this.isBookmarked,
+    this.ratingsCount,
+    this.avgRating,
+    this.ratings,
   });
 
   ServiceResponse copyWith({
@@ -105,6 +115,9 @@ class ServiceResponse {
     DateTime? updatedAt,
     ServiceCompany? provider,
     List<dynamic>? images,
+    int? ratingsCount,
+    String? avgRating,
+    List<Rating>? ratings,
   }) {
     return ServiceResponse(
       id: id ?? this.id,
@@ -131,6 +144,9 @@ class ServiceResponse {
       updatedAt: updatedAt ?? this.updatedAt,
       provider: provider ?? this.provider,
       images: images ?? this.images,
+      ratingsCount: ratingsCount ?? this.ratingsCount,
+      avgRating: avgRating ?? this.avgRating,
+      ratings: ratings ?? this.ratings,
     );
   }
 

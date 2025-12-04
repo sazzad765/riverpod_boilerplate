@@ -12,6 +12,7 @@ import 'package:service_app/presentation/utils/extension/color_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_app_bar.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
+import 'package:service_app/presentation/widget/empty_state.dart';
 import 'package:service_app/presentation/widget/loading.dart';
 
 @RoutePage()
@@ -94,70 +95,73 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
     final lang = AppLocalizations.of(context)!;
     final state = ref.watch(serviceProvider);
 
-    return Scaffold(
-      appBar: CustomAppBar(title: lang.service),
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: AppColors.appGradient,
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
-        ),
-        padding: const EdgeInsets.fromLTRB(16.0, 0, 16.0, 16.0),
-        child: Column(
-          children: [
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 300),
-              transitionBuilder: (Widget child, Animation<double> animation) {
-                return SizeTransition(
-                  axisAlignment: -1.0, // Ensures it animates from/to the top
-                  sizeFactor: animation,
-                  child: child,
-                );
-              },
-              child: _isSearchCardVisible
-                  ? Padding(
-                      // Add padding here to be consistent with body padding
-                      padding: const EdgeInsets.only(top: 16.0),
-                      child: searchCard(theme),
-                    )
-                  : const SizedBox(key: ValueKey('searchCardHidden')),
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Scaffold(
+        appBar: CustomAppBar(title: lang.service),
+        body: Container(
+          height: double.infinity,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: AppColors.appGradient,
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
             ),
-            const SizedBox(height: 20),
-            Expanded(
-              child: CustomCard(
-                backgroundColor: Colors.white,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Text(
-                        'Available Services',
-                        style: theme.textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.bold,
+          ),
+          padding: const EdgeInsets.fromLTRB(16.0, 0, 16.0, 16.0),
+          child: Column(
+            children: [
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 300),
+                transitionBuilder: (Widget child, Animation<double> animation) {
+                  return SizeTransition(
+                    axisAlignment: -1.0, // Ensures it animates from/to the top
+                    sizeFactor: animation,
+                    child: child,
+                  );
+                },
+                child: _isSearchCardVisible
+                    ? Padding(
+                        // Add padding here to be consistent with body padding
+                        padding: const EdgeInsets.only(top: 16.0),
+                        child: searchCard(theme, lang),
+                      )
+                    : const SizedBox(key: ValueKey('searchCardHidden')),
+              ),
+              const SizedBox(height: 20),
+              Expanded(
+                child: CustomCard(
+                  backgroundColor: Colors.white,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(16.0),
+                        child: Text(
+                          lang.availableServices,
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: RefreshIndicator(
-                        onRefresh: _onRefresh,
-                        child: _buildBody(state),
+                      Expanded(
+                        child: RefreshIndicator(
+                          onRefresh: _onRefresh,
+                          child: _buildBody(state, lang),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
   }
 
-  Widget searchCard(ThemeData theme) => Card(
+  Widget searchCard(ThemeData theme, AppLocalizations lang) => Card(
     key: const ValueKey('searchCardVisible'), // Key for AnimatedSwitcher
     elevation: 3.0,
     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.0)),
@@ -174,7 +178,7 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
               ),
               const SizedBox(width: 10),
               Text(
-                'Search Service',
+                lang.searchService,
                 style: theme.textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w600,
                   color: theme.colorScheme.onSurfaceVariant,
@@ -211,13 +215,13 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
     ),
   );
 
-  Widget _buildBody(ServiceState state) {
+  Widget _buildBody(ServiceState state, AppLocalizations lang) {
     if (state.subCategoryList.isEmpty && state.isSubCategoryLoading) {
       return const Center(child: Loading());
     }
 
     if (state.subCategoryList.isEmpty) {
-      return const Center(child: Text('No services found.'));
+      return EmptyState();
     }
 
     if (state.errorMessage != null && !state.isSubCategoryLoading) {
@@ -242,7 +246,7 @@ class _SubServiceScreenState extends ConsumerState<SubServiceScreen> {
           child: SubCategoryItem(
             iconData: item.icon ?? '',
             title: item.name ?? '',
-            description: 'Tap to view available companies',
+            description: lang.tabToViewAvailableCompanies,
             isFavorite: item.isBookmarked == 1,
             backgroundColor: item.color?.hexToColor ?? AppColors.primary,
             onTap: () {

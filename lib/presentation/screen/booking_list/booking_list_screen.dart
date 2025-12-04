@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/booking_list/provider/booking_notifier.dart';
 import 'package:service_app/presentation/screen/booking_list/widget/booking_history_item.dart';
 import 'package:service_app/presentation/screen/booking_list/widget/cancel_confirmation.dart';
@@ -76,46 +77,50 @@ class _BookingListScreenState extends ConsumerState<BookingListScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(bookingProvider);
+    final lang = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: CustomAppBar(title: 'Booking'),
-      body: Container(
-        height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: AppColors.appGradient,
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Scaffold(
+        appBar: CustomAppBar(title: lang.booking),
+        body: Container(
+          height: double.infinity,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: AppColors.appGradient,
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+            ),
           ),
-        ),
-        child: FutureBuilder(
-          future: _future,
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Loading();
-            }
+          child: FutureBuilder(
+            future: _future,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return Loading();
+              }
 
-            if (state.bookings.isEmpty) {
-              return EmptyState(
-                title: 'No Booking Found',
-                desc: "You haven't made any bookings yet",
-              );
-            }
-            return ListView.builder(
-              padding: EdgeInsets.all(16),
-              itemCount: state.bookings.length,
-              itemBuilder: (context, index) {
-                final item = state.bookings[index];
-                return BookingHistoryItem(
-                  item: item,
-                  onCancel: () {
-                    showCancelConfirmation(item.id ?? 0);
-                  },
-                  onAddReview: () => showReview(item.id ?? 0),
+              if (state.bookings.isEmpty) {
+                return EmptyState(
+                  title: lang.noBookingFound,
+                  desc: lang.noBookingSub,
                 );
-              },
-            );
-          },
+              }
+              return ListView.builder(
+                padding: EdgeInsets.all(16),
+                itemCount: state.bookings.length,
+                itemBuilder: (context, index) {
+                  final item = state.bookings[index];
+                  return BookingHistoryItem(
+                    item: item,
+                    onCancel: () {
+                      showCancelConfirmation(item.id ?? 0);
+                    },
+                    onAddReview: () => showReview(item.id ?? 0),
+                  );
+                },
+              );
+            },
+          ),
         ),
       ),
     );

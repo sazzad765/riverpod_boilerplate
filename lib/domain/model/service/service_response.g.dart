@@ -38,6 +38,11 @@ ServiceResponse _$ServiceResponseFromJson(Map<String, dynamic> json) =>
           : ServiceCompany.fromJson(json['provider'] as Map<String, dynamic>),
       images: json['images'] as List<dynamic>?,
       isBookmarked: (json['is_bookmarked'] as num?)?.toInt(),
+      ratingsCount: (json['ratings_count'] as num?)?.toInt(),
+      avgRating: json['avg_rating'] as String?,
+      ratings: (json['ratings'] as List<dynamic>?)
+          ?.map((e) => Rating.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$ServiceResponseToJson(ServiceResponse instance) =>
@@ -55,6 +60,8 @@ Map<String, dynamic> _$ServiceResponseToJson(ServiceResponse instance) =>
       'contact_no': instance.contactNo,
       'price': instance.price,
       'currency': instance.currency,
+      'ratings_count': instance.ratingsCount,
+      'avg_rating': instance.avgRating,
       'note': instance.note,
       'discount_id': instance.discountId,
       'sub_category_id': instance.subCategoryId,
@@ -66,6 +73,7 @@ Map<String, dynamic> _$ServiceResponseToJson(ServiceResponse instance) =>
       'updated_at': instance.updatedAt?.toIso8601String(),
       'provider': instance.provider,
       'images': instance.images,
+      'ratings': instance.ratings,
     };
 
 ServiceCompany _$ServiceCompanyFromJson(Map<String, dynamic> json) =>

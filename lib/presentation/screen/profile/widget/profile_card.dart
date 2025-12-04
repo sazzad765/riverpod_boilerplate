@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/home/provider/home_notifier.dart';
 import 'package:service_app/presentation/screen/profile/provider/profile_notifier.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
@@ -11,6 +12,8 @@ class ProfileCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final lang = AppLocalizations.of(context)!;
+
     return CustomCard(
       elevation: 0,
       padding: EdgeInsets.symmetric(vertical: 24, horizontal: 16),
@@ -33,7 +36,7 @@ class ProfileCard extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                '${profileState.profile?.firstName} ${profileState.profile?.lastName}',
+                '${profileState.profile?.firstName} ${profileState.profile?.lastName ?? ''}',
                 style: theme.textTheme.titleLarge?.copyWith(
                   fontWeight: FontWeight.bold,
                   fontSize: 18,
@@ -52,7 +55,7 @@ class ProfileCard extends StatelessWidget {
                           color: Colors.blueAccent,
                         ),
                       ),
-                      Text('Bookings', style: theme.textTheme.labelMedium),
+                      Text(lang.booking, style: theme.textTheme.labelMedium),
                     ],
                   ),
                   const SizedBox(width: 24),
@@ -65,7 +68,7 @@ class ProfileCard extends StatelessWidget {
                           color: AppColors.deepPurple,
                         ),
                       ),
-                      Text('Favorites', style: theme.textTheme.labelMedium),
+                      Text(lang.favorites, style: theme.textTheme.labelMedium),
                     ],
                   ),
                 ],

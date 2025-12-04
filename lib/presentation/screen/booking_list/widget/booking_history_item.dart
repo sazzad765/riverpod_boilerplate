@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:service_app/domain/model/booking/booking.dart';
+import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/utils/extension/date_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
@@ -22,6 +23,7 @@ class BookingHistoryItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final textTheme = theme.textTheme;
+    final lang = AppLocalizations.of(context)!;
 
     return CustomCard(
       padding: const EdgeInsets.all(16.0),
@@ -93,7 +95,7 @@ class BookingHistoryItem extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8.0),
-          Text('${item.service?.title} (3 Rooms)', style: textTheme.bodyMedium),
+          Text('${item.service?.title}', style: textTheme.bodyMedium),
           const SizedBox(height: 12.0),
           Row(
             children: [
@@ -206,7 +208,7 @@ class BookingHistoryItem extends StatelessWidget {
                     ),
                     const SizedBox(width: 8.0),
                     Text(
-                      'Cancel Booking',
+                      lang.cancelBooking,
                       style: textTheme.bodyMedium?.copyWith(
                         color: Colors.red.shade700,
                         fontWeight: FontWeight.w500,
@@ -225,7 +227,7 @@ class BookingHistoryItem extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Rating: ',
+                    '${lang.rating} ',
                     style: textTheme.bodyMedium?.copyWith(
                       color: Colors.green.shade700,
                       fontWeight: FontWeight.w500,
@@ -276,7 +278,7 @@ class BookingHistoryItem extends StatelessWidget {
                       ),
                       const SizedBox(width: 8.0),
                       Text(
-                        'Write Review',
+                        lang.writeReview,
                         style: textTheme.bodyMedium?.copyWith(
                           color: Colors.green.shade700,
                           fontWeight: FontWeight.w500,
