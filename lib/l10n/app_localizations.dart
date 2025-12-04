@@ -518,8 +518,38 @@ abstract class AppLocalizations {
   /// No description provided for @addReview.
   ///
   /// In en, this message translates to:
-  /// **'Add Review'**
+  /// **'Add a Review'**
   String get addReview;
+
+  /// No description provided for @whatIsYouRate.
+  ///
+  /// In en, this message translates to:
+  /// **'What is you rate?'**
+  String get whatIsYouRate;
+
+  /// No description provided for @reviewComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Please share your opinion about the service'**
+  String get reviewComment;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @cancelBookingConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to cancel this booking?'**
+  String get cancelBookingConfirmation;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

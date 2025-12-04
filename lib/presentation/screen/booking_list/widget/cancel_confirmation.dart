@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/widget/custom_dialog.dart';
 
@@ -17,6 +18,8 @@ class CancelConfirmation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = context.theme;
+    final lang = AppLocalizations.of(context)!;
+
     return CustomDialog(
       content: SingleChildScrollView(
         child: Column(
@@ -39,7 +42,7 @@ class CancelConfirmation extends StatelessWidget {
                   backgroundColor: const WidgetStatePropertyAll(Colors.red),
                 ),
                 onPressed: onConfirm,
-                child: const Text('Yes'),
+                child: Text(lang.yes),
               ),
             ),
 
@@ -53,7 +56,7 @@ class CancelConfirmation extends StatelessWidget {
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text('No'),
+                child: Text(lang.no),
               ),
             ),
           ],

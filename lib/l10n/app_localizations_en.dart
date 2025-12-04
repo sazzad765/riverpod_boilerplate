@@ -219,5 +219,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get writeReview => 'Write Review';
 
   @override
-  String get addReview => 'Add Review';
+  String get addReview => 'Add a Review';
+
+  @override
+  String get whatIsYouRate => 'What is you rate?';
+
+  @override
+  String get reviewComment => 'Please share your opinion about the service';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get cancelBookingConfirmation => 'Are you sure you want to cancel this booking?';
 }

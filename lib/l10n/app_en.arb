@@ -70,5 +70,11 @@
   "cancelBooking": "Cancel Booking",
   "rating": "Rating:",
   "writeReview": "Write Review",
-  "addReview": "Add Review"
+  "addReview": "Add a Review",
+  "whatIsYouRate": "What is you rate?",
+  "reviewComment": "Please share your opinion about the service",
+  "yes": "Yes",
+  "no": "No",
+  "cancelBookingConfirmation": "Are you sure you want to cancel this booking?"
+
 }

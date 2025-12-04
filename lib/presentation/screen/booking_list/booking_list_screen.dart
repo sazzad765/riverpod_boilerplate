@@ -49,13 +49,13 @@ class _BookingListScreenState extends ConsumerState<BookingListScreen> {
     );
   }
 
-  void showCancelConfirmation(int id) {
+  void showCancelConfirmation(int id, AppLocalizations lang) {
     showDialog(
       context: context,
       builder: (context) {
         return CancelConfirmation(
-          title: 'Cancel Booking',
-          content: 'Are you sure you want to cancel this booking?',
+          title: lang.cancelBooking,
+          content: lang.cancelBookingConfirmation,
           onConfirm: () {
             Navigator.pop(context);
             cancelBooking(id);
@@ -113,7 +113,7 @@ class _BookingListScreenState extends ConsumerState<BookingListScreen> {
                   return BookingHistoryItem(
                     item: item,
                     onCancel: () {
-                      showCancelConfirmation(item.id ?? 0);
+                      showCancelConfirmation(item.id ?? 0, lang);
                     },
                     onAddReview: () => showReview(item.id ?? 0),
                   );

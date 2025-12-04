@@ -219,5 +219,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get writeReview => 'كتابة مراجعة';
 
   @override
-  String get addReview => 'إضافة مراجعة';
+  String get addReview => 'أضف مراجعة';
+
+  @override
+  String get whatIsYouRate => 'ما هو تقييمك؟';
+
+  @override
+  String get reviewComment => 'يرجى مشاركتنا برأيك حول الخدمة';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get no => 'لا';
+
+  @override
+  String get cancelBookingConfirmation => 'هل أنت متأكد أنك تريد إلغاء هذا الحجز؟';
 }

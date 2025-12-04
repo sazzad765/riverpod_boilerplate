@@ -12,19 +12,24 @@ class LanguageChangeCard extends ConsumerWidget {
     final locale = ref.watch(localeProvider);
     final lang = AppLocalizations.of(context)!;
 
-    return CustomDialog(
-      title: lang.changeLanguage,
-      content: SingleChildScrollView(
-        child: RadioGroup(
-          onChanged: (value) {
-            ref.read(localeProvider.notifier).setLocale(Locale(value ?? 'en'));
-          },
-          groupValue: locale.languageCode,
-          child: Column(
-            children: [
-              RadioListTile(title: Text('English'), value: 'en'),
-              RadioListTile(title: Text('عربي'), value: 'ar'),
-            ],
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: CustomDialog(
+        title: lang.changeLanguage,
+        content: SingleChildScrollView(
+          child: RadioGroup(
+            onChanged: (value) {
+              ref
+                  .read(localeProvider.notifier)
+                  .setLocale(Locale(value ?? 'en'));
+            },
+            groupValue: locale.languageCode,
+            child: Column(
+              children: [
+                RadioListTile(title: Text('English'), value: 'en'),
+                RadioListTile(title: Text('عربي'), value: 'ar'),
+              ],
+            ),
           ),
         ),
       ),

@@ -70,5 +70,10 @@
   "cancelBooking": "إلغاء الحجز",
   "rating": "تصنيف:",
   "writeReview": "كتابة مراجعة",
-  "addReview": "إضافة مراجعة"
+  "addReview": "أضف مراجعة",
+  "whatIsYouRate": "ما هو تقييمك؟",
+  "reviewComment": "يرجى مشاركتنا برأيك حول الخدمة",
+  "yes": "نعم",
+  "no": "لا",
+  "cancelBookingConfirmation": "هل أنت متأكد أنك تريد إلغاء هذا الحجز؟"
 }
