@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/material.dart';
 import 'package:service_app/presentation/screen/auth/registration/widgets/registration_card.dart';
-import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_back_button.dart';
@@ -45,10 +44,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                         width: 80,
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            colors: [
-                              AppColors.primary,
-                              Color(0xFF6A29CC),
-                            ],
+                            colors: [AppColors.primary, Color(0xFF6A29CC)],
                             begin: Alignment.topCenter,
                             end: Alignment.centerRight,
                           ),
@@ -76,6 +72,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
                       const SizedBox(height: 30),
                       const RegistrationCard(),
+                      SizedBox(height: 32),
                     ],
                   ),
                 ),

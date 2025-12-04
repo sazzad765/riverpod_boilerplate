@@ -28,6 +28,7 @@ class _LoginScreenState extends State<LoginScreen> {
             end: Alignment.bottomCenter,
           ),
         ),
+        padding: EdgeInsets.only(top: 60),
         child: Center(
           child: SingleChildScrollView(
             child: Column(

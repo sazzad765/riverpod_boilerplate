@@ -30,31 +30,29 @@ class CustomCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       margin: margin ?? EdgeInsets.zero,
-      shadowColor: Colors.grey,
       elevation: elevation,
-      color: backgroundColor,
+      clipBehavior: Clip.antiAlias,
+      color: gradient == null ? backgroundColor : Colors.white,
       shape: RoundedRectangleBorder(
-        side: borderWidth == null
-            ? BorderSide.none
-            : BorderSide(
-                width: borderWidth ?? 1,
-                color: borderColor ?? Colors.grey,
-              ),
-        borderRadius: BorderRadius.circular(borderRadius),
+        borderRadius: BorderRadiusGeometry.circular(borderRadius),
+        side: borderWidth != null
+            ? BorderSide(
+                width: borderWidth!,
+                color:
+                    borderColor ??
+                    Theme.of(
+                      context,
+                    ).colorScheme.outline.withValues(alpha: 0.4),
+              )
+            : BorderSide.none,
       ),
-      child: GestureDetector(
-        behavior: HitTestBehavior.translucent,
+      child: InkWell(
         onTap: onTap,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(borderRadius),
-          child: Container(
-            padding: padding ?? EdgeInsets.zero,
-            decoration: BoxDecoration(
-              gradient: gradient,
-              color: gradient == null ? backgroundColor : null,
-              borderRadius: BorderRadius.circular(borderRadius),
-            ),
-            child: child,
+          child: DecoratedBox(
+            decoration: BoxDecoration(gradient: gradient),
+            child: Padding(padding: padding ?? EdgeInsets.zero, child: child),
           ),
         ),
       ),

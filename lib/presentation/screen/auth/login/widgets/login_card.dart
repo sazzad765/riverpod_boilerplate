@@ -138,15 +138,7 @@ class _LoginCardState extends State<LoginCard> {
                   return null;
                 },
               ),
-              const SizedBox(height: 16),
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: Colors.blue.shade50,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Text("For testing: admin / 1234"),
-              ),
+
               const SizedBox(height: 16),
               SizedBox(
                 width: double.infinity,

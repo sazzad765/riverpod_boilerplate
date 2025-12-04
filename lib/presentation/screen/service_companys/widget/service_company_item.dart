@@ -3,12 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:service_app/domain/model/service/service_response.dart';
-import 'package:service_app/gen/assets.gen.dart';
 import 'package:service_app/presentation/screen/favorites/provider/bookmark_notifier.dart';
 import 'package:service_app/presentation/screen/home/provider/home_notifier.dart';
-import 'package:service_app/presentation/utils/app_route/app_route.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
-import 'package:service_app/presentation/utils/constant/app_constant.dart';
 import 'package:service_app/presentation/utils/extension/currency_extension.dart';
 import 'package:service_app/presentation/utils/extension/price_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
@@ -169,13 +166,13 @@ class ServiceCompanyItem extends ConsumerWidget {
                   },
                 ),
                 SizedBox(height: 12),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      flex: 3,
-                      child: SizedBox(
-                        height: 40,
+                SizedBox(
+                  height: 40,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        flex: 3,
                         child: ElevatedButton(
                           onPressed: () {
                             context.router.push(
@@ -200,7 +197,7 @@ class ServiceCompanyItem extends ConsumerWidget {
                                 Radius.circular(8),
                               ),
                             ),
-                            child: Container(
+                            child: Align(
                               alignment: Alignment.center,
                               child: Text(
                                 'View Details',
@@ -213,36 +210,37 @@ class ServiceCompanyItem extends ConsumerWidget {
                           ),
                         ),
                       ),
-                    ),
-                    SizedBox(width: 8),
-                    Expanded(
-                      flex: 2,
-                      child: OutlinedButton(
-                        onPressed: () {
-                          if (item.id == null) return;
-                          context.router.push(BookingRoute(id: item.id ?? 0));
-                        },
-                        style: OutlinedButton.styleFrom(
-                          padding: EdgeInsets.symmetric(vertical: 10),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
+                      SizedBox(width: 8),
+                      Expanded(
+                        flex: 2,
+                        child: OutlinedButton(
+                          onPressed: () {
+                            if (item.id == null) return;
+                            context.router.push(BookingRoute(id: item.id ?? 0));
+                          },
+                          style: OutlinedButton.styleFrom(
+                            padding: EdgeInsets.symmetric(vertical: 10),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
+                          child: Text('Book Now'),
                         ),
-                        child: Text('Book Now'),
                       ),
-                    ),
-                    SizedBox(width: 8),
-                    IconButton(
-                      icon: item.isBookmarked == 1
-                          ? Icon(Icons.favorite_outlined, color: Colors.red)
-                          : Icon(Icons.favorite_border, color: Colors.red),
-                      onPressed: () {
-                        ref
-                            .read(bookmarkProvider.notifier)
-                            .addBookmarkService(item.id ?? 0);
-                      },
-                    ),
-                  ],
+                      SizedBox(width: 8),
+                      IconButton(
+                        visualDensity: VisualDensity.compact,
+                        icon: item.isBookmarked == 1
+                            ? Icon(Icons.favorite_outlined, color: Colors.red)
+                            : Icon(Icons.favorite_border, color: Colors.red),
+                        onPressed: () {
+                          ref
+                              .read(bookmarkProvider.notifier)
+                              .addBookmarkService(item.id ?? 0);
+                        },
+                      ),
+                    ],
+                  ),
                 ),
               ],
             ),

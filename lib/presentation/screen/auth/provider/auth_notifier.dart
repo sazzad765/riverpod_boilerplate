@@ -40,6 +40,7 @@ class AuthNotifier extends _$AuthNotifier {
   }) async {
     final useCase = getIt.get<AuthRepository>();
     final result = await useCase.otpVerification(otp: code, email: email);
+    await checkLogin();
     return result;
   }
 
