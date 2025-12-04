@@ -55,4 +55,30 @@ class AuthRepoImpl extends AuthRepository {
         "mobile_no": mobile,
       })
       .onError(ApiExceptionMapper.toBaseResponse);
+
+  @override
+  Future<BaseResponse<dynamic>> googleSignIn({
+    required String firstName,
+    required String lastName,
+    required String email,
+    required String googleId,
+    String? identificationNumber,
+  }) async {
+    final result = await _client
+        .googleSignIn({
+          "first_name": firstName,
+          "last_name": lastName,
+          "email": email,
+          "google_id": googleId,
+          "identification_number": identificationNumber,
+          'type': 'customer',
+        })
+        .onError(ApiExceptionMapper.toBaseResponse);
+    _sharePref.setSession(
+      token: result.data?.token ?? '',
+      userId: result.data?.user?.id,
+    );
+
+    return result;
+  }
 }

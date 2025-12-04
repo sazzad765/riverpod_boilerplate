@@ -1,4 +1,5 @@
 import 'package:json_annotation/json_annotation.dart';
+import 'package:service_app/domain/model/booking/rating.dart';
 
 import 'package:service_app/domain/model/category/sub_category.dart';
 
@@ -50,6 +51,8 @@ class Booking {
   final SubCategory? subCategory;
   @JsonKey(name: "customer")
   final Customer? customer;
+  @JsonKey(name: "rating")
+  final Rating? rating;
 
   Booking({
     this.id,
@@ -74,6 +77,8 @@ class Booking {
     this.provider,
     this.subCategory,
     this.customer,
+    this.rating,
+
   });
 
   Booking copyWith({
@@ -99,6 +104,8 @@ class Booking {
     Customer? provider,
     SubCategory? subCategory,
     Customer? customer,
+    Rating? rating,
+
   }) =>
       Booking(
         id: id ?? this.id,
@@ -123,6 +130,8 @@ class Booking {
         provider: provider ?? this.provider,
         subCategory: subCategory ?? this.subCategory,
         customer: customer ?? this.customer,
+        rating: rating ?? this.rating,
+
       );
 
   static int _serviceIdFromJson(dynamic value) {

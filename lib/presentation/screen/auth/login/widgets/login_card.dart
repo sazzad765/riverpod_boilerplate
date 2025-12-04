@@ -30,6 +30,7 @@ class _LoginCardState extends State<LoginCard> {
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
   Future<BaseResponse>? _future;
+  Future<BaseResponse>? _futureGoogle;
   final GoogleSignIn signIn = GoogleSignIn.instance;
 
   Future<void> login(AuthNotifier provider) async {
@@ -57,17 +58,44 @@ class _LoginCardState extends State<LoginCard> {
     }
   }
 
-  void signInWithGoogle() async {
+  void signInWithGoogle(AuthNotifier authNotifier) async {
     await signIn.initialize(serverClientId: clientId);
-    final auth = await signIn
+    await signIn
         .authenticate()
         .then((value) {
-          CustomToast.success(msg: value.email);
+          log(value.toString());
+          signInGoogle(authNotifier, value);
         })
         .onError((error, stackTrace) {
           log(error.toString());
           CustomToast.error(msg: error.toString());
         });
+  }
+
+  void signInGoogle(
+    AuthNotifier authNotifier,
+    GoogleSignInAccount value,
+  ) async {
+    FocusManager.instance.primaryFocus?.unfocus();
+
+    setState(() {
+      _futureGoogle = authNotifier.loginWithGoogle(
+        firstName: value.displayName ?? '',
+        lastName: '',
+        email: value.email,
+        googleId: value.id,
+      );
+    });
+    final result = await _futureGoogle;
+    if (!mounted) return;
+
+    if (result?.status == true) {
+      context.router.push(OtpRoute(type: OtpType.login, email: value.email));
+    } else {
+      CustomToast.error(
+        msg: result?.error ?? 'An unknown login error occur`red.',
+      );
+    }
   }
 
   @override
@@ -99,7 +127,25 @@ class _LoginCardState extends State<LoginCard> {
                 ),
               ),
               const SizedBox(height: 20),
-              GoogleLoginButton(onPressed: signInWithGoogle),
+              Consumer(
+                builder: (context, ref, child) {
+                  final authNotifier = ref.read(authProvider.notifier);
+                  return FutureBuilder(
+                    future: _futureGoogle,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return SizedBox(
+                          height: 53,
+                          child: Center(child: CircularProgressIndicator()),
+                        );
+                      }
+                      return GoogleLoginButton(
+                        onPressed: () => signInWithGoogle(authNotifier),
+                      );
+                    },
+                  );
+                },
+              ),
               const SizedBox(height: 20),
               Row(
                 children: [
