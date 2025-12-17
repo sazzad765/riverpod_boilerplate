@@ -33,50 +33,12 @@ class AuthRepoImpl extends AuthRepository {
         .onError(ApiExceptionMapper.toBaseResponse);
     _sharePref.setSession(
       token: result.data?.token ?? '',
-      userId: result.data?.user?.id,
-    );
-
-    return result;
-  }
-
-  @override
-  Future<BaseResponse> registration({
-    required String firstName,
-    required String lastName,
-    required String email,
-    required String password,
-    required String mobile,
-  }) => _client
-      .signup({
-        "first_name": firstName,
-        "last_name": lastName,
-        "email": email,
-        "password": password,
-        "mobile_no": mobile,
-      })
-      .onError(ApiExceptionMapper.toBaseResponse);
-
-  @override
-  Future<BaseResponse<dynamic>> googleSignIn({
-    required String firstName,
-    required String lastName,
-    required String email,
-    required String googleId,
-    String? identificationNumber,
-  }) async {
-    final result = await _client
-        .googleSignIn({
-          "first_name": firstName,
-          "last_name": lastName,
-          "email": email,
-          "google_id": googleId,
-          "identification_number": identificationNumber,
-          'type': 'customer',
-        })
-        .onError(ApiExceptionMapper.toBaseResponse);
-    _sharePref.setSession(
-      token: result.data?.token ?? '',
-      userId: result.data?.user?.id,
+      userId: result.data?.user?.id ?? 0,
+      name: '',
+      refreshToken: '',
+      role: 1,
+      roles: [],
+      userName: '',
     );
 
     return result;

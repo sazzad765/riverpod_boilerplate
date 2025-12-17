@@ -7,22 +7,6 @@ abstract class AuthRepository {
     required String password,
   });
 
-  Future<BaseResponse<dynamic>> registration({
-    required String firstName,
-    required String lastName,
-    required String email,
-    required String password,
-    required String mobile,
-  });
-
-  Future<BaseResponse<dynamic>> googleSignIn({
-    required String firstName,
-    required String lastName,
-    required String email,
-    required String googleId,
-    String? identificationNumber,
-  });
-
   Future<BaseResponse<LoginResponse>> otpVerification({
     required String otp,
     required String email,

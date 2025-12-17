@@ -1,30 +1,37 @@
 abstract class SharePref {
-  Future<String?> getToken();
+  String? get getToken;
 
-  Future<int?> getUserId();
+  int? get getUserId;
 
-  Future<int?> getRoleId();
+  ({int? userId, String? userName, String? name})? get getUser;
+
+  List<int> get getRoles;
 
   void setToken({required String token});
-
-  void setRole({required int id});
 
   void setRefreshToken({required String token});
 
   void setUserId({required int userId});
 
-  void setSession({required String token, int? userId});
+  void setRoles({required List<int> roles});
+
+  void setSession({
+    required String token,
+    required String refreshToken,
+    required int userId,
+    required int role,
+    required String userName,
+    required String name,
+    required List<int> roles,
+  });
 
   Future<void> removeSession();
 
-  // For language preference
   String? getLanguage();
 
   void setLanguage({required String languageCode});
 
-  // Notification Preferences
-  Future<Set<String>> getEnabledTopics();
-  Future<void> setEnabledTopics(Set<String> topics);
-  Future<bool?> getSoundEnabled();
-  Future<void> setSoundEnabled(bool value);
+  void setCenterId(int id);
+
+  int? get getCenterId;
 }

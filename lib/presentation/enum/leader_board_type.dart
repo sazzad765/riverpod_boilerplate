@@ -1,1 +1,0 @@
-enum LeaderBoardType { course, quiz }

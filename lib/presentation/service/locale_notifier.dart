@@ -9,14 +9,13 @@ part 'locale_notifier.g.dart';
 class LocaleNotifier extends _$LocaleNotifier {
   @override
   Locale build() {
-    // Initialize with saved locale if available
     final sharePref = getIt.get<SharePref>();
     final code = sharePref.getLanguage();
     return code != null ? Locale(code) : const Locale('en');
   }
 
   void setLocale(Locale locale) {
-    state = locale; // update Riverpod state
+    state = locale;
     final sharePref = getIt.get<SharePref>();
     sharePref.setLanguage(languageCode: locale.languageCode);
   }

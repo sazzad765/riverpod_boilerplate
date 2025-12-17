@@ -1,10 +1,13 @@
 import 'dart:convert';
 import 'dart:developer';
 
-import 'package:dio/dio.dart';
 import 'package:service_app/data/api/dio_client.dart';
-import 'package:service_app/data/constant/api_constant.dart';
 import 'package:service_app/domain/share_pref/shared_pref.dart';
+import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
+import 'package:service_app/presentation/widget/session_expire_dialog.dart';
+
+import '../../main.dart';
 
 class CustomInterceptors extends InterceptorsWrapper {
   CustomInterceptors({
@@ -24,7 +27,7 @@ class CustomInterceptors extends InterceptorsWrapper {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = await _sharePref.getToken();
+    final token = _sharePref.getToken;
 
     options.headers.addAll({if (token != '') 'Authorization': "Bearer $token"});
 
@@ -52,6 +55,10 @@ class CustomInterceptors extends InterceptorsWrapper {
     //   return handler.resolve(await _dio.fetch(err.requestOptions));
     // }
 
+    if (err.response?.statusCode == 401) {
+      sessionExpireDialog();
+    }
+
     logError(err);
     return handler.next(err);
   }
@@ -61,35 +68,11 @@ class CustomInterceptors extends InterceptorsWrapper {
     final data = response.data as Map;
     data.putIfAbsent('status_code', () => response.statusCode);
     response.data = data;
-
-    if (_isErrorResponse(response.data)) {
-      log(
-        '''❌ Url: ${response.requestOptions.baseUrl}${response.requestOptions.path} 
-      Response: ${jsonEncode(response.data)}''',
-      );
-
-      return handler.reject(
-        DioException(
-          requestOptions: response.requestOptions,
-          response: response,
-          type: DioExceptionType.badResponse,
-          error: response.data,
-        ),
-      );
-    }
-
     log(
       '''✅ Url: ${response.requestOptions.baseUrl}${response.requestOptions.path} 
     Response: ${jsonEncode(response.data)}''',
     );
     return handler.next(response);
-  }
-
-  bool _isErrorResponse(dynamic data) {
-    if (data is Map<String, dynamic>) {
-      return data['success'] == false;
-    }
-    return false;
   }
 
   void logError(dynamic err) {
@@ -101,6 +84,20 @@ class CustomInterceptors extends InterceptorsWrapper {
 
     for (final line in lines) {
       log(line);
+    }
+  }
+
+  void sessionExpireDialog() async {
+    await Future.delayed(Duration(milliseconds: 100));
+    final context = appRouter.navigatorKey.currentContext;
+    if (context != null && context.mounted) {
+      showDialog(
+        barrierDismissible: false,
+        context: context,
+        builder: (BuildContext context) {
+          return SessionExpireDialog();
+        },
+      );
     }
   }
 }

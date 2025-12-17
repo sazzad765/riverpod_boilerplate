@@ -1,12 +1,11 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:service_app/presentation/screen/auth/provider/auth_notifier.dart';
-import 'package:service_app/presentation/screen/profile/provider/profile_notifier.dart';
 import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 @RoutePage()
 class SplashScreen extends ConsumerStatefulWidget {
@@ -23,7 +22,9 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   late Animation<double> _opacityAnimation;
 
   void navigateToMain() async {
-    await ref.read(profileProvider.notifier).getProfile();
+    await Future.delayed(Duration(seconds: 2));
+    // await ref.read(mainProvider.notifier).getProfile();
+    ref.read(authProvider.notifier).checkLogin();
 
     if (mounted) {
       final isLoggedIn = ref.read(authProvider).isLoggedIn;

@@ -1,10 +1,10 @@
-import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:service_app/domain/model/auth/login_response.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:service_app/domain/repository/auth_repository.dart';
 import 'package:service_app/domain/share_pref/shared_pref.dart';
 import 'package:service_app/injection_container.dart';
 import 'package:service_app/presentation/screen/auth/provider/auth_state.dart';
-import 'package:service_app/presentation/screen/profile/provider/profile_notifier.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'auth_notifier.g.dart';
 
@@ -16,8 +16,8 @@ class AuthNotifier extends _$AuthNotifier {
   }
 
   Future<void> checkLogin() async {
-    final token = await getIt.get<SharePref>().getToken();
-    state = state.copyWith(isLoggedIn: token != null && token.isNotEmpty);
+    final token = getIt.get<SharePref>().getToken;
+    state = state.copyWith(isLoggedIn: token != '' && token != '');
   }
 
   Future<void> logout() async {
@@ -25,9 +25,10 @@ class AuthNotifier extends _$AuthNotifier {
     await checkLogin();
   }
 
-  Future<BaseResponse> login({
+  Future<BaseResponse<dynamic>> login({
     required String userName,
     required String password,
+    required int centerId,
   }) async {
     final useCase = getIt.get<AuthRepository>();
     final result = await useCase.login(email: userName, password: password);
@@ -36,48 +37,15 @@ class AuthNotifier extends _$AuthNotifier {
   }
 
   Future<BaseResponse> otpVerification({
-    required String email,
+    required String redirectToken,
     required String code,
   }) async {
     final useCase = getIt.get<AuthRepository>();
-    final result = await useCase.otpVerification(otp: code, email: email);
-    await ref.read(profileProvider.notifier).getProfile();
-    return result;
-  }
-
-  Future<BaseResponse> registration({
-    required String firstName,
-    required String lastName,
-    required String email,
-    required String password,
-    required String mobile,
-  }) async {
-    final useCase = getIt.get<AuthRepository>();
-    final result = await useCase.registration(
-      firstName: firstName,
-      lastName: lastName,
-      email: email,
-      password: password,
-      mobile: mobile,
+    final result = await useCase.otpVerification(
+      otp: code,
+      email: redirectToken,
     );
-    await checkLogin();
-    return result;
-  }
-
-  Future<BaseResponse> loginWithGoogle({
-    required String firstName,
-    required String lastName,
-    required String email,
-    required String googleId,
-    String? identificationNumber,
-  }) async {
-    final useCase = getIt.get<AuthRepository>();
-    final result = await useCase.googleSignIn(
-      firstName: firstName,
-      lastName: lastName,
-      email: email,
-      googleId: googleId,
-    );
+    checkLogin();
     return result;
   }
 }

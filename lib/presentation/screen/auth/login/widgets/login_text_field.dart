@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
-class LoginTextField extends StatelessWidget {
+class LoginTextField extends StatefulWidget {
   final String label;
   final String hint;
   final bool obscureText;
   final TextEditingController? controller;
   final String? Function(String?)? validator;
   final TextInputType? keyboardType;
+  final void Function()? onEditingComplete;
 
   const LoginTextField({
     super.key,
@@ -16,7 +17,25 @@ class LoginTextField extends StatelessWidget {
     this.controller,
     this.validator,
     this.keyboardType,
+    this.onEditingComplete,
   });
+
+  @override
+  State<LoginTextField> createState() => _LoginTextFieldState();
+}
+
+class _LoginTextFieldState extends State<LoginTextField> {
+  final focusNode = FocusNode();
+
+  @override
+  void initState() {
+    super.initState();
+    focusNode.addListener(() {
+      if (!focusNode.hasFocus) {
+        widget.onEditingComplete?.call();
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -24,17 +43,19 @@ class LoginTextField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label,
+          widget.label,
           style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14),
         ),
         const SizedBox(height: 6),
         TextFormField(
-          keyboardType: keyboardType,
-          validator: validator,
-          controller: controller,
-          obscureText: obscureText,
+          focusNode: focusNode,
+
+          keyboardType: widget.keyboardType,
+          validator: widget.validator,
+          controller: widget.controller,
+          obscureText: widget.obscureText,
           decoration: InputDecoration(
-            hintText: hint,
+            hintText: widget.hint,
             border: const UnderlineInputBorder(),
           ),
         ),

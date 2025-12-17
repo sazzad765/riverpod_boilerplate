@@ -3,10 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:service_app/l10n/app_localizations.dart';
 import 'package:service_app/presentation/screen/auth/provider/auth_notifier.dart';
-import 'package:service_app/presentation/screen/booking_list/booking_list_screen.dart';
-import 'package:service_app/presentation/screen/home/home_screen.dart';
-import 'package:service_app/presentation/screen/profile/profile_screen.dart';
-import 'package:service_app/presentation/screen/sub_service/sub_service_screen.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 
 @RoutePage()
@@ -23,10 +19,10 @@ class _MainScreenState extends ConsumerState<MainScreen> {
   int _currentIndex = 0;
 
   final List<Widget> _screens = const [
-    HomeScreen(),
-    SubServiceScreen(),
-    BookingListScreen(),
-    ProfileScreen(),
+  SizedBox(),
+  SizedBox(),
+  SizedBox(),
+  SizedBox(),
   ];
 
   @override

@@ -1,5 +1,4 @@
 class ApiConstant {
-  static String baseURL = "https://backend.servi-online.com/api/";
-  static String pdfURL = "https://liveexams.org/view-pdf/";
+  static String baseURL = "https://demo/api/";
   static String apiKey = "1234";
 }

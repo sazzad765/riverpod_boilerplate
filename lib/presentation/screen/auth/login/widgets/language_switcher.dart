@@ -21,7 +21,7 @@ class LanguageSwitcher extends ConsumerWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           _LangButton(
-            text: "عربي",
+            text: "BN",
             isSelected: locale == const Locale('ar'),
             onTap: () =>
                 ref.read(localeProvider.notifier).setLocale(const Locale('ar')),

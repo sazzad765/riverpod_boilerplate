@@ -1,7 +1,6 @@
 import 'dart:async';
+
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:service_app/domain/model/base_response.dart';
 import 'package:service_app/presentation/enum/otp_type.dart';
 import 'package:service_app/presentation/screen/auth/provider/auth_notifier.dart';
@@ -9,17 +8,21 @@ import 'package:service_app/presentation/utils/app_route/app_route.gr.dart';
 import 'package:service_app/presentation/utils/extension/context_extension.dart';
 import 'package:service_app/presentation/utils/theme/app_color.dart';
 import 'package:service_app/presentation/widget/custom_back_button.dart';
+import 'package:service_app/presentation/widget/custom_button.dart';
 import 'package:service_app/presentation/widget/custom_card.dart';
 import 'package:service_app/presentation/widget/custom_toast.dart';
-import 'package:pinput/pinput.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pinput/pinput.dart';
+import 'package:smart_auth/smart_auth.dart';
 
 @RoutePage()
 class OtpScreen extends StatefulWidget {
-  const OtpScreen({super.key, required this.type, this.email});
+  const OtpScreen({super.key, required this.type, this.redirectToken});
 
   final OtpType type;
-  final String? email;
+  final String? redirectToken;
 
   @override
   State<OtpScreen> createState() => _OtpScreenState();
@@ -28,6 +31,7 @@ class OtpScreen extends StatefulWidget {
 class _OtpScreenState extends State<OtpScreen> {
   Future<BaseResponse>? _future;
   final _formKey = GlobalKey<FormState>();
+  final smartAuth = SmartAuth.instance;
 
   late final TextEditingController pinController;
   late final FocusNode focusNode;
@@ -56,7 +60,7 @@ class _OtpScreenState extends State<OtpScreen> {
     if (_formKey.currentState!.validate()) {
       setState(() {
         _future = authNotifier.otpVerification(
-          email: widget.email ?? '',
+          redirectToken: widget.redirectToken ?? '',
           code: pinController.text,
         );
       });
@@ -79,15 +83,51 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   void initState() {
     super.initState();
+
     pinController = TextEditingController();
     focusNode = FocusNode();
-    startCountDown();
+    getAppSignature();
+    smsRetriever();
+    // startCountDown();
+  }
+
+  void getAppSignature() async {
+    final res = await smartAuth.getAppSignature();
+    debugPrint('Signature: $res');
+  }
+
+  Future<void> smsRetriever() async {
+    debugPrint('smsRetriever: start');
+
+    final res = await smartAuth.getSmsWithUserConsentApi(
+      matcher: r'[0-9]{4,6}',
+      senderPhoneNumber: "29958",
+    );
+
+    if (!mounted) return;
+
+    if (res.hasData) {
+      final code = res.data?.code;
+      debugPrint("OTP retrieved: $code");
+
+      if (code != null) {
+        pinController.text = code;
+        pinController.selection = TextSelection.fromPosition(
+          TextPosition(offset: pinController.text.length),
+        );
+      }
+    } else {
+      debugPrint("smsRetriever failed → ${res.error}");
+    }
   }
 
   @override
   void dispose() {
-    timer?.cancel();
+    smartAuth.removeSmsRetrieverApiListener();
 
+    // timer?.cancel();
+    pinController.dispose();
+    focusNode.dispose();
     SystemChannels.textInput.invokeMethod('TextInput.hide');
     super.dispose();
   }
@@ -113,7 +153,6 @@ class _OtpScreenState extends State<OtpScreen> {
     return Scaffold(
       body: Container(
         height: double.infinity,
-
         decoration: const BoxDecoration(
           gradient: LinearGradient(
             colors: [Color(0xFFF3E7E9), Color(0xFFE3EEFF), Color(0xFFE7E9FF)],
@@ -135,6 +174,8 @@ class _OtpScreenState extends State<OtpScreen> {
                       child: const CustomBackButton(),
                     ),
                   ),
+
+                  const SizedBox(height: 32),
                   Container(
                     height: 80,
                     width: 80,
@@ -157,17 +198,17 @@ class _OtpScreenState extends State<OtpScreen> {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    "Services Platform",
+                    "POS Sale",
                     style: theme.textTheme.headlineMedium?.copyWith(
                       color: AppColors.primary,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  const SizedBox(height: 6),
-                  const Text(
-                    "Book your service easily",
-                    style: TextStyle(fontSize: 14, color: Colors.black54),
-                  ),
+                  // const SizedBox(height: 6),
+                  // const Text(
+                  //   "Sell your service easily",
+                  //   style: TextStyle(fontSize: 14, color: Colors.black54),
+                  // ),
                   const SizedBox(height: 20),
 
                   CustomCard(
@@ -185,14 +226,17 @@ class _OtpScreenState extends State<OtpScreen> {
                         ),
                         SizedBox(height: 24),
                         Text(
-                          "A 6 digit OTP send to your email, please submit to continue.",
+                          "A 6 digit OTP send to your number, please submit to continue.",
                           style: theme.textTheme.titleSmall,
                         ),
                         SizedBox(height: 16),
                         Align(
                           alignment: Alignment.topCenter,
                           child: Pinput(
+                            enableInteractiveSelection: true,
+                            autofillHints: const [AutofillHints.oneTimeCode],
                             length: 6,
+                            autofocus: true,
                             controller: pinController,
                             focusNode: focusNode,
                             defaultPinTheme: defaultPinTheme,
@@ -262,68 +306,37 @@ class _OtpScreenState extends State<OtpScreen> {
                         //     ),
                         //   ],
                         // ),
-                        SizedBox(height: 16),
-
-                        SizedBox(
-                          width: double.infinity,
-                          height: 48,
-                          child: Consumer(
-                            builder: (context, ref, child) {
-                              final authNotifier = ref.read(
-                                authProvider.notifier,
-                              );
-                              return FutureBuilder(
-                                future: _future,
-                                builder: (context, snapshot) {
-                                  return ElevatedButton(
-                                    style: ElevatedButton.styleFrom(
-                                      padding: EdgeInsets.zero,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius: BorderRadius.circular(12),
-                                      ),
-                                    ),
-                                    onPressed:
-                                        snapshot.connectionState ==
-                                            ConnectionState.waiting
-                                        ? null
-                                        : () => switch (widget.type) {
-                                            OtpType.login => loginOtp(
-                                              authNotifier,
-                                            ),
-                                            OtpType.registration => loginOtp(
-                                              authNotifier,
-                                            ),
-                                            OtpType.forgetPassword => () {},
-                                          },
-                                    child: Ink(
-                                      decoration: BoxDecoration(
-                                        gradient: LinearGradient(
-                                          colors: AppColors.gradientPrimary,
-                                        ),
-                                        borderRadius: BorderRadius.all(
-                                          Radius.circular(12),
-                                        ),
-                                      ),
-                                      child: Container(
-                                        alignment: Alignment.center,
-                                        child:
-                                            snapshot.connectionState ==
-                                                ConnectionState.waiting
-                                            ? CircularProgressIndicator()
-                                            : Text(
-                                                'Submit',
-                                                style: TextStyle(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              );
-                            },
-                          ),
+                        SizedBox(height: 32),
+                        Consumer(
+                          builder: (context, ref, child) {
+                            final authNotifier = ref.read(
+                              authProvider.notifier,
+                            );
+                            return FutureBuilder(
+                              future: _future,
+                              builder: (context, snapshot) {
+                                return CustomButton(
+                                  onPressed:
+                                      snapshot.connectionState ==
+                                          ConnectionState.waiting
+                                      ? null
+                                      : () => switch (widget.type) {
+                                          OtpType.login => loginOtp(
+                                            authNotifier,
+                                          ),
+                                          OtpType.registration => loginOtp(
+                                            authNotifier,
+                                          ),
+                                          OtpType.forgetPassword => () {},
+                                        },
+                                  label: 'Submit',
+                                  isLoading:
+                                      snapshot.connectionState ==
+                                      ConnectionState.waiting,
+                                );
+                              },
+                            );
+                          },
                         ),
                       ],
                     ),
